@@ -7,6 +7,8 @@ Dosen: Dr. Mohamad Ilyas Abas, M.Kom - Tenggat di Waskita: **Sabtu, 26 Desember 
 
 **[Buka demo Saring Komentar](https://robilprogramer.github.io/saring-komentar/)** · [Sumber demo publik](https://github.com/robilprogramer/saring-komentar)
 
+[Unduh kode QR untuk presentasi](QR-Saring-Komentar.png)
+
 Pilih contoh atau ketik komentar untuk melihat prediksi SVM, aturan Apriori yang cocok dan rekomendasi moderator. Inferensi berjalan di browser pengguna. Untuk cadangan tanpa jaringan, buka `demo_web/index.html` dari salinan lokal.
 
 1. Baca [pemeriksaan empat poin dan naskah presentasi](Pemeriksaan_Tugas.md).
@@ -46,6 +48,12 @@ $env:OMP_NUM_THREADS="2"
 ```
 
 Argumen `--ulang` menyimpan keluaran di `hasil_ulang/`. Tanpa argumen tersebut, skrip menulis ke folder laporan lama. Gunakan `--ulang` untuk menjaga arsip kelompok. Sumber utama demo adalah `hasil_ulang/model/model_klasifikasi_terbaik.joblib` dan `hasil_ulang/basis_pengetahuan.json`. Muat hanya model dari sumber tepercaya.
+
+### Memperbarui demo publik
+
+Setelah melatih model SVM dan membuat aturan, jalankan `.\.venv\Scripts\python.exe demo_web/ekspor.py` dengan Node.js tersedia. Ekspor mencocokkan prediksi dan keputusan JavaScript dengan Python pada data uji dan contoh tambahan. Untuk konfigurasi model yang berbeda, periksa juga isi penjelasan di `demo_web/template.html`.
+
+Repo situs berada di folder `publik` pada komputer pengembang. Jika bekerja dari salinan baru, jalankan `git clone https://github.com/robilprogramer/saring-komentar.git publik` sekali. Untuk menerbitkan pembaruan, salin hanya `demo_web/index.html` ke `publik/index.html`, periksa perubahan, lalu commit dan push dari folder `publik`. GitHub Pages memakai direktori utama cabang `main`. Simpan dataset, laporan dan identitas anggota di repo privat.
 
 Hasil baru memakai TF-IDF di dalam lipatan validasi dan memilih pemenang dari F1-macro validasi tujuh model. Dua model IndoBERT diverifikasi dari prediksi arsip. Angka validasi dan beberapa parameter dapat berbeda dari laporan awal. Bukti pengujian ada di `hasil_ulang/audit.json`, `hasil_ulang/evaluasi_kbs.json` dan `hasil_ulang/log.txt`.
 
