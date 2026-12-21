@@ -1,0 +1,11 @@
+test_aturan_hanya_dari_data_latih (test_kbs.UjiModerator.test_aturan_hanya_dari_data_latih) ... ok
+test_batas_inklusif (test_kbs.UjiModerator.test_batas_inklusif) ... ok
+test_di_luar_cakupan (test_kbs.UjiModerator.test_di_luar_cakupan) ... ok
+test_empat_kombinasi (test_kbs.UjiModerator.test_empat_kombinasi) ... ok
+test_semua_jalur_demo (test_kbs.UjiModerator.test_semua_jalur_demo) ... ok
+test_token_utuh_dan_konjungsi (test_kbs.UjiModerator.test_token_utuh_dan_konjungsi) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.442s
+
+OK

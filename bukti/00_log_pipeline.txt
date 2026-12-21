@@ -1,0 +1,48 @@
+[09:12:46] 1) Menyiapkan data (pra-pemrosesan Tugas 2)...
+[09:12:48]    8270 komentar | latih 6616 | uji 1654
+[09:12:48] 2) Membandingkan susunan fitur TF-IDF (regresi logistik, 5-fold)...
+[09:12:50]    kata       fitur=  5442  F1-macro CV=0.9585
+[09:12:51]    karakter   fitur= 19162  F1-macro CV=0.9789
+[09:12:52]    gabungan   fitur= 24604  F1-macro CV=0.9784
+[09:12:52]    dipilih: karakter
+[09:12:53] 3) Membandingkan penanganan ketidakseimbangan kelas (regresi logistik)...
+[09:12:53]    tanpa penanganan         F1-macro=0.9784 recall judol=0.9451 presisi judol=0.9959
+[09:12:53]    class_weight balanced    F1-macro=0.9807 recall judol=0.9627 presisi judol=0.9840
+[09:12:54]    SMOTE                    F1-macro=0.9800 recall judol=0.9608 presisi judol=0.9839
+[09:12:54] 4) Klasifikasi: tujuh model dengan GridSearchCV 5-fold...
+[09:12:55]    Naive Bayes        CV=0.9692  uji: akurasi=0.9716 F1-macro=0.9669 F1 judol=0.9545 AUC=0.9947  (2s) {'alpha': 0.1}
+[09:12:56]    Regresi Logistik   CV=0.9809  uji: akurasi=0.9843 F1-macro=0.9815 F1 judol=0.9743 AUC=0.9976  (1s) {'C': 5}
+[09:12:57]    SVM                CV=0.9839  uji: akurasi=0.9855 F1-macro=0.9830 F1 judol=0.9764 AUC=0.9973  (1s) {'C': 2}
+[09:13:13]    Decision Tree      CV=0.9321  uji: akurasi=0.9468 F1-macro=0.9376 F1 judol=0.9136 AUC=0.9371  (16s) {'max_depth': None, 'min_samples_leaf': 1}
+[09:13:18]    K-NN               CV=0.9532  uji: akurasi=0.9595 F1-macro=0.9525 F1 judol=0.9342 AUC=0.9917  (4s) {'n_neighbors': 15}
+[09:14:05]    Random Forest      CV=0.9743  uji: akurasi=0.9807 F1-macro=0.9771 F1 judol=0.9681 AUC=0.9946  (47s) {'max_features': 'sqrt'}
+[09:19:11]    JST (MLP)          CV=0.9782  uji: akurasi=0.9825 F1-macro=0.9794 F1 judol=0.9714 AUC=0.9969  (306s) {'alpha': 0.001}
+[09:19:11]    mengambil fitur paling menonjol (koefisien regresi logistik)...
+[09:19:11] 5) Regresi: regresi linear (Ridge) vs regresi logistik...
+[09:19:14]    baseline_rerata    MAE=0.4265 MSE=0.2133 RMSE=0.4618 R2=0.0000
+[09:19:14]    regresi_linear     MAE=0.1004 MSE=0.0226 RMSE=0.1502 R2=0.8942  F1-macro=0.9821
+[09:19:14]    regresi_logistik   MAE=0.0647 MSE=0.0161 RMSE=0.1268 R2=0.9246  F1-macro=0.9815
+[09:19:14] 6) Klastering pada seluruh 8.270 komentar (TF-IDF kata + SVD 100)...
+[09:19:16]    dimensi SVD=(8270, 100), variansi terjelaskan=0.194
+[09:19:17]    K-Means k=2: silhouette=0.0221 DB=3.9577 CH=176.1 ARI=-0.0500
+[09:19:18]    K-Means k=3: silhouette=0.0306 DB=3.5651 CH=176.1 ARI=-0.0691
+[09:19:20]    K-Means k=4: silhouette=0.0338 DB=4.5270 CH=154.8 ARI=0.0716
+[09:19:21]    K-Means k=5: silhouette=0.0397 DB=4.2801 CH=153.3 ARI=0.0781
+[09:19:23]    K-Means k=6: silhouette=0.0468 DB=3.9712 CH=151.2 ARI=0.0572
+[09:19:24]    K-Means k=7: silhouette=0.0511 DB=3.7110 CH=148.6 ARI=0.0382
+[09:19:25]    K-Means k=8: silhouette=0.0582 DB=3.1718 CH=149.8 ARI=0.0410
+[09:19:27]    K-Means k=9: silhouette=0.0620 DB=3.6853 CH=144.2 ARI=0.0360
+[09:19:28]    K-Means k=10: silhouette=0.0665 DB=2.9959 CH=143.4 ARI=0.0393
+[09:19:31]    Ward k=2: silhouette=0.0143 DB=1.5400
+[09:19:34]    Ward k=10: silhouette=0.0265 DB=3.1905
+[09:19:39]    DBSCAN eps=0.5: {'jumlah_klaster': 243, 'ari': 0.0083, 'nmi': 0.1142, 'kemurnian': 0.4701, 'silhouette': 0.5342, 'davies_bouldin': 0.7729, 'calinski_harabasz': 128.2448, 'bagian_noise': 0.4888, 'is_terbaik': True}
+[09:19:39] 7) Asosiasi: Apriori (min support 1%, min confidence 60%, lift >= 1.2)...
+[09:19:39]    80 itemset, 19 aturan (19 berkonsekuen JUDOL)
+[09:19:39]    {alexis17} -> JUDOL  support=0.056 confidence=1.000 lift=3.24
+[09:19:39]    {gacir} -> JUDOL  support=0.010 confidence=1.000 lift=3.24
+[09:19:39]    {jepe} -> JUDOL  support=0.015 confidence=1.000 lift=3.24
+[09:19:39]    {mandalika77} -> JUDOL  support=0.012 confidence=1.000 lift=3.24
+[09:19:39]    {rezeki} -> JUDOL  support=0.018 confidence=1.000 lift=3.24
+[09:19:39]    {𝘼𝙇𝙀𝙓𝙄𝙎17} -> JUDOL  support=0.030 confidence=1.000 lift=3.24
+[09:19:40]    model klasik terbaik (uji): SVM
+[09:19:40] Selesai. Hasil tersimpan di bukti/hasil_semua.json

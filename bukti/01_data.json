@@ -1,0 +1,32 @@
+{
+  "data_mentah": 10230,
+  "normal_mentah": 6021,
+  "promosi_mentah": 4209,
+  "hapus_kurang_10": {
+    "normal": 269,
+    "promosi": 6
+  },
+  "hapus_lebih_70": {
+    "normal": 0,
+    "promosi": 106
+  },
+  "setelah_filter_panjang": 9849,
+  "konflik_teks_unik": 7,
+  "konflik_baris": 15,
+  "setelah_hapus_konflik": 9834,
+  "duplikat_promosi": 1539,
+  "duplikat_normal": 25,
+  "data_akhir": 8270,
+  "normal_akhir": 5720,
+  "promosi_akhir": 2550,
+  "latih": 6616,
+  "latih_normal": 4576,
+  "latih_promosi": 2040,
+  "uji": 1654,
+  "uji_normal": 1144,
+  "uji_promosi": 510,
+  "panjang_rerata": 32.48778718258767,
+  "panjang_min": 10,
+  "panjang_maks": 70,
+  "kata_unik": 9490
+}

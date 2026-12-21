@@ -1,0 +1,57 @@
+Kelompok 13 | Asisten moderator YouTube | Tidak menghapus komentar
+
+Komentar    Terima kasih sudah membahas dampak judi online
+Teks bersih terima kasih membahas dampak judi online
+SVM         Normal
+Margin      -0.556 = bias -0.922 + total fitur (+0.366)
+Fitur utama 'dam' -0.056, ' on' +0.045, 'asih' +0.042, 'da' +0.042
+Apriori     Tidak ada aturan yang cocok.
+R4          Tidak diprioritaskan
+Alasan      Model menilai normal dan tidak ada aturan kuat.
+
+Komentar    Main di alexis17 gacir banget, langsung jepe
+Teks bersih main alexis17 gacir banget , langsung jepe
+SVM         Indikasi promosi
+Margin      +3.903 = bias -0.922 + total fitur (+4.824)
+Fitur utama '7 ' +0.205, 'gac' +0.121, '17 ' +0.108, ' gac' +0.104
+A01         alexis17 → indikasi promosi | support 5.61% | confidence 100.00% | lift 3.24
+A05         jepe → indikasi promosi | support 1.41% | confidence 100.00% | lift 3.24
+A10         gacir → indikasi promosi | support 1.03% | confidence 100.00% | lift 3.24
+A13         main → indikasi promosi | support 3.69% | confidence 86.52% | lift 2.81
+A16         banget → indikasi promosi | support 3.76% | confidence 63.85% | lift 2.07
+R1          Prioritas tinggi
+Alasan      Model dan aturan kuat sama-sama mengindikasikan promosi.
+
+Komentar    Situs slot terpercaya depo kecil langsung jackpot
+Teks bersih situs slot terpercaya depo langsung jackpot
+SVM         Indikasi promosi
+Margin      +1.197 = bias -0.922 + total fitur (+2.119)
+Fitur utama 'ac' +0.054, ' depo' +0.051, 'depo' +0.051, 'tus' +0.050
+Apriori     Tidak ada aturan yang cocok.
+R2          Tinjau manual
+Alasan      Model mendeteksi promosi tanpa dukungan aturan kuat.
+
+Komentar    Semoga tim Indonesia menang di final besok
+Teks bersih semoga tim indonesia menang final besok
+SVM         Normal
+Margin      -0.888 = bias -0.922 + total fitur (+0.034)
+Fitur utama 'enang' +0.087, 'ok ' -0.065, 'nang' +0.064, ' ti' -0.059
+A11         menang → indikasi promosi | support 1.09% | confidence 93.51% | lift 3.03
+R3          Tinjau manual
+Alasan      Model menilai normal, tetapi aturan kuat cocok. Periksa konteks.
+
+Komentar    Semoga rezeki keluarga kita lancar
+Teks bersih semoga rezeki keluarga lancar
+SVM         Indikasi promosi
+Margin      +0.975 = bias -0.922 + total fitur (+1.896)
+Fitur utama 'ki ' +0.112, 'ez' +0.080, 'ga ' -0.072, ' rez' +0.068
+A03         rezeki → indikasi promosi | support 1.77% | confidence 100.00% | lift 3.24
+R1          Prioritas tinggi
+Alasan      Model dan aturan kuat sama-sama mengindikasikan promosi.
+
+Komentar    👍👍
+Teks bersih (kosong)
+R0          Di luar cakupan
+Alasan      Panjang setelah dibersihkan harus 10–70 karakter. Periksa manual.
+
+Masukkan komentar (Enter untuk selesai) > 

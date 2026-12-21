@@ -1,0 +1,20 @@
+{
+  "perbandingan": {
+    "kata": {
+      "jumlah_fitur": 5442,
+      "f1_macro_cv": 0.9561154268681064,
+      "sd_cv": 0.005312835642475962
+    },
+    "karakter": {
+      "jumlah_fitur": 19162,
+      "f1_macro_cv": 0.978958496590538,
+      "sd_cv": 0.004284218908974599
+    },
+    "gabungan": {
+      "jumlah_fitur": 24604,
+      "f1_macro_cv": 0.977744969370627,
+      "sd_cv": 0.003378402273907577
+    }
+  },
+  "dipilih": "karakter"
+}

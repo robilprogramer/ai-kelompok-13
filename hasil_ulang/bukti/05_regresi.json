@@ -1,0 +1,38 @@
+{
+  "baseline_rerata": {
+    "mae": 0.4265,
+    "mse": 0.2133,
+    "rmse": 0.4618,
+    "r2": 0.0
+  },
+  "regresi_linear": {
+    "mae": 0.1004,
+    "mse": 0.0226,
+    "rmse": 0.1502,
+    "r2": 0.8942,
+    "alpha": 0.1,
+    "prediksi_min": -0.2452,
+    "prediksi_maks": 1.4014,
+    "di_luar_0_1": 0.4015,
+    "akurasi": 0.9849,
+    "f1_macro": 0.9821,
+    "presisi_judol": 0.9939,
+    "recall_judol": 0.9569,
+    "f1_judol": 0.975
+  },
+  "regresi_logistik": {
+    "mae": 0.0647,
+    "mse": 0.0161,
+    "rmse": 0.1268,
+    "r2": 0.9246,
+    "C": 5,
+    "prediksi_min": 0.0009,
+    "prediksi_maks": 1.0,
+    "di_luar_0_1": 0.0,
+    "akurasi": 0.9843,
+    "f1_macro": 0.9815,
+    "presisi_judol": 0.984,
+    "recall_judol": 0.9647,
+    "f1_judol": 0.9743
+  }
+}

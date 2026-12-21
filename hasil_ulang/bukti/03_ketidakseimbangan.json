@@ -1,0 +1,44 @@
+{
+  "tanpa penanganan": {
+    "akurasi": 0.9819,
+    "presisi_macro": 0.986,
+    "recall_macro": 0.9717,
+    "f1_macro": 0.9784,
+    "presisi_judol": 0.9959,
+    "recall_judol": 0.9451,
+    "f1_judol": 0.9698,
+    "tn": 1142,
+    "fp": 2,
+    "fn": 28,
+    "tp": 482,
+    "auc": 0.997
+  },
+  "class_weight balanced": {
+    "akurasi": 0.9837,
+    "presisi_macro": 0.9838,
+    "recall_macro": 0.9779,
+    "f1_macro": 0.9807,
+    "presisi_judol": 0.984,
+    "recall_judol": 0.9627,
+    "f1_judol": 0.9732,
+    "tn": 1136,
+    "fp": 8,
+    "fn": 19,
+    "tp": 491,
+    "auc": 0.9971
+  },
+  "SMOTE": {
+    "akurasi": 0.9831,
+    "presisi_macro": 0.9833,
+    "recall_macro": 0.9769,
+    "f1_macro": 0.98,
+    "presisi_judol": 0.9839,
+    "recall_judol": 0.9608,
+    "f1_judol": 0.9722,
+    "tn": 1136,
+    "fp": 8,
+    "fn": 20,
+    "tp": 490,
+    "auc": 0.9971
+  }
+}

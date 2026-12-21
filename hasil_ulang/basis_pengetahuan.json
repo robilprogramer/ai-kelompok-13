@@ -1,0 +1,220 @@
+{
+  "transaksi_latih": 6616,
+  "promosi_latih": 2040,
+  "ambang_kuat": 0.9,
+  "aturan": [
+    {
+      "jika": [
+        "alexis17"
+      ],
+      "maka": "indikasi promosi",
+      "support": 0.056076178960096736,
+      "confidence": 1.0,
+      "lift": 3.243137254901961,
+      "jumlah": 371,
+      "id": "A01"
+    },
+    {
+      "jika": [
+        "𝘼𝙇𝙀𝙓𝙄𝙎17"
+      ],
+      "maka": "indikasi promosi",
+      "support": 0.030078597339782347,
+      "confidence": 1.0,
+      "lift": 3.243137254901961,
+      "jumlah": 199,
+      "id": "A02"
+    },
+    {
+      "jika": [
+        "rezeki"
+      ],
+      "maka": "indikasi promosi",
+      "support": 0.01768440145102781,
+      "confidence": 1.0,
+      "lift": 3.243137254901961,
+      "jumlah": 117,
+      "id": "A03"
+    },
+    {
+      "jika": [
+        "alexis17",
+        "gue"
+      ],
+      "maka": "indikasi promosi",
+      "support": 0.01738210399032648,
+      "confidence": 1.0,
+      "lift": 3.243137254901961,
+      "jumlah": 115,
+      "id": "A04"
+    },
+    {
+      "jika": [
+        "jepe"
+      ],
+      "maka": "indikasi promosi",
+      "support": 0.01405683192261185,
+      "confidence": 1.0,
+      "lift": 3.243137254901961,
+      "jumlah": 93,
+      "id": "A05"
+    },
+    {
+      "jika": [
+        "alexis17",
+        "udah"
+      ],
+      "maka": "indikasi promosi",
+      "support": 0.012998790810157194,
+      "confidence": 1.0,
+      "lift": 3.243137254901961,
+      "jumlah": 86,
+      "id": "A06"
+    },
+    {
+      "jika": [
+        "alexis17",
+        "gak"
+      ],
+      "maka": "indikasi promosi",
+      "support": 0.0125453446191052,
+      "confidence": 1.0,
+      "lift": 3.243137254901961,
+      "jumlah": 83,
+      "id": "A07"
+    },
+    {
+      "jika": [
+        "gue",
+        "udah"
+      ],
+      "maka": "indikasi promosi",
+      "support": 0.011638452237001209,
+      "confidence": 1.0,
+      "lift": 3.243137254901961,
+      "jumlah": 77,
+      "id": "A08"
+    },
+    {
+      "jika": [
+        "mandalika77"
+      ],
+      "maka": "indikasi promosi",
+      "support": 0.011487303506650543,
+      "confidence": 1.0,
+      "lift": 3.243137254901961,
+      "jumlah": 76,
+      "id": "A09"
+    },
+    {
+      "jika": [
+        "gacir"
+      ],
+      "maka": "indikasi promosi",
+      "support": 0.010278113663845224,
+      "confidence": 1.0,
+      "lift": 3.243137254901961,
+      "jumlah": 68,
+      "id": "A10"
+    },
+    {
+      "jika": [
+        "menang"
+      ],
+      "maka": "indikasi promosi",
+      "support": 0.010882708585247884,
+      "confidence": 0.9350649350649352,
+      "lift": 3.032543926661574,
+      "jumlah": 77,
+      "id": "A11"
+    },
+    {
+      "jika": [
+        "gue"
+      ],
+      "maka": "indikasi promosi",
+      "support": 0.028869407496977025,
+      "confidence": 0.8925233644859812,
+      "lift": 2.8945757742349274,
+      "jumlah": 214,
+      "id": "A12"
+    },
+    {
+      "jika": [
+        "main"
+      ],
+      "maka": "indikasi promosi",
+      "support": 0.03688029020556227,
+      "confidence": 0.8652482269503546,
+      "lift": 2.806118759560562,
+      "jumlah": 282,
+      "id": "A13"
+    },
+    {
+      "jika": [
+        "bikin"
+      ],
+      "maka": "indikasi promosi",
+      "support": 0.02357920193470375,
+      "confidence": 0.7058823529411765,
+      "lift": 2.2892733564013845,
+      "jumlah": 221,
+      "id": "A14"
+    },
+    {
+      "jika": [
+        "emang"
+      ],
+      "maka": "indikasi promosi",
+      "support": 0.023428053204353084,
+      "confidence": 0.6919642857142857,
+      "lift": 2.244135154061625,
+      "jumlah": 224,
+      "id": "A15"
+    },
+    {
+      "jika": [
+        "banget"
+      ],
+      "maka": "indikasi promosi",
+      "support": 0.0376360338573156,
+      "confidence": 0.6384615384615385,
+      "lift": 2.070618401206637,
+      "jumlah": 390,
+      "id": "A16"
+    },
+    {
+      "jika": [
+        "udah"
+      ],
+      "maka": "indikasi promosi",
+      "support": 0.02629987908101572,
+      "confidence": 0.6281588447653429,
+      "lift": 2.037205351454661,
+      "jumlah": 277,
+      "id": "A17"
+    },
+    {
+      "jika": [
+        "tuh"
+      ],
+      "maka": "indikasi promosi",
+      "support": 0.01133615477629988,
+      "confidence": 0.6198347107438017,
+      "lift": 2.010209042294604,
+      "jumlah": 121,
+      "id": "A18"
+    },
+    {
+      "jika": [
+        "sih"
+      ],
+      "maka": "indikasi promosi",
+      "support": 0.02357920193470375,
+      "confidence": 0.609375,
+      "lift": 1.9762867647058824,
+      "jumlah": 256,
+      "id": "A19"
+    }
+  ]
+}

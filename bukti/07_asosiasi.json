@@ -1,0 +1,350 @@
+{
+  "jumlah_transaksi": 8270,
+  "jumlah_item": 53,
+  "min_support": 0.01,
+  "min_confidence": 0.6,
+  "min_lift": 1.2,
+  "jumlah_itemset": 80,
+  "jumlah_aturan": 19,
+  "jumlah_aturan_judol": 19,
+  "top_aturan": [
+    {
+      "antecedents": "alexis17",
+      "consequents": "JUDOL",
+      "support": 0.0555,
+      "confidence": 1.0,
+      "lift": 3.2431
+    },
+    {
+      "antecedents": "gacir",
+      "consequents": "JUDOL",
+      "support": 0.01,
+      "confidence": 1.0,
+      "lift": 3.2431
+    },
+    {
+      "antecedents": "jepe",
+      "consequents": "JUDOL",
+      "support": 0.015,
+      "confidence": 1.0,
+      "lift": 3.2431
+    },
+    {
+      "antecedents": "mandalika77",
+      "consequents": "JUDOL",
+      "support": 0.0117,
+      "confidence": 1.0,
+      "lift": 3.2431
+    },
+    {
+      "antecedents": "rezeki",
+      "consequents": "JUDOL",
+      "support": 0.018,
+      "confidence": 1.0,
+      "lift": 3.2431
+    },
+    {
+      "antecedents": "𝘼𝙇𝙀𝙓𝙄𝙎17",
+      "consequents": "JUDOL",
+      "support": 0.0301,
+      "confidence": 1.0,
+      "lift": 3.2431
+    },
+    {
+      "antecedents": "alexis17, gak",
+      "consequents": "JUDOL",
+      "support": 0.0125,
+      "confidence": 1.0,
+      "lift": 3.2431
+    },
+    {
+      "antecedents": "alexis17, gue",
+      "consequents": "JUDOL",
+      "support": 0.0167,
+      "confidence": 1.0,
+      "lift": 3.2431
+    },
+    {
+      "antecedents": "alexis17, udah",
+      "consequents": "JUDOL",
+      "support": 0.0129,
+      "confidence": 1.0,
+      "lift": 3.2431
+    },
+    {
+      "antecedents": "gue, udah",
+      "consequents": "JUDOL",
+      "support": 0.0116,
+      "confidence": 1.0,
+      "lift": 3.2431
+    },
+    {
+      "antecedents": "menang",
+      "consequents": "JUDOL",
+      "support": 0.0109,
+      "confidence": 0.9184,
+      "lift": 2.9784
+    },
+    {
+      "antecedents": "gue",
+      "consequents": "JUDOL",
+      "support": 0.0287,
+      "confidence": 0.891,
+      "lift": 2.8896
+    },
+    {
+      "antecedents": "main",
+      "consequents": "JUDOL",
+      "support": 0.037,
+      "confidence": 0.8669,
+      "lift": 2.8113
+    },
+    {
+      "antecedents": "bikin",
+      "consequents": "JUDOL",
+      "support": 0.0239,
+      "confidence": 0.7071,
+      "lift": 2.2934
+    },
+    {
+      "antecedents": "emang",
+      "consequents": "JUDOL",
+      "support": 0.0224,
+      "confidence": 0.6852,
+      "lift": 2.2221
+    }
+  ],
+  "top_aturan_judol": [
+    {
+      "antecedents": "alexis17",
+      "consequents": "JUDOL",
+      "support": 0.0555,
+      "confidence": 1.0,
+      "lift": 3.2431
+    },
+    {
+      "antecedents": "gacir",
+      "consequents": "JUDOL",
+      "support": 0.01,
+      "confidence": 1.0,
+      "lift": 3.2431
+    },
+    {
+      "antecedents": "jepe",
+      "consequents": "JUDOL",
+      "support": 0.015,
+      "confidence": 1.0,
+      "lift": 3.2431
+    },
+    {
+      "antecedents": "mandalika77",
+      "consequents": "JUDOL",
+      "support": 0.0117,
+      "confidence": 1.0,
+      "lift": 3.2431
+    },
+    {
+      "antecedents": "rezeki",
+      "consequents": "JUDOL",
+      "support": 0.018,
+      "confidence": 1.0,
+      "lift": 3.2431
+    },
+    {
+      "antecedents": "𝘼𝙇𝙀𝙓𝙄𝙎17",
+      "consequents": "JUDOL",
+      "support": 0.0301,
+      "confidence": 1.0,
+      "lift": 3.2431
+    },
+    {
+      "antecedents": "alexis17, gak",
+      "consequents": "JUDOL",
+      "support": 0.0125,
+      "confidence": 1.0,
+      "lift": 3.2431
+    },
+    {
+      "antecedents": "alexis17, gue",
+      "consequents": "JUDOL",
+      "support": 0.0167,
+      "confidence": 1.0,
+      "lift": 3.2431
+    },
+    {
+      "antecedents": "alexis17, udah",
+      "consequents": "JUDOL",
+      "support": 0.0129,
+      "confidence": 1.0,
+      "lift": 3.2431
+    },
+    {
+      "antecedents": "gue, udah",
+      "consequents": "JUDOL",
+      "support": 0.0116,
+      "confidence": 1.0,
+      "lift": 3.2431
+    },
+    {
+      "antecedents": "menang",
+      "consequents": "JUDOL",
+      "support": 0.0109,
+      "confidence": 0.9184,
+      "lift": 2.9784
+    },
+    {
+      "antecedents": "gue",
+      "consequents": "JUDOL",
+      "support": 0.0287,
+      "confidence": 0.891,
+      "lift": 2.8896
+    },
+    {
+      "antecedents": "main",
+      "consequents": "JUDOL",
+      "support": 0.037,
+      "confidence": 0.8669,
+      "lift": 2.8113
+    },
+    {
+      "antecedents": "bikin",
+      "consequents": "JUDOL",
+      "support": 0.0239,
+      "confidence": 0.7071,
+      "lift": 2.2934
+    },
+    {
+      "antecedents": "emang",
+      "consequents": "JUDOL",
+      "support": 0.0224,
+      "confidence": 0.6852,
+      "lift": 2.2221
+    }
+  ],
+  "kata_sering": {
+    "promosi": [
+      [
+        "alexis17",
+        459,
+        0.18
+      ],
+      [
+        "banget",
+        311,
+        0.122
+      ],
+      [
+        "main",
+        306,
+        0.12
+      ],
+      [
+        "𝘼𝙇𝙀𝙓𝙄𝙎17",
+        249,
+        0.0976
+      ],
+      [
+        "gue",
+        237,
+        0.0929
+      ],
+      [
+        "gak",
+        233,
+        0.0914
+      ],
+      [
+        "udah",
+        207,
+        0.0812
+      ],
+      [
+        "bikin",
+        198,
+        0.0776
+      ],
+      [
+        "sih",
+        193,
+        0.0757
+      ],
+      [
+        "emang",
+        185,
+        0.0725
+      ],
+      [
+        "rezeki",
+        149,
+        0.0584
+      ],
+      [
+        "jepe",
+        124,
+        0.0486
+      ]
+    ],
+    "normal": [
+      [
+        "bang",
+        430,
+        0.0752
+      ],
+      [
+        "yg",
+        361,
+        0.0631
+      ],
+      [
+        "nya",
+        361,
+        0.0631
+      ],
+      [
+        "ya",
+        278,
+        0.0486
+      ],
+      [
+        "ga",
+        231,
+        0.0404
+      ],
+      [
+        "aja",
+        220,
+        0.0385
+      ],
+      [
+        "beli",
+        211,
+        0.0369
+      ],
+      [
+        "gak",
+        211,
+        0.0369
+      ],
+      [
+        "mobil",
+        184,
+        0.0322
+      ],
+      [
+        "banget",
+        175,
+        0.0306
+      ],
+      [
+        "ahok",
+        168,
+        0.0294
+      ],
+      [
+        "mas",
+        162,
+        0.0283
+      ]
+    ]
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "baris_cocok": 8270,
+  "latih": 6616,
+  "uji": 1654,
+  "arsip": {
+    "Naive Bayes": {
+      "tn": 1114,
+      "fp": 30,
+      "fn": 17,
+      "tp": 493,
+      "akurasi": 0.9716,
+      "auc": 0.9947,
+      "presisi_macro": 0.9638,
+      "recall_macro": 0.9702,
+      "f1_macro": 0.9669,
+      "presisi_judol": 0.9426,
+      "recall_judol": 0.9667,
+      "f1_judol": 0.9545
+    },
+    "Regresi Logistik": {
+      "tn": 1136,
+      "fp": 8,
+      "fn": 18,
+      "tp": 492,
+      "akurasi": 0.9843,
+      "auc": 0.9976,
+      "presisi_macro": 0.9842,
+      "recall_macro": 0.9789,
+      "f1_macro": 0.9815,
+      "presisi_judol": 0.984,
+      "recall_judol": 0.9647,
+      "f1_judol": 0.9743
+    },
+    "SVM": {
+      "tn": 1134,
+      "fp": 10,
+      "fn": 14,
+      "tp": 496,
+      "akurasi": 0.9855,
+      "auc": 0.9973,
+      "presisi_macro": 0.984,
+      "recall_macro": 0.9819,
+      "f1_macro": 0.983,
+      "presisi_judol": 0.9802,
+      "recall_judol": 0.9725,
+      "f1_judol": 0.9764
+    },
+    "Decision Tree": {
+      "tn": 1101,
+      "fp": 43,
+      "fn": 45,
+      "tp": 465,
+      "akurasi": 0.9468,
+      "auc": 0.9371,
+      "presisi_macro": 0.938,
+      "recall_macro": 0.9371,
+      "f1_macro": 0.9376,
+      "presisi_judol": 0.9154,
+      "recall_judol": 0.9118,
+      "f1_judol": 0.9136
+    },
+    "K-NN": {
+      "tn": 1111,
+      "fp": 33,
+      "fn": 34,
+      "tp": 476,
+      "akurasi": 0.9595,
+      "auc": 0.9917,
+      "presisi_macro": 0.9527,
+      "recall_macro": 0.9522,
+      "f1_macro": 0.9525,
+      "presisi_judol": 0.9352,
+      "recall_judol": 0.9333,
+      "f1_judol": 0.9342
+    },
+    "Random Forest": {
+      "tn": 1136,
+      "fp": 8,
+      "fn": 24,
+      "tp": 486,
+      "akurasi": 0.9807,
+      "auc": 0.9946,
+      "presisi_macro": 0.9816,
+      "recall_macro": 0.973,
+      "f1_macro": 0.9771,
+      "presisi_judol": 0.9838,
+      "recall_judol": 0.9529,
+      "f1_judol": 0.9681
+    },
+    "JST (MLP)": {
+      "tn": 1132,
+      "fp": 12,
+      "fn": 17,
+      "tp": 493,
+      "akurasi": 0.9825,
+      "auc": 0.9969,
+      "presisi_macro": 0.9807,
+      "recall_macro": 0.9781,
+      "f1_macro": 0.9794,
+      "presisi_judol": 0.9762,
+      "recall_judol": 0.9667,
+      "f1_judol": 0.9714
+    },
+    "embedding_lr": {
+      "tn": 1058,
+      "fp": 86,
+      "fn": 62,
+      "tp": 448,
+      "akurasi": 0.9105,
+      "auc": 0.9664,
+      "presisi_macro": 0.8918,
+      "recall_macro": 0.9016,
+      "f1_macro": 0.8964,
+      "presisi_judol": 0.839,
+      "recall_judol": 0.8784,
+      "f1_judol": 0.8582
+    },
+    "finetune": {
+      "tn": 1140,
+      "fp": 4,
+      "fn": 23,
+      "tp": 487,
+      "akurasi": 0.9837,
+      "auc": 0.9937,
+      "presisi_macro": 0.986,
+      "recall_macro": 0.9757,
+      "f1_macro": 0.9807,
+      "presisi_judol": 0.9919,
+      "recall_judol": 0.9549,
+      "f1_judol": 0.973
+    }
+  },
+  "pelatihan_ulang": {
+    "Naive Bayes": {
+      "tn": 1114,
+      "fp": 30,
+      "fn": 17,
+      "tp": 493,
+      "akurasi": 0.9716,
+      "auc": 0.9947,
+      "presisi_macro": 0.9638,
+      "recall_macro": 0.9702,
+      "f1_macro": 0.9669,
+      "presisi_judol": 0.9426,
+      "recall_judol": 0.9667,
+      "f1_judol": 0.9545
+    },
+    "Regresi Logistik": {
+      "tn": 1136,
+      "fp": 8,
+      "fn": 18,
+      "tp": 492,
+      "akurasi": 0.9843,
+      "auc": 0.9976,
+      "presisi_macro": 0.9842,
+      "recall_macro": 0.9789,
+      "f1_macro": 0.9815,
+      "presisi_judol": 0.984,
+      "recall_judol": 0.9647,
+      "f1_judol": 0.9743
+    },
+    "SVM": {
+      "tn": 1134,
+      "fp": 10,
+      "fn": 14,
+      "tp": 496,
+      "akurasi": 0.9855,
+      "auc": 0.9973,
+      "presisi_macro": 0.984,
+      "recall_macro": 0.9819,
+      "f1_macro": 0.983,
+      "presisi_judol": 0.9802,
+      "recall_judol": 0.9725,
+      "f1_judol": 0.9764
+    },
+    "Decision Tree": {
+      "tn": 1101,
+      "fp": 43,
+      "fn": 45,
+      "tp": 465,
+      "akurasi": 0.9468,
+      "auc": 0.9371,
+      "presisi_macro": 0.938,
+      "recall_macro": 0.9371,
+      "f1_macro": 0.9376,
+      "presisi_judol": 0.9154,
+      "recall_judol": 0.9118,
+      "f1_judol": 0.9136
+    },
+    "K-NN": {
+      "tn": 1112,
+      "fp": 32,
+      "fn": 36,
+      "tp": 474,
+      "akurasi": 0.9589,
+      "auc": 0.9906,
+      "presisi_macro": 0.9527,
+      "recall_macro": 0.9507,
+      "f1_macro": 0.9517,
+      "presisi_judol": 0.9368,
+      "recall_judol": 0.9294,
+      "f1_judol": 0.9331
+    },
+    "Random Forest": {
+      "tn": 1136,
+      "fp": 8,
+      "fn": 24,
+      "tp": 486,
+      "akurasi": 0.9807,
+      "auc": 0.9946,
+      "presisi_macro": 0.9816,
+      "recall_macro": 0.973,
+      "f1_macro": 0.9771,
+      "presisi_judol": 0.9838,
+      "recall_judol": 0.9529,
+      "f1_judol": 0.9681
+    },
+    "JST (MLP)": {
+      "tn": 1132,
+      "fp": 12,
+      "fn": 17,
+      "tp": 493,
+      "akurasi": 0.9825,
+      "auc": 0.9969,
+      "presisi_macro": 0.9807,
+      "recall_macro": 0.9781,
+      "f1_macro": 0.9794,
+      "presisi_judol": 0.9762,
+      "recall_judol": 0.9667,
+      "f1_judol": 0.9714
+    }
+  },
+  "uji_terpisah_per_video": {
+    "lipatan": [
+      {
+        "n": 1828,
+        "video": 6,
+        "promosi": 435,
+        "f1_macro": 0.968806
+      },
+      {
+        "n": 1676,
+        "video": 7,
+        "promosi": 456,
+        "f1_macro": 0.961534
+      },
+      {
+        "n": 1877,
+        "video": 9,
+        "promosi": 635,
+        "f1_macro": 0.966337
+      },
+      {
+        "n": 1423,
+        "video": 5,
+        "promosi": 537,
+        "f1_macro": 0.978402
+      },
+      {
+        "n": 1466,
+        "video": 5,
+        "promosi": 487,
+        "f1_macro": 0.967263
+      }
+    ],
+    "rerata": 0.9685
+  }
+}

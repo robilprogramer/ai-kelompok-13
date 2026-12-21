@@ -1,0 +1,916 @@
+{
+  "data": {
+    "data_mentah": 10230,
+    "normal_mentah": 6021,
+    "promosi_mentah": 4209,
+    "hapus_kurang_10": {
+      "normal": 269,
+      "promosi": 6
+    },
+    "hapus_lebih_70": {
+      "normal": 0,
+      "promosi": 106
+    },
+    "setelah_filter_panjang": 9849,
+    "konflik_teks_unik": 7,
+    "konflik_baris": 15,
+    "setelah_hapus_konflik": 9834,
+    "duplikat_promosi": 1539,
+    "duplikat_normal": 25,
+    "data_akhir": 8270,
+    "normal_akhir": 5720,
+    "promosi_akhir": 2550,
+    "latih": 6616,
+    "latih_normal": 4576,
+    "latih_promosi": 2040,
+    "uji": 1654,
+    "uji_normal": 1144,
+    "uji_promosi": 510,
+    "panjang_rerata": 32.48778718258767,
+    "panjang_min": 10,
+    "panjang_maks": 70,
+    "kata_unik": 9490
+  },
+  "fitur": {
+    "perbandingan": {
+      "kata": {
+        "jumlah_fitur": 5442,
+        "f1_macro_cv": 0.9584513957576242,
+        "sd_cv": 0.004470114749600074
+      },
+      "karakter": {
+        "jumlah_fitur": 19162,
+        "f1_macro_cv": 0.978945023631437,
+        "sd_cv": 0.004295423036066528
+      },
+      "gabungan": {
+        "jumlah_fitur": 24604,
+        "f1_macro_cv": 0.9784233762790455,
+        "sd_cv": 0.003859108617266256
+      }
+    },
+    "dipilih": "karakter"
+  },
+  "ketidakseimbangan": {
+    "tanpa penanganan": {
+      "akurasi": 0.9819,
+      "presisi_macro": 0.986,
+      "recall_macro": 0.9717,
+      "f1_macro": 0.9784,
+      "presisi_judol": 0.9959,
+      "recall_judol": 0.9451,
+      "f1_judol": 0.9698,
+      "tn": 1142,
+      "fp": 2,
+      "fn": 28,
+      "tp": 482,
+      "auc": 0.997
+    },
+    "class_weight balanced": {
+      "akurasi": 0.9837,
+      "presisi_macro": 0.9838,
+      "recall_macro": 0.9779,
+      "f1_macro": 0.9807,
+      "presisi_judol": 0.984,
+      "recall_judol": 0.9627,
+      "f1_judol": 0.9732,
+      "tn": 1136,
+      "fp": 8,
+      "fn": 19,
+      "tp": 491,
+      "auc": 0.9971
+    },
+    "SMOTE": {
+      "akurasi": 0.9831,
+      "presisi_macro": 0.9833,
+      "recall_macro": 0.9769,
+      "f1_macro": 0.98,
+      "presisi_judol": 0.9839,
+      "recall_judol": 0.9608,
+      "f1_judol": 0.9722,
+      "tn": 1136,
+      "fp": 8,
+      "fn": 20,
+      "tp": 490,
+      "auc": 0.9971
+    }
+  },
+  "klasifikasi": {
+    "Naive Bayes": {
+      "akurasi": 0.9716,
+      "presisi_macro": 0.9638,
+      "recall_macro": 0.9702,
+      "f1_macro": 0.9669,
+      "presisi_judol": 0.9426,
+      "recall_judol": 0.9667,
+      "f1_judol": 0.9545,
+      "tn": 1114,
+      "fp": 30,
+      "fn": 17,
+      "tp": 493,
+      "auc": 0.9947,
+      "parameter_terbaik": {
+        "alpha": 0.1
+      },
+      "f1_macro_cv": 0.9692,
+      "sd_cv": 0.0037,
+      "waktu_latih_detik": 1.6435,
+      "penanganan_kelas": "SMOTE"
+    },
+    "Regresi Logistik": {
+      "akurasi": 0.9843,
+      "presisi_macro": 0.9842,
+      "recall_macro": 0.9789,
+      "f1_macro": 0.9815,
+      "presisi_judol": 0.984,
+      "recall_judol": 0.9647,
+      "f1_judol": 0.9743,
+      "tn": 1136,
+      "fp": 8,
+      "fn": 18,
+      "tp": 492,
+      "auc": 0.9976,
+      "parameter_terbaik": {
+        "C": 5
+      },
+      "f1_macro_cv": 0.9809,
+      "sd_cv": 0.0028,
+      "waktu_latih_detik": 1.0555,
+      "penanganan_kelas": "class_weight balanced"
+    },
+    "SVM": {
+      "akurasi": 0.9855,
+      "presisi_macro": 0.984,
+      "recall_macro": 0.9819,
+      "f1_macro": 0.983,
+      "presisi_judol": 0.9802,
+      "recall_judol": 0.9725,
+      "f1_judol": 0.9764,
+      "tn": 1134,
+      "fp": 10,
+      "fn": 14,
+      "tp": 496,
+      "auc": 0.9973,
+      "parameter_terbaik": {
+        "C": 2
+      },
+      "f1_macro_cv": 0.9839,
+      "sd_cv": 0.0027,
+      "waktu_latih_detik": 0.7164,
+      "penanganan_kelas": "class_weight balanced"
+    },
+    "Decision Tree": {
+      "akurasi": 0.9468,
+      "presisi_macro": 0.938,
+      "recall_macro": 0.9371,
+      "f1_macro": 0.9376,
+      "presisi_judol": 0.9154,
+      "recall_judol": 0.9118,
+      "f1_judol": 0.9136,
+      "tn": 1101,
+      "fp": 43,
+      "fn": 45,
+      "tp": 465,
+      "auc": 0.9371,
+      "parameter_terbaik": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "f1_macro_cv": 0.9321,
+      "sd_cv": 0.0083,
+      "waktu_latih_detik": 16.4383,
+      "penanganan_kelas": "class_weight balanced"
+    },
+    "K-NN": {
+      "akurasi": 0.9595,
+      "presisi_macro": 0.9527,
+      "recall_macro": 0.9522,
+      "f1_macro": 0.9525,
+      "presisi_judol": 0.9352,
+      "recall_judol": 0.9333,
+      "f1_judol": 0.9342,
+      "tn": 1111,
+      "fp": 33,
+      "fn": 34,
+      "tp": 476,
+      "auc": 0.9917,
+      "parameter_terbaik": {
+        "n_neighbors": 15
+      },
+      "f1_macro_cv": 0.9532,
+      "sd_cv": 0.0043,
+      "waktu_latih_detik": 3.5327,
+      "penanganan_kelas": "tidak ada"
+    },
+    "Random Forest": {
+      "akurasi": 0.9807,
+      "presisi_macro": 0.9816,
+      "recall_macro": 0.973,
+      "f1_macro": 0.9771,
+      "presisi_judol": 0.9838,
+      "recall_judol": 0.9529,
+      "f1_judol": 0.9681,
+      "tn": 1136,
+      "fp": 8,
+      "fn": 24,
+      "tp": 486,
+      "auc": 0.9946,
+      "parameter_terbaik": {
+        "max_features": "sqrt"
+      },
+      "f1_macro_cv": 0.9743,
+      "sd_cv": 0.0037,
+      "waktu_latih_detik": 47.2823,
+      "penanganan_kelas": "class_weight balanced"
+    },
+    "JST (MLP)": {
+      "akurasi": 0.9825,
+      "presisi_macro": 0.9807,
+      "recall_macro": 0.9781,
+      "f1_macro": 0.9794,
+      "presisi_judol": 0.9762,
+      "recall_judol": 0.9667,
+      "f1_judol": 0.9714,
+      "tn": 1132,
+      "fp": 12,
+      "fn": 17,
+      "tp": 493,
+      "auc": 0.9969,
+      "parameter_terbaik": {
+        "alpha": 0.001
+      },
+      "f1_macro_cv": 0.9782,
+      "sd_cv": 0.0038,
+      "waktu_latih_detik": 305.7282,
+      "penanganan_kelas": "SMOTE"
+    }
+  },
+  "regresi": {
+    "baseline_rerata": {
+      "mae": 0.4265,
+      "mse": 0.2133,
+      "rmse": 0.4618,
+      "r2": 0.0
+    },
+    "regresi_linear": {
+      "mae": 0.1004,
+      "mse": 0.0226,
+      "rmse": 0.1502,
+      "r2": 0.8942,
+      "alpha": 0.1,
+      "prediksi_min": -0.2452,
+      "prediksi_maks": 1.4014,
+      "di_luar_0_1": 0.4008,
+      "akurasi": 0.9849,
+      "f1_macro": 0.9821,
+      "presisi_judol": 0.9939,
+      "recall_judol": 0.9569,
+      "f1_judol": 0.975
+    },
+    "regresi_logistik": {
+      "mae": 0.0647,
+      "mse": 0.0161,
+      "rmse": 0.1268,
+      "r2": 0.9246,
+      "C": 5,
+      "prediksi_min": 0.0009,
+      "prediksi_maks": 1.0,
+      "di_luar_0_1": 0.0,
+      "akurasi": 0.9843,
+      "f1_macro": 0.9815,
+      "presisi_judol": 0.984,
+      "recall_judol": 0.9647,
+      "f1_judol": 0.9743
+    }
+  },
+  "klastering": {
+    "svd_variansi": 0.1937267841093371,
+    "kmeans": {
+      "2": {
+        "jumlah_klaster": 2,
+        "ari": -0.05,
+        "nmi": 0.0303,
+        "kemurnian": 0.6917,
+        "silhouette": 0.0221,
+        "davies_bouldin": 3.9577,
+        "calinski_harabasz": 176.1345,
+        "bagian_noise": 0.0,
+        "inertia": 7760.2294
+      },
+      "3": {
+        "jumlah_klaster": 3,
+        "ari": -0.0691,
+        "nmi": 0.0419,
+        "kemurnian": 0.6917,
+        "silhouette": 0.0306,
+        "davies_bouldin": 3.5651,
+        "calinski_harabasz": 176.1373,
+        "bagian_noise": 0.0,
+        "inertia": 7601.6252
+      },
+      "4": {
+        "jumlah_klaster": 4,
+        "ari": 0.0716,
+        "nmi": 0.0879,
+        "kemurnian": 0.7469,
+        "silhouette": 0.0338,
+        "davies_bouldin": 4.527,
+        "calinski_harabasz": 154.8155,
+        "bagian_noise": 0.0,
+        "inertia": 7503.9198
+      },
+      "5": {
+        "jumlah_klaster": 5,
+        "ari": 0.0781,
+        "nmi": 0.0777,
+        "kemurnian": 0.7403,
+        "silhouette": 0.0397,
+        "davies_bouldin": 4.2801,
+        "calinski_harabasz": 153.3085,
+        "bagian_noise": 0.0,
+        "inertia": 7378.1164
+      },
+      "6": {
+        "jumlah_klaster": 6,
+        "ari": 0.0572,
+        "nmi": 0.0954,
+        "kemurnian": 0.7578,
+        "silhouette": 0.0468,
+        "davies_bouldin": 3.9712,
+        "calinski_harabasz": 151.2381,
+        "bagian_noise": 0.0,
+        "inertia": 7261.1237
+      },
+      "7": {
+        "jumlah_klaster": 7,
+        "ari": 0.0382,
+        "nmi": 0.0777,
+        "kemurnian": 0.742,
+        "silhouette": 0.0511,
+        "davies_bouldin": 3.711,
+        "calinski_harabasz": 148.6279,
+        "bagian_noise": 0.0,
+        "inertia": 7153.5178
+      },
+      "8": {
+        "jumlah_klaster": 8,
+        "ari": 0.041,
+        "nmi": 0.0875,
+        "kemurnian": 0.747,
+        "silhouette": 0.0582,
+        "davies_bouldin": 3.1718,
+        "calinski_harabasz": 149.8091,
+        "bagian_noise": 0.0,
+        "inertia": 7032.8893
+      },
+      "9": {
+        "jumlah_klaster": 9,
+        "ari": 0.036,
+        "nmi": 0.0622,
+        "kemurnian": 0.7422,
+        "silhouette": 0.062,
+        "davies_bouldin": 3.6853,
+        "calinski_harabasz": 144.2324,
+        "bagian_noise": 0.0,
+        "inertia": 6954.2137
+      },
+      "10": {
+        "jumlah_klaster": 10,
+        "ari": 0.0393,
+        "nmi": 0.0771,
+        "kemurnian": 0.7464,
+        "silhouette": 0.0665,
+        "davies_bouldin": 2.9959,
+        "calinski_harabasz": 143.3687,
+        "bagian_noise": 0.0,
+        "inertia": 6854.7472,
+        "is_terbaik": true
+      }
+    },
+    "k_terbaik_silhouette": 10,
+    "hierarki": {
+      "2": {
+        "jumlah_klaster": 2,
+        "ari": -0.0169,
+        "nmi": 0.0137,
+        "kemurnian": 0.6917,
+        "silhouette": 0.0143,
+        "davies_bouldin": 1.54,
+        "calinski_harabasz": 118.8963,
+        "bagian_noise": 0.0
+      },
+      "10": {
+        "jumlah_klaster": 10,
+        "ari": 0.0447,
+        "nmi": 0.0919,
+        "kemurnian": 0.747,
+        "silhouette": 0.0265,
+        "davies_bouldin": 3.1905,
+        "calinski_harabasz": 101.0124,
+        "bagian_noise": 0.0
+      }
+    },
+    "dbscan": {
+      "0.05": {
+        "jumlah_klaster": 51,
+        "ari": -0.0219,
+        "nmi": 0.0542,
+        "kemurnian": 0.0611,
+        "silhouette": 0.963,
+        "davies_bouldin": 0.0756,
+        "calinski_harabasz": 18040.9429,
+        "bagian_noise": 0.9374
+      },
+      "0.1": {
+        "jumlah_klaster": 101,
+        "ari": -0.0214,
+        "nmi": 0.0816,
+        "kemurnian": 0.1235,
+        "silhouette": 0.9068,
+        "davies_bouldin": 0.1512,
+        "calinski_harabasz": 3649.8414,
+        "bagian_noise": 0.8727
+      },
+      "0.15": {
+        "jumlah_klaster": 134,
+        "ari": -0.0242,
+        "nmi": 0.0915,
+        "kemurnian": 0.1788,
+        "silhouette": 0.8705,
+        "davies_bouldin": 0.2041,
+        "calinski_harabasz": 1625.4102,
+        "bagian_noise": 0.8138
+      },
+      "0.2": {
+        "jumlah_klaster": 162,
+        "ari": -0.0242,
+        "nmi": 0.0979,
+        "kemurnian": 0.2305,
+        "silhouette": 0.8325,
+        "davies_bouldin": 0.2442,
+        "calinski_harabasz": 988.7763,
+        "bagian_noise": 0.7586
+      },
+      "0.25": {
+        "jumlah_klaster": 175,
+        "ari": -0.0251,
+        "nmi": 0.1013,
+        "kemurnian": 0.2695,
+        "silhouette": 0.7891,
+        "davies_bouldin": 0.3007,
+        "calinski_harabasz": 678.8302,
+        "bagian_noise": 0.716
+      },
+      "0.3": {
+        "jumlah_klaster": 195,
+        "ari": -0.0159,
+        "nmi": 0.1044,
+        "kemurnian": 0.3085,
+        "silhouette": 0.7458,
+        "davies_bouldin": 0.362,
+        "calinski_harabasz": 492.426,
+        "bagian_noise": 0.6718
+      },
+      "0.35": {
+        "jumlah_klaster": 212,
+        "ari": -0.0152,
+        "nmi": 0.1069,
+        "kemurnian": 0.345,
+        "silhouette": 0.7127,
+        "davies_bouldin": 0.4178,
+        "calinski_harabasz": 370.0208,
+        "bagian_noise": 0.6328
+      },
+      "0.4": {
+        "jumlah_klaster": 230,
+        "ari": -0.0089,
+        "nmi": 0.1079,
+        "kemurnian": 0.3852,
+        "silhouette": 0.6672,
+        "davies_bouldin": 0.4926,
+        "calinski_harabasz": 268.3544,
+        "bagian_noise": 0.5869
+      },
+      "0.45": {
+        "jumlah_klaster": 245,
+        "ari": 0.0046,
+        "nmi": 0.1132,
+        "kemurnian": 0.4284,
+        "silhouette": 0.6131,
+        "davies_bouldin": 0.672,
+        "calinski_harabasz": 194.5887,
+        "bagian_noise": 0.5387
+      },
+      "0.5": {
+        "jumlah_klaster": 243,
+        "ari": 0.0083,
+        "nmi": 0.1142,
+        "kemurnian": 0.4701,
+        "silhouette": 0.5342,
+        "davies_bouldin": 0.7729,
+        "calinski_harabasz": 128.2448,
+        "bagian_noise": 0.4888,
+        "is_terbaik": true
+      },
+      "0.55": {
+        "jumlah_klaster": 225,
+        "ari": 0.0201,
+        "nmi": 0.1151,
+        "kemurnian": 0.5143,
+        "silhouette": 0.3772,
+        "davies_bouldin": 1.1307,
+        "calinski_harabasz": 64.7475,
+        "bagian_noise": 0.4304
+      },
+      "0.6": {
+        "jumlah_klaster": 195,
+        "ari": 0.0329,
+        "nmi": 0.1201,
+        "kemurnian": 0.5757,
+        "silhouette": 0.2146,
+        "davies_bouldin": 1.3666,
+        "calinski_harabasz": 42.2174,
+        "bagian_noise": 0.3518
+      }
+    },
+    "eps_terbaik": 0.5,
+    "silhouette_k2": 0.0221,
+    "komposisi_klaster_vs_label": {
+      "0": {
+        "0": 96,
+        "1": 3619,
+        "2": 360,
+        "3": 239,
+        "4": 549,
+        "5": 257,
+        "6": 74,
+        "7": 157,
+        "8": 164,
+        "9": 205
+      },
+      "1": {
+        "0": 316,
+        "1": 1435,
+        "2": 30,
+        "3": 63,
+        "4": 43,
+        "5": 35,
+        "6": 182,
+        "7": 263,
+        "8": 183,
+        "9": 0
+      }
+    }
+  },
+  "asosiasi": {
+    "jumlah_transaksi": 8270,
+    "jumlah_item": 53,
+    "min_support": 0.01,
+    "min_confidence": 0.6,
+    "min_lift": 1.2,
+    "jumlah_itemset": 80,
+    "jumlah_aturan": 19,
+    "jumlah_aturan_judol": 19,
+    "top_aturan": [
+      {
+        "antecedents": "alexis17",
+        "consequents": "JUDOL",
+        "support": 0.0555,
+        "confidence": 1.0,
+        "lift": 3.2431
+      },
+      {
+        "antecedents": "gacir",
+        "consequents": "JUDOL",
+        "support": 0.01,
+        "confidence": 1.0,
+        "lift": 3.2431
+      },
+      {
+        "antecedents": "jepe",
+        "consequents": "JUDOL",
+        "support": 0.015,
+        "confidence": 1.0,
+        "lift": 3.2431
+      },
+      {
+        "antecedents": "mandalika77",
+        "consequents": "JUDOL",
+        "support": 0.0117,
+        "confidence": 1.0,
+        "lift": 3.2431
+      },
+      {
+        "antecedents": "rezeki",
+        "consequents": "JUDOL",
+        "support": 0.018,
+        "confidence": 1.0,
+        "lift": 3.2431
+      },
+      {
+        "antecedents": "𝘼𝙇𝙀𝙓𝙄𝙎17",
+        "consequents": "JUDOL",
+        "support": 0.0301,
+        "confidence": 1.0,
+        "lift": 3.2431
+      },
+      {
+        "antecedents": "alexis17, gak",
+        "consequents": "JUDOL",
+        "support": 0.0125,
+        "confidence": 1.0,
+        "lift": 3.2431
+      },
+      {
+        "antecedents": "alexis17, gue",
+        "consequents": "JUDOL",
+        "support": 0.0167,
+        "confidence": 1.0,
+        "lift": 3.2431
+      },
+      {
+        "antecedents": "alexis17, udah",
+        "consequents": "JUDOL",
+        "support": 0.0129,
+        "confidence": 1.0,
+        "lift": 3.2431
+      },
+      {
+        "antecedents": "gue, udah",
+        "consequents": "JUDOL",
+        "support": 0.0116,
+        "confidence": 1.0,
+        "lift": 3.2431
+      },
+      {
+        "antecedents": "menang",
+        "consequents": "JUDOL",
+        "support": 0.0109,
+        "confidence": 0.9184,
+        "lift": 2.9784
+      },
+      {
+        "antecedents": "gue",
+        "consequents": "JUDOL",
+        "support": 0.0287,
+        "confidence": 0.891,
+        "lift": 2.8896
+      },
+      {
+        "antecedents": "main",
+        "consequents": "JUDOL",
+        "support": 0.037,
+        "confidence": 0.8669,
+        "lift": 2.8113
+      },
+      {
+        "antecedents": "bikin",
+        "consequents": "JUDOL",
+        "support": 0.0239,
+        "confidence": 0.7071,
+        "lift": 2.2934
+      },
+      {
+        "antecedents": "emang",
+        "consequents": "JUDOL",
+        "support": 0.0224,
+        "confidence": 0.6852,
+        "lift": 2.2221
+      }
+    ],
+    "top_aturan_judol": [
+      {
+        "antecedents": "alexis17",
+        "consequents": "JUDOL",
+        "support": 0.0555,
+        "confidence": 1.0,
+        "lift": 3.2431
+      },
+      {
+        "antecedents": "gacir",
+        "consequents": "JUDOL",
+        "support": 0.01,
+        "confidence": 1.0,
+        "lift": 3.2431
+      },
+      {
+        "antecedents": "jepe",
+        "consequents": "JUDOL",
+        "support": 0.015,
+        "confidence": 1.0,
+        "lift": 3.2431
+      },
+      {
+        "antecedents": "mandalika77",
+        "consequents": "JUDOL",
+        "support": 0.0117,
+        "confidence": 1.0,
+        "lift": 3.2431
+      },
+      {
+        "antecedents": "rezeki",
+        "consequents": "JUDOL",
+        "support": 0.018,
+        "confidence": 1.0,
+        "lift": 3.2431
+      },
+      {
+        "antecedents": "𝘼𝙇𝙀𝙓𝙄𝙎17",
+        "consequents": "JUDOL",
+        "support": 0.0301,
+        "confidence": 1.0,
+        "lift": 3.2431
+      },
+      {
+        "antecedents": "alexis17, gak",
+        "consequents": "JUDOL",
+        "support": 0.0125,
+        "confidence": 1.0,
+        "lift": 3.2431
+      },
+      {
+        "antecedents": "alexis17, gue",
+        "consequents": "JUDOL",
+        "support": 0.0167,
+        "confidence": 1.0,
+        "lift": 3.2431
+      },
+      {
+        "antecedents": "alexis17, udah",
+        "consequents": "JUDOL",
+        "support": 0.0129,
+        "confidence": 1.0,
+        "lift": 3.2431
+      },
+      {
+        "antecedents": "gue, udah",
+        "consequents": "JUDOL",
+        "support": 0.0116,
+        "confidence": 1.0,
+        "lift": 3.2431
+      },
+      {
+        "antecedents": "menang",
+        "consequents": "JUDOL",
+        "support": 0.0109,
+        "confidence": 0.9184,
+        "lift": 2.9784
+      },
+      {
+        "antecedents": "gue",
+        "consequents": "JUDOL",
+        "support": 0.0287,
+        "confidence": 0.891,
+        "lift": 2.8896
+      },
+      {
+        "antecedents": "main",
+        "consequents": "JUDOL",
+        "support": 0.037,
+        "confidence": 0.8669,
+        "lift": 2.8113
+      },
+      {
+        "antecedents": "bikin",
+        "consequents": "JUDOL",
+        "support": 0.0239,
+        "confidence": 0.7071,
+        "lift": 2.2934
+      },
+      {
+        "antecedents": "emang",
+        "consequents": "JUDOL",
+        "support": 0.0224,
+        "confidence": 0.6852,
+        "lift": 2.2221
+      }
+    ],
+    "kata_sering": {
+      "promosi": [
+        [
+          "alexis17",
+          459,
+          0.18
+        ],
+        [
+          "banget",
+          311,
+          0.122
+        ],
+        [
+          "main",
+          306,
+          0.12
+        ],
+        [
+          "𝘼𝙇𝙀𝙓𝙄𝙎17",
+          249,
+          0.0976
+        ],
+        [
+          "gue",
+          237,
+          0.0929
+        ],
+        [
+          "gak",
+          233,
+          0.0914
+        ],
+        [
+          "udah",
+          207,
+          0.0812
+        ],
+        [
+          "bikin",
+          198,
+          0.0776
+        ],
+        [
+          "sih",
+          193,
+          0.0757
+        ],
+        [
+          "emang",
+          185,
+          0.0725
+        ],
+        [
+          "rezeki",
+          149,
+          0.0584
+        ],
+        [
+          "jepe",
+          124,
+          0.0486
+        ]
+      ],
+      "normal": [
+        [
+          "bang",
+          430,
+          0.0752
+        ],
+        [
+          "yg",
+          361,
+          0.0631
+        ],
+        [
+          "nya",
+          361,
+          0.0631
+        ],
+        [
+          "ya",
+          278,
+          0.0486
+        ],
+        [
+          "ga",
+          231,
+          0.0404
+        ],
+        [
+          "aja",
+          220,
+          0.0385
+        ],
+        [
+          "beli",
+          211,
+          0.0369
+        ],
+        [
+          "gak",
+          211,
+          0.0369
+        ],
+        [
+          "mobil",
+          184,
+          0.0322
+        ],
+        [
+          "banget",
+          175,
+          0.0306
+        ],
+        [
+          "ahok",
+          168,
+          0.0294
+        ],
+        [
+          "mas",
+          162,
+          0.0283
+        ]
+      ]
+    }
+  },
+  "model_klasik_terbaik": "SVM"
+}

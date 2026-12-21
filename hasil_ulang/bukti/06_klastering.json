@@ -1,0 +1,279 @@
+{
+  "svd_variansi": 0.19372678410933716,
+  "kmeans": {
+    "2": {
+      "jumlah_klaster": 2,
+      "ari": -0.05,
+      "nmi": 0.0303,
+      "kemurnian": 0.6917,
+      "silhouette": 0.0221,
+      "davies_bouldin": 3.9577,
+      "calinski_harabasz": 176.1345,
+      "bagian_noise": 0.0,
+      "inertia": 7760.2294
+    },
+    "3": {
+      "jumlah_klaster": 3,
+      "ari": -0.0691,
+      "nmi": 0.0419,
+      "kemurnian": 0.6917,
+      "silhouette": 0.0306,
+      "davies_bouldin": 3.5651,
+      "calinski_harabasz": 176.1373,
+      "bagian_noise": 0.0,
+      "inertia": 7601.6252
+    },
+    "4": {
+      "jumlah_klaster": 4,
+      "ari": 0.0716,
+      "nmi": 0.0879,
+      "kemurnian": 0.7469,
+      "silhouette": 0.0338,
+      "davies_bouldin": 4.527,
+      "calinski_harabasz": 154.8155,
+      "bagian_noise": 0.0,
+      "inertia": 7503.9198
+    },
+    "5": {
+      "jumlah_klaster": 5,
+      "ari": 0.078,
+      "nmi": 0.0777,
+      "kemurnian": 0.7403,
+      "silhouette": 0.0397,
+      "davies_bouldin": 4.2808,
+      "calinski_harabasz": 153.3087,
+      "bagian_noise": 0.0,
+      "inertia": 7378.1158
+    },
+    "6": {
+      "jumlah_klaster": 6,
+      "ari": 0.0572,
+      "nmi": 0.0954,
+      "kemurnian": 0.7578,
+      "silhouette": 0.0468,
+      "davies_bouldin": 3.9712,
+      "calinski_harabasz": 151.2381,
+      "bagian_noise": 0.0,
+      "inertia": 7261.1237
+    },
+    "7": {
+      "jumlah_klaster": 7,
+      "ari": 0.0381,
+      "nmi": 0.0775,
+      "kemurnian": 0.7418,
+      "silhouette": 0.0511,
+      "davies_bouldin": 3.7115,
+      "calinski_harabasz": 148.6276,
+      "bagian_noise": 0.0,
+      "inertia": 7153.5195
+    },
+    "8": {
+      "jumlah_klaster": 8,
+      "ari": 0.0073,
+      "nmi": 0.0526,
+      "kemurnian": 0.7082,
+      "silhouette": 0.0595,
+      "davies_bouldin": 3.3589,
+      "calinski_harabasz": 151.2509,
+      "bagian_noise": 0.0,
+      "inertia": 7025.274
+    },
+    "9": {
+      "jumlah_klaster": 9,
+      "ari": 0.036,
+      "nmi": 0.0622,
+      "kemurnian": 0.7422,
+      "silhouette": 0.062,
+      "davies_bouldin": 3.6853,
+      "calinski_harabasz": 144.2324,
+      "bagian_noise": 0.0,
+      "inertia": 6954.2137
+    },
+    "10": {
+      "jumlah_klaster": 10,
+      "ari": 0.0377,
+      "nmi": 0.0784,
+      "kemurnian": 0.7472,
+      "silhouette": 0.0668,
+      "davies_bouldin": 2.9896,
+      "calinski_harabasz": 144.6282,
+      "bagian_noise": 0.0,
+      "inertia": 6846.6206,
+      "is_terbaik": true
+    }
+  },
+  "k_terbaik_silhouette": 10,
+  "hierarki": {
+    "2": {
+      "jumlah_klaster": 2,
+      "ari": -0.0169,
+      "nmi": 0.0137,
+      "kemurnian": 0.6917,
+      "silhouette": 0.0143,
+      "davies_bouldin": 1.54,
+      "calinski_harabasz": 118.8963,
+      "bagian_noise": 0.0
+    },
+    "10": {
+      "jumlah_klaster": 10,
+      "ari": 0.0447,
+      "nmi": 0.0919,
+      "kemurnian": 0.747,
+      "silhouette": 0.0265,
+      "davies_bouldin": 3.1905,
+      "calinski_harabasz": 101.0124,
+      "bagian_noise": 0.0
+    }
+  },
+  "dbscan": {
+    "0.05": {
+      "jumlah_klaster": 51,
+      "ari": -0.0219,
+      "nmi": 0.0542,
+      "kemurnian": 0.0611,
+      "silhouette": 0.963,
+      "davies_bouldin": 0.0756,
+      "calinski_harabasz": 18040.9429,
+      "bagian_noise": 0.9374
+    },
+    "0.1": {
+      "jumlah_klaster": 101,
+      "ari": -0.0214,
+      "nmi": 0.0816,
+      "kemurnian": 0.1235,
+      "silhouette": 0.9068,
+      "davies_bouldin": 0.1512,
+      "calinski_harabasz": 3649.8414,
+      "bagian_noise": 0.8727
+    },
+    "0.15": {
+      "jumlah_klaster": 134,
+      "ari": -0.0242,
+      "nmi": 0.0915,
+      "kemurnian": 0.1788,
+      "silhouette": 0.8705,
+      "davies_bouldin": 0.2041,
+      "calinski_harabasz": 1625.4102,
+      "bagian_noise": 0.8138
+    },
+    "0.2": {
+      "jumlah_klaster": 162,
+      "ari": -0.0242,
+      "nmi": 0.0979,
+      "kemurnian": 0.2305,
+      "silhouette": 0.8325,
+      "davies_bouldin": 0.2442,
+      "calinski_harabasz": 988.7763,
+      "bagian_noise": 0.7586
+    },
+    "0.25": {
+      "jumlah_klaster": 175,
+      "ari": -0.0251,
+      "nmi": 0.1013,
+      "kemurnian": 0.2695,
+      "silhouette": 0.7891,
+      "davies_bouldin": 0.3007,
+      "calinski_harabasz": 678.8302,
+      "bagian_noise": 0.716
+    },
+    "0.3": {
+      "jumlah_klaster": 195,
+      "ari": -0.0159,
+      "nmi": 0.1044,
+      "kemurnian": 0.3085,
+      "silhouette": 0.7458,
+      "davies_bouldin": 0.362,
+      "calinski_harabasz": 492.426,
+      "bagian_noise": 0.6718
+    },
+    "0.35": {
+      "jumlah_klaster": 212,
+      "ari": -0.0152,
+      "nmi": 0.1069,
+      "kemurnian": 0.345,
+      "silhouette": 0.7127,
+      "davies_bouldin": 0.4178,
+      "calinski_harabasz": 370.0208,
+      "bagian_noise": 0.6328
+    },
+    "0.4": {
+      "jumlah_klaster": 230,
+      "ari": -0.0089,
+      "nmi": 0.1079,
+      "kemurnian": 0.3852,
+      "silhouette": 0.6672,
+      "davies_bouldin": 0.4926,
+      "calinski_harabasz": 268.3544,
+      "bagian_noise": 0.5869
+    },
+    "0.45": {
+      "jumlah_klaster": 245,
+      "ari": 0.0046,
+      "nmi": 0.1132,
+      "kemurnian": 0.4284,
+      "silhouette": 0.6131,
+      "davies_bouldin": 0.672,
+      "calinski_harabasz": 194.5887,
+      "bagian_noise": 0.5387
+    },
+    "0.5": {
+      "jumlah_klaster": 243,
+      "ari": 0.0083,
+      "nmi": 0.1142,
+      "kemurnian": 0.4701,
+      "silhouette": 0.5342,
+      "davies_bouldin": 0.7729,
+      "calinski_harabasz": 128.2448,
+      "bagian_noise": 0.4888,
+      "is_terbaik": true
+    },
+    "0.55": {
+      "jumlah_klaster": 225,
+      "ari": 0.0201,
+      "nmi": 0.1151,
+      "kemurnian": 0.5143,
+      "silhouette": 0.3772,
+      "davies_bouldin": 1.1307,
+      "calinski_harabasz": 64.7475,
+      "bagian_noise": 0.4304
+    },
+    "0.6": {
+      "jumlah_klaster": 195,
+      "ari": 0.0329,
+      "nmi": 0.1201,
+      "kemurnian": 0.5757,
+      "silhouette": 0.2146,
+      "davies_bouldin": 1.3666,
+      "calinski_harabasz": 42.2174,
+      "bagian_noise": 0.3518
+    }
+  },
+  "eps_terbaik": 0.5,
+  "silhouette_k2": 0.0221,
+  "komposisi_klaster_vs_label": {
+    "0": {
+      "0": 98,
+      "1": 3622,
+      "2": 365,
+      "3": 240,
+      "4": 332,
+      "5": 469,
+      "6": 74,
+      "7": 160,
+      "8": 155,
+      "9": 205
+    },
+    "1": {
+      "0": 316,
+      "1": 1443,
+      "2": 30,
+      "3": 64,
+      "4": 25,
+      "5": 42,
+      "6": 182,
+      "7": 262,
+      "8": 186,
+      "9": 0
+    }
+  }
+}

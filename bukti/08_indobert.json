@@ -1,0 +1,54 @@
+{
+  "model": "indolem/indobert-base-uncased",
+  "device": "cpu",
+  "latih": 6616,
+  "uji": 1654,
+  "embedding_lr": {
+    "akurasi": 0.9105,
+    "presisi_macro": 0.8918,
+    "recall_macro": 0.9016,
+    "f1_macro": 0.8964,
+    "presisi_judol": 0.839,
+    "recall_judol": 0.8784,
+    "f1_judol": 0.8582,
+    "auc": 0.9664,
+    "tn": 1058,
+    "fp": 86,
+    "fn": 62,
+    "tp": 448,
+    "parameter_terbaik": {
+      "encoder": "dibekukan",
+      "klasifier": "regresi logistik C = 2"
+    },
+    "penanganan_kelas": "class_weight balanced",
+    "waktu_latih_detik": 0.3,
+    "waktu_embedding_detik": 122.3
+  },
+  "finetune": {
+    "akurasi": 0.9837,
+    "presisi_macro": 0.986,
+    "recall_macro": 0.9757,
+    "f1_macro": 0.9807,
+    "presisi_judol": 0.9919,
+    "recall_judol": 0.9549,
+    "f1_judol": 0.973,
+    "auc": 0.9937,
+    "tn": 1140,
+    "fp": 4,
+    "fn": 23,
+    "tp": 487,
+    "parameter_terbaik": {
+      "lr": 2e-05,
+      "batch": 16,
+      "epoch": 3,
+      "max_len": 64,
+      "warmup": "10%",
+      "potong_gradien": 1.0
+    },
+    "penanganan_kelas": "tidak ada",
+    "waktu_latih_detik": 1666.9
+  },
+  "epoch_finetune": 3,
+  "epoch_terbaik": 2,
+  "f1_validasi_epoch_terbaik": 0.9875
+}

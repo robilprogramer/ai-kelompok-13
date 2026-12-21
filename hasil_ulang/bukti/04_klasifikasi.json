@@ -1,0 +1,150 @@
+{
+  "Naive Bayes": {
+    "akurasi": 0.9716,
+    "presisi_macro": 0.9638,
+    "recall_macro": 0.9702,
+    "f1_macro": 0.9669,
+    "presisi_judol": 0.9426,
+    "recall_judol": 0.9667,
+    "f1_judol": 0.9545,
+    "tn": 1114,
+    "fp": 30,
+    "fn": 17,
+    "tp": 493,
+    "auc": 0.9947,
+    "parameter_terbaik": {
+      "alpha": 0.1
+    },
+    "f1_macro_cv": 0.9673,
+    "sd_cv": 0.004,
+    "waktu_latih_detik": 17.0953,
+    "penanganan_kelas": "SMOTE"
+  },
+  "Regresi Logistik": {
+    "akurasi": 0.9843,
+    "presisi_macro": 0.9842,
+    "recall_macro": 0.9789,
+    "f1_macro": 0.9815,
+    "presisi_judol": 0.984,
+    "recall_judol": 0.9647,
+    "f1_judol": 0.9743,
+    "tn": 1136,
+    "fp": 8,
+    "fn": 18,
+    "tp": 492,
+    "auc": 0.9976,
+    "parameter_terbaik": {
+      "C": 5
+    },
+    "f1_macro_cv": 0.9816,
+    "sd_cv": 0.0025,
+    "waktu_latih_detik": 18.1087,
+    "penanganan_kelas": "class_weight balanced"
+  },
+  "SVM": {
+    "akurasi": 0.9855,
+    "presisi_macro": 0.984,
+    "recall_macro": 0.9819,
+    "f1_macro": 0.983,
+    "presisi_judol": 0.9802,
+    "recall_judol": 0.9725,
+    "f1_judol": 0.9764,
+    "tn": 1134,
+    "fp": 10,
+    "fn": 14,
+    "tp": 496,
+    "auc": 0.9973,
+    "parameter_terbaik": {
+      "C": 2
+    },
+    "f1_macro_cv": 0.9845,
+    "sd_cv": 0.0028,
+    "waktu_latih_detik": 15.4676,
+    "penanganan_kelas": "class_weight balanced"
+  },
+  "Decision Tree": {
+    "akurasi": 0.9468,
+    "presisi_macro": 0.938,
+    "recall_macro": 0.9371,
+    "f1_macro": 0.9376,
+    "presisi_judol": 0.9154,
+    "recall_judol": 0.9118,
+    "f1_judol": 0.9136,
+    "tn": 1101,
+    "fp": 43,
+    "fn": 45,
+    "tp": 465,
+    "auc": 0.9371,
+    "parameter_terbaik": {
+      "max_depth": null,
+      "min_samples_leaf": 1
+    },
+    "f1_macro_cv": 0.9308,
+    "sd_cv": 0.0091,
+    "waktu_latih_detik": 41.3825,
+    "penanganan_kelas": "class_weight balanced"
+  },
+  "K-NN": {
+    "akurasi": 0.9589,
+    "presisi_macro": 0.9527,
+    "recall_macro": 0.9507,
+    "f1_macro": 0.9517,
+    "presisi_judol": 0.9368,
+    "recall_judol": 0.9294,
+    "f1_judol": 0.9331,
+    "tn": 1112,
+    "fp": 32,
+    "fn": 36,
+    "tp": 474,
+    "auc": 0.9906,
+    "parameter_terbaik": {
+      "n_neighbors": 9
+    },
+    "f1_macro_cv": 0.9517,
+    "sd_cv": 0.0036,
+    "waktu_latih_detik": 15.8832,
+    "penanganan_kelas": "tidak ada"
+  },
+  "Random Forest": {
+    "akurasi": 0.9807,
+    "presisi_macro": 0.9816,
+    "recall_macro": 0.973,
+    "f1_macro": 0.9771,
+    "presisi_judol": 0.9838,
+    "recall_judol": 0.9529,
+    "f1_judol": 0.9681,
+    "tn": 1136,
+    "fp": 8,
+    "fn": 24,
+    "tp": 486,
+    "auc": 0.9946,
+    "parameter_terbaik": {
+      "max_features": "sqrt"
+    },
+    "f1_macro_cv": 0.975,
+    "sd_cv": 0.0038,
+    "waktu_latih_detik": 111.3078,
+    "penanganan_kelas": "class_weight balanced"
+  },
+  "JST (MLP)": {
+    "akurasi": 0.9825,
+    "presisi_macro": 0.9807,
+    "recall_macro": 0.9781,
+    "f1_macro": 0.9794,
+    "presisi_judol": 0.9762,
+    "recall_judol": 0.9667,
+    "f1_judol": 0.9714,
+    "tn": 1132,
+    "fp": 12,
+    "fn": 17,
+    "tp": 493,
+    "auc": 0.9969,
+    "parameter_terbaik": {
+      "alpha": 0.001
+    },
+    "f1_macro_cv": 0.9762,
+    "sd_cv": 0.0057,
+    "waktu_latih_detik": 336.9845,
+    "penanganan_kelas": "SMOTE"
+  }
+}

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Saring Komentar · Kelompok 13</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f6f7f2;color:#123631;font:16px/1.52 "Segoe UI",Arial,sans-serif;margin:0}
+main{max-width:1090px;margin:auto;padding:0 32px 40px}
+header,.line,.actions,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:24px 0;border-bottom:1px solid #d5e1d8}
+.brand{font-size:19px;font-weight:740;letter-spacing:-.5px}
+svg{display:block;flex-shrink:0}
+small,.note,.label,footer{font-size:14px;color:#536c65}
+h1,h2,p{margin:0}
+.intro{margin:44px 0 27px}
+.label, .tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.4px}
+h1{font-size:clamp(31px,4.6vw,51px);line-height:1.1;letter-spacing:-.043em;margin:10px 0 12px}
+.intro p{font-size:17px;color:#52675f}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}
+.card{border:1px solid #d8e2da;background:white;border-radius:20px;padding:26px;min-width:0;box-shadow:0 6px 22px #143b3205}
+h2,label{font-size:19px;font-weight:680;letter-spacing:-.35px}
+button,textarea{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{border:none;border-radius:11px;background:transparent;font-size:14px;font-weight:600;padding:8px 10px}
+button:hover{background:#e2eee6}
+textarea{resize:vertical;width:100%;min-height:135px;font-size:18px;padding:16px;border:1px solid #b7cbc0;border-radius:12px;background:#fcfdfb;display:block;margin:14px 0 8px}
+:focus-visible{outline:3px solid #27a398;outline-offset:3px}
+.actions{margin:18px 0 24px}
+#go{background:#116555;color:white;display:flex;gap:15px;justify-content:center;align-items:center;padding:14px 22px;font-size:16px;width:100%}
+#go:hover{background:#084737}
+#examples{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+#examples button{border:1px solid #cfded4;border-radius:40px;padding:7px 13px}
+#examples button.chosen{background:#e1f2e9;color:#075846;border-color:#82b9ab}
+#summary{padding:24px 26px;background:#103f38;color:#fff;border-radius:19px 19px 0 0}
+#summary[data-code=R1]{background:#7f3428}
+#summary[data-code=R2],#summary[data-code=R3]{background:#714912}
+#summary[data-code=R0],#summary[data-code=wait]{background:#38505c}
+#summary h2{font-size:27px;line-height:1.18;margin:12px 0 8px;letter-spacing:-.7px}
+#summary p{color:#ffffffed;font-size:15px}
+#code{background:#ffffff21;border-radius:7px;padding:4px 9px;font:700 14px monospace}
+.result{padding:0;overflow:hidden}
+.inner{padding:21px 26px;overflow-wrap:anywhere}
+#label{font-weight:700}
+#clean{font-size:16px;margin:5px 0 15px;}
+hr{border:none;border-top:1px solid #dae4dc;margin:17px 0}
+#rules{margin-top:9px;font-size:15px}
+.rule{padding:9px 0;border-bottom:1px dashed #d8e2da}
+.rule:last-child{border:0}
+.rule small{display:block}
+details{margin-top:18px}
+summary{font-weight:620;color:#146455}
+details p{margin:10px 0 0;font-size:15px}
+#features{font-family:monospace;font-size:14px;white-space:pre-wrap}
+footer{padding-top:24px}
+[hidden]{display:none!important}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.intro{margin-top:27px}main{padding:0 16px 32px}header{padding:15px 0}.brand{font-size:17px;gap:8px}header small{text-align:right;font-size:12px}.card:not(.result),#summary,.inner{padding:20px}.intro p{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#11594d"/><path d="M10 10h20v16H19l-7 5v-5h-2z" stroke="#e2ffa6" stroke-width="2.2" fill="none" stroke-linejoin="round"/><path d="m15 18 3 3 7-7" fill="none" stroke="#e2ffa6" stroke-width="2.2" stroke-linecap="round"/></svg>Saring Komentar</div>
+<small>Kelompok 13 · AMIKOM Yogyakarta</small>
+</header>
+<div class="intro"><div class="label">Asisten moderator YouTube</div>
+<h1>Perlukah komentar ini ditinjau?</h1>
+<p>Periksa indikasi promosi judi online dan lihat alasan di balik rekomendasi sistem.</p></div>
+<div class="grid">
+<section class="card">
+<div class="line"><label for="text">Komentar</label><button id="reset">Kosongkan</button></div>
+<textarea rows="4" id="text" maxlength="2000" placeholder="Ketik atau tempel komentar di sini…" spellcheck="false"></textarea>
+<div class="line"><small>Rentang model 10–70 karakter setelah pembersihan</small></div>
+<div class="actions"><button id="go">Periksa komentar <svg width="21" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></button></div>
+<div class="label">Coba contoh</div>
+<div id="examples"></div>
+</section>
+<section class="card result" aria-live="polite" id="output">
+<div id="summary"><div class="line"><span class="tag">Rekomendasi moderator</span><span id="code"></span></div><h2 id="decision"></h2><p id="why"></p></div>
+<div class="inner" id="details">
+<div class="label">Teks bersih</div><p id="clean"></p>
+<div id="model">
+<div class="line"><span>Prediksi SVM</span><span id="label"></span></div>
+<hr><div class="label" id="ruleTitle">Aturan yang cocok</div><div id="rules"></div>
+<details><summary>Hitungan model</summary><p id="margin"></p><p class="note">Margin positif mengarah ke promosi. Nilainya bukan probabilitas. Berikut kontribusi terbesar dari potongan karakter.</p><p id="features"></p></details>
+</div></div>
+</section>
+</div>
+<details class="card"><summary>Cara kerja dan batasan sistem</summary>
+<p>Kelompok 13 melatih LinearSVC dengan TF-IDF karakter 2–5 gram pada 6.616 komentar. Akurasi model Python mencapai 98,55% pada 1.654 komentar uji. Angka ini menggambarkan data uji kelompok, bukan kepastian untuk satu komentar.</p>
+<p>Apriori menghasilkan 19 aturan dari data latih. Confidence menunjukkan proporsi promosi di antara komentar latih yang memenuhi aturan. Kami memakai ambang 90% untuk aturan kuat. Kata sehari-hari seperti “rezeki” dapat memicu salah deteksi.</p>
+<p>R1 berarti SVM dan aturan kuat sama-sama memberi indikasi promosi. R2 dan R3 berarti hanya salah satunya yang mendukung. R4 berarti keduanya tidak memberi indikasi kuat. R0 menandai masukan di luar cakupan.</p>
+<p>Versi browser menggunakan bobot model Python dan tokenisasi JavaScript. Tanda baca atau emoji yang tidak biasa dapat memberi hasil berbeda. Moderator tetap menentukan tindakan akhir.</p>
+</details>
+<footer>Diproses di perangkat Anda. Aplikasi ini tidak mengirim atau menyimpan komentar dan tidak terhubung ke akun YouTube.</footer>
+</main>
+<script>
+/*MODEL*/
+const $=id=>document.getElementById(id);
+const pesan={
+ R0:["Di luar cakupan",""],
+ R1:["Prioritas tinggi","Model dan aturan kuat mendeteksi indikasi promosi. Periksa konteks sebelum bertindak."],
+ R2:["Tinjau manual","SVM mendeteksi indikasi promosi, tetapi tidak ada aturan kuat yang cocok."],
+ R3:["Tinjau manual","SVM menilai komentar normal. Ada aturan kuat yang cocok, jadi periksa konteksnya."],
+ R4:["Tidak diprioritaskan","SVM menilai komentar normal dan tidak ada aturan kuat yang cocok."]
+};
+const angka=(n,d=2)=>n.toLocaleString("id-ID",{minimumFractionDigits:d,maximumFractionDigits:d});
+function tampil(kode,judul,alasan){
+ $("summary").dataset.code=kode;
+ $("code").textContent=kode==="wait"?"…":kode;
+ $("decision").textContent=judul;
+ $("why").textContent=alasan;
+ $("details").hidden=kode==="wait";
+}
+function tunggu(){
+ tampil("wait","Siap memeriksa","Pilih contoh atau masukkan komentar, lalu tekan Periksa komentar.");
+ for (const b of $("examples").children) b.classList.remove("chosen");
+}
+function analisis(){
+ const r=periksa($("text").value);
+ tampil(r.kode,pesan[r.kode][0],r.alasan||pesan[r.kode][1]);
+ $("clean").textContent=r.bersih||"Kosong setelah pembersihan";
+ $("model").hidden=r.prediksi===null;
+ if(r.prediksi===null)return;
+ $("label").textContent=r.prediksi?"Indikasi promosi":"Normal";
+ $("rules").replaceChildren();
+ if(!r.cocok.length)$("rules").textContent="Tidak ada aturan yang cocok.";
+ for(const a of r.cocok){
+  const row=document.createElement("div"), sub=document.createElement("small");
+  row.className="rule";
+  row.textContent=a.id+" · "+a.jika.join(" + ")+(a.confidence>=paket.basis.ambang_kuat?" · Kuat":"");
+  sub.textContent="Confidence "+angka(a.confidence*100)+"% · Support "+angka(a.support*100)+"% · Lift "+angka(a.lift);
+  row.append(sub);$("rules").append(row);
+ }
+ $("margin").textContent="Margin SVM "+angka(r.margin,4);
+ $("features").textContent=r.fitur.map(([k,n])=>"“"+k+"”  "+(n>=0?"+":"")+angka(n,4)).join("\n");
+}
+["Diskusi edukatif","Promosi","Tanpa aturan","Sepak bola","Salah deteksi","Emoji"].forEach((nama,i)=>{
+ const b=document.createElement("button");
+ b.textContent=nama;
+ b.onclick=()=>{tunggu();b.classList.add("chosen");$("text").value=paket.contoh[i];analisis()};
+ $("examples").append(b);
+});
+$("text").oninput=tunggu;
+$("text").onkeydown=e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))analisis()};
+$("go").onclick=analisis;
+$("reset").onclick=()=>{$("text").value="";tunggu();$("text").focus()};
+$("examples").children[3].click();
+</script>
+</body>
+</html>

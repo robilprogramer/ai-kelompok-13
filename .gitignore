@@ -1,0 +1,12 @@
+.venv/
+.nltk_data/
+__pycache__/
+*.pyc
+*.zip
+.env
+.env.*
+.ipynb_checkpoints/
+publik/
+*.pem
+*.key
+~$*
