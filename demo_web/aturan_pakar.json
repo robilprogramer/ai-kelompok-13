@@ -1,0 +1,9 @@
+[
+  {
+    "id": "P001",
+    "jika": ["login", "gacor"],
+    "operator": "DAN",
+    "alasan": "Ajakan masuk disertai kata gacor perlu diperiksa dalam konteksnya.",
+    "aktif": true
+  }
+]

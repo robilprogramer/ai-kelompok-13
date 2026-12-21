@@ -58,6 +58,7 @@ details p{margin:10px 0 0;font-size:15px}
 footer{padding-top:24px}
 [hidden]{display:none!important}
 @media(max-width:780px){.grid{grid-template-columns:1fr}.intro{margin-top:27px}main{padding:0 16px 32px}header{padding:15px 0}.brand{font-size:17px;gap:8px}header small{text-align:right;font-size:12px}.card:not(.result),#summary,.inner{padding:20px}.intro p{font-size:16px}}
+/*CSS*/
 </style>
 </head>
 <body>
@@ -66,6 +67,13 @@ footer{padding-top:24px}
 <div class="brand"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#11594d"/><path d="M10 10h20v16H19l-7 5v-5h-2z" stroke="#e2ffa6" stroke-width="2.2" fill="none" stroke-linejoin="round"/><path d="m15 18 3 3 7-7" fill="none" stroke="#e2ffa6" stroke-width="2.2" stroke-linecap="round"/></svg>Saring Komentar</div>
 <small>Kelompok 13 · AMIKOM Yogyakarta</small>
 </header>
+<nav aria-label="Fitur utama">
+<a href="#periksa">Periksa komentar</a>
+<a href="#kelola">Manajemen Knowledge Base</a>
+<a href="#kasus">Catatan evaluasi <span id="jumlahKasus">0</span></a>
+</nav>
+<p id="kendala" class="peringatan" role="alert" hidden></p>
+<section data-page="periksa">
 <div class="intro"><div class="label">Asisten moderator YouTube</div>
 <h1>Perlukah komentar ini ditinjau?</h1>
 <p>Periksa indikasi promosi judi online dan lihat alasan di balik rekomendasi sistem.</p></div>
@@ -77,78 +85,108 @@ footer{padding-top:24px}
 <div class="actions"><button id="go">Periksa komentar <svg width="21" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></button></div>
 <div class="label">Coba contoh</div>
 <div id="examples"></div>
+<hr>
+<a href="#kelola" class="link" id="aktifRingkas"></a>
 </section>
-<section class="card result" aria-live="polite" id="output">
-<div id="summary"><div class="line"><span class="tag">Rekomendasi moderator</span><span id="code"></span></div><h2 id="decision"></h2><p id="why"></p></div>
+<section class="card result" id="output">
+<div id="summary" aria-live="polite"><div class="line"><span class="tag">Rekomendasi moderator</span><span id="code"></span></div><h2 id="decision"></h2><p id="why"></p></div>
 <div class="inner" id="details">
 <div class="label">Teks bersih</div><p id="clean"></p>
 <div id="model">
 <div class="line"><span>Prediksi SVM</span><span id="label"></span></div>
-<hr><div class="label" id="ruleTitle">Aturan yang cocok</div><div id="rules"></div>
+<hr><div class="label">Aturan yang cocok</div><div id="rules"></div>
 <details><summary>Hitungan model</summary><p id="margin"></p><p class="note">Margin positif mengarah ke promosi. Nilainya bukan probabilitas. Berikut kontribusi terbesar dari potongan karakter.</p><p id="features"></p></details>
+<hr>
+<div class="tools"><button class="outline" id="catat">Catat salah prediksi</button><button id="ujiDariHasil">Uji aturan</button></div>
 </div></div>
 </section>
 </div>
 <details class="card"><summary>Cara kerja dan batasan sistem</summary>
-<p>Kelompok 13 melatih LinearSVC dengan TF-IDF karakter 2–5 gram pada 6.616 komentar. Akurasi model Python mencapai 98,55% pada 1.654 komentar uji. Angka ini menggambarkan data uji kelompok, bukan kepastian untuk satu komentar.</p>
-<p>Apriori menghasilkan 19 aturan dari data latih. Confidence menunjukkan proporsi promosi di antara komentar latih yang memenuhi aturan. Kami memakai ambang 90% untuk aturan kuat. Kata sehari-hari seperti “rezeki” dapat memicu salah deteksi.</p>
-<p>R1 berarti SVM dan aturan kuat sama-sama memberi indikasi promosi. R2 dan R3 berarti hanya salah satunya yang mendukung. R4 berarti keduanya tidak memberi indikasi kuat. R0 menandai masukan di luar cakupan.</p>
-<p>Versi browser menggunakan bobot model Python dan tokenisasi JavaScript. Tanda baca atau emoji yang tidak biasa dapat memberi hasil berbeda. Moderator tetap menentukan tindakan akhir.</p>
+<p>Kelompok 13 melatih LinearSVC dengan TF-IDF karakter 2–5 gram pada 6.616 komentar. Akurasi model Python mencapai 98,55% pada 1.654 komentar uji. Angka ini mengukur SVM sebelum penambahan aturan pakar.</p>
+<p>Apriori menghasilkan 19 aturan dari data latih. Confidence menunjukkan proporsi promosi di antara komentar latih yang memenuhi aturan. Ambang aturan kuat sebesar 90%. Aturan pakar berasal dari masukan manual dan tidak memiliki statistik pelatihan.</p>
+<p>R1 menunjukkan SVM dan aturan Apriori kuat sama-sama mendeteksi promosi. R2 menunjukkan hanya SVM yang mendeteksi promosi tanpa aturan Apriori kuat. R3 meminta pemeriksaan karena SVM menilai normal tetapi aturan Apriori kuat atau pakar cocok. R4 berarti tidak diprioritaskan. R0 menandai masukan di luar cakupan.</p>
+<p>Aturan pakar hanya meminta tinjauan. Aturan ini tidak mengubah prediksi SVM atau menurunkan prioritas. Aplikasi tidak menghapus komentar dan tidak terhubung ke akun YouTube.</p>
 </details>
-<footer>Diproses di perangkat Anda. Aplikasi ini tidak mengirim atau menyimpan komentar dan tidak terhubung ke akun YouTube.</footer>
+</section>
+
+<section data-page="kelola" hidden>
+<div class="intro"><div class="label">Manajemen Knowledge Base</div>
+<h1>Kelola aturan moderasi</h1>
+<p>Ubah aturan di browser ini dan lihat dampaknya tanpa melatih ulang SVM.</p></div>
+<div class="line bar">
+<div class="tools group"><button id="tabPakar" aria-pressed="true">Aturan pakar</button><button id="tabApriori" aria-pressed="false">Apriori</button></div>
+<div class="tools"><button class="outline" id="ekspor">Ekspor aturan</button><button class="outline" id="impor">Impor aturan</button><input hidden type="file" accept=".json,application/json" id="berkas"></div>
+</div>
+<p class="note" id="ringkas"></p>
+<section id="pakarPanel" class="card">
+<div class="line wrap"><h2>Aturan pakar</h2><button class="primary" id="tambah">+ Tambah aturan</button></div>
+<p class="note">Aturan pakar meminta tinjauan manual. P001 adalah contoh buatan kelompok yang bisa Anda ubah.</p>
+<div id="daftarPakar"></div>
+</section>
+<section id="aprioriPanel" class="card" hidden>
+<div class="line wrap"><h2>Aturan hasil Apriori</h2><input id="cari" type="search" placeholder="Cari ID atau kata" aria-label="Cari aturan Apriori"></div>
+<p class="note">Sumber dari 6.616 komentar latih. Semua aturan mengarah ke indikasi promosi. Aturan kuat memiliki confidence minimal 90%. Menonaktifkan aturan hanya memengaruhi demo ini.</p>
+<details><summary>Arti angka pada aturan</summary><p>Support adalah persentase komentar latih yang memenuhi kondisi sekaligus berlabel promosi. Confidence adalah proporsi promosi di antara komentar yang memenuhi kondisi. Lift membandingkan confidence dengan proporsi promosi seluruh data latih.</p></details>
+<div id="daftarApriori"></div>
+</section>
+<section class="card space" id="simulator">
+<h2>Uji aturan aktif</h2>
+<p class="note">Bandingkan konfigurasi awal SVM dan 19 aturan Apriori dengan aturan aktif saat ini.</p>
+<div class="tools trial"><input id="teksUji" maxlength="2000" aria-label="Komentar uji" placeholder="Ketik komentar uji"><button id="tes" class="primary">Uji komentar</button></div>
+<div id="banding" aria-live="polite"></div>
+</section>
+</section>
+
+<section data-page="kasus" hidden>
+<div class="intro"><div class="label">Evaluasi moderator</div><h1>Catatan salah prediksi</h1>
+<p>Koreksi ini disimpan di browser Anda. Model tidak dilatih ulang secara otomatis.</p></div>
+<div class="card">
+<div class="line wrap"><h2 id="total"></h2><button class="outline" id="unduhKasus">Ekspor kasus JSON</button></div>
+<p class="note">Ekspor berisi komentar dan catatan yang Anda simpan. Periksa isinya sebelum membagikannya.</p>
+<div id="daftarKasus"></div>
+</div>
+</section>
+<footer>Inferensi berjalan di perangkat Anda. Browser ini menyimpan perubahan aturan dan kasus yang Anda catat. Data tidak disinkronkan antarperangkat. Ekspor sebelum menghapus data situs.</footer>
 </main>
+
+<dialog id="editor" aria-labelledby="judulEditor">
+<form id="formAturan">
+<div class="line"><h2 id="judulEditor">Tambah aturan pakar</h2><button class="close" type="button" aria-label="Tutup editor">×</button></div>
+<p class="note">Sumber pakar · Tindakan tinjau manual</p>
+<label for="kata">Kata kunci</label>
+<input id="kata" required maxlength="200" placeholder="Misalnya login, gacor">
+<small>Pisahkan kata dengan koma atau spasi. Sistem mencocokkan kata utuh setelah pembersihan.</small>
+<label for="operator">Syarat pencocokan</label>
+<select id="operator"><option value="DAN">DAN — semua kata muncul</option><option value="ATAU">ATAU — minimal satu kata muncul</option></select>
+<label for="alasan">Alasan pemeriksaan</label>
+<input id="alasan" maxlength="180" placeholder="Opsional, jelaskan mengapa perlu ditinjau">
+<label class="check"><input id="aktif" type="checkbox" checked> Aktif setelah disimpan</label>
+<div class="uji">
+<label for="drafUji">Uji sebelum menyimpan</label>
+<div class="tools trial"><input id="drafUji" maxlength="2000" placeholder="Komentar untuk pengujian"><button id="cobaDraf" type="button" class="outline">Uji draf</button></div>
+<div id="hasilDraf" aria-live="polite"></div>
+</div>
+<p role="alert" class="error" id="galat"></p>
+<div class="tools end"><button type="button" class="close">Batal</button><button type="submit" class="primary">Simpan aturan</button></div>
+</form>
+</dialog>
+
+<dialog id="koreksi" aria-labelledby="judulKasus">
+<form id="formKasus">
+<div class="line"><h2 id="judulKasus">Catat salah prediksi</h2><button class="close" type="button" aria-label="Tutup catatan">×</button></div>
+<p class="quote" id="komentarKasus"></p>
+<p id="perbandinganLabel"></p>
+<label for="catatan">Catatan moderator</label>
+<textarea id="catatan" rows="3" maxlength="500" placeholder="Mengapa prediksi ini keliru? (opsional)"></textarea>
+<p class="note">Komentar, prediksi, label koreksi dan catatan akan disimpan di browser ini. Jangan simpan data pribadi.</p>
+<div class="tools end"><button class="close" type="button">Batal</button><button type="submit" class="primary">Simpan kasus</button></div>
+</form>
+</dialog>
+<div role="status" id="toast" hidden></div>
 <script>
 /*MODEL*/
-const $=id=>document.getElementById(id);
-const pesan={
- R0:["Di luar cakupan",""],
- R1:["Prioritas tinggi","Model dan aturan kuat mendeteksi indikasi promosi. Periksa konteks sebelum bertindak."],
- R2:["Tinjau manual","SVM mendeteksi indikasi promosi, tetapi tidak ada aturan kuat yang cocok."],
- R3:["Tinjau manual","SVM menilai komentar normal. Ada aturan kuat yang cocok, jadi periksa konteksnya."],
- R4:["Tidak diprioritaskan","SVM menilai komentar normal dan tidak ada aturan kuat yang cocok."]
-};
-const angka=(n,d=2)=>n.toLocaleString("id-ID",{minimumFractionDigits:d,maximumFractionDigits:d});
-function tampil(kode,judul,alasan){
- $("summary").dataset.code=kode;
- $("code").textContent=kode==="wait"?"…":kode;
- $("decision").textContent=judul;
- $("why").textContent=alasan;
- $("details").hidden=kode==="wait";
-}
-function tunggu(){
- tampil("wait","Siap memeriksa","Pilih contoh atau masukkan komentar, lalu tekan Periksa komentar.");
- for (const b of $("examples").children) b.classList.remove("chosen");
-}
-function analisis(){
- const r=periksa($("text").value);
- tampil(r.kode,pesan[r.kode][0],r.alasan||pesan[r.kode][1]);
- $("clean").textContent=r.bersih||"Kosong setelah pembersihan";
- $("model").hidden=r.prediksi===null;
- if(r.prediksi===null)return;
- $("label").textContent=r.prediksi?"Indikasi promosi":"Normal";
- $("rules").replaceChildren();
- if(!r.cocok.length)$("rules").textContent="Tidak ada aturan yang cocok.";
- for(const a of r.cocok){
-  const row=document.createElement("div"), sub=document.createElement("small");
-  row.className="rule";
-  row.textContent=a.id+" · "+a.jika.join(" + ")+(a.confidence>=paket.basis.ambang_kuat?" · Kuat":"");
-  sub.textContent="Confidence "+angka(a.confidence*100)+"% · Support "+angka(a.support*100)+"% · Lift "+angka(a.lift);
-  row.append(sub);$("rules").append(row);
- }
- $("margin").textContent="Margin SVM "+angka(r.margin,4);
- $("features").textContent=r.fitur.map(([k,n])=>"“"+k+"”  "+(n>=0?"+":"")+angka(n,4)).join("\n");
-}
-["Diskusi edukatif","Promosi","Tanpa aturan","Sepak bola","Salah deteksi","Emoji"].forEach((nama,i)=>{
- const b=document.createElement("button");
- b.textContent=nama;
- b.onclick=()=>{tunggu();b.classList.add("chosen");$("text").value=paket.contoh[i];analisis()};
- $("examples").append(b);
-});
-$("text").oninput=tunggu;
-$("text").onkeydown=e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))analisis()};
-$("go").onclick=analisis;
-$("reset").onclick=()=>{$("text").value="";tunggu();$("text").focus()};
-$("examples").children[3].click();
+/*KB*/
+/*APP*/
 </script>
 </body>
 </html>

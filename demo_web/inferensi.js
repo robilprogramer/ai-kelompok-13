@@ -17,9 +17,10 @@ function bersihkan(s) {
   return t.split(/\s+/u).filter(k=>k && !stopword.has(k)).join(" ");
 }
 
-function periksa(s) {
+// Tanpa konfigurasi, reproduksi keputusan eksperimen asli SVM + Apriori.
+function periksa(s, konfigurasi = {pakar:[], nonaktif:[]}) {
   const bersih=bersihkan(s), panjang=Array.from(bersih).length;
-  const tolak={bersih,prediksi:null,kode:"R0",cocok:[],fitur:[],margin:null};
+  const tolak={bersih,prediksi:null,kode:"R0",cocok:[],pakar:[],fitur:[],margin:null};
   if(panjang<10 || panjang>70) return {...tolak,alasan:"Panjang teks bersih harus 10–70 karakter."};
   const frek=new Map(), token=bersih.split(" ");
   for(const kata of token){
@@ -43,8 +44,11 @@ function periksa(s) {
   for(const pasangan of fitur) margin+=(pasangan[1]/=norm);
   fitur.sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
   const prediksi=Number(margin>0);
-  const cocok=paket.basis.aturan.filter(a=>a.jika.every(k=>token.includes(k)));
+  const cocok=paket.basis.aturan.filter(a=>!konfigurasi.nonaktif.includes(a.id) && a.jika.every(k=>token.includes(k)));
   const kuat=cocok.some(a=>a.confidence>=paket.basis.ambang_kuat);
-  const kode=prediksi?(kuat?"R1":"R2"):(kuat?"R3":"R4");
-  return {bersih,prediksi,kode,cocok,margin,fitur:fitur.slice(0,4)};
+  const pakar=konfigurasi.pakar.filter(a=>a.aktif && (a.operator==="DAN"
+    ? a.jika.every(k=>token.includes(k)) : a.jika.some(k=>token.includes(k))));
+  // Pakar meminta tinjauan, tanpa mengubah label, margin atau statistik Apriori.
+  const kode=prediksi?(kuat?"R1":"R2"):((kuat || pakar.length)?"R3":"R4");
+  return {bersih,prediksi,kode,cocok,pakar,margin,fitur:fitur.slice(0,4)};
 }

@@ -9,6 +9,18 @@ Dosen: Dr. Mohamad Ilyas Abas, M.Kom - Tenggat di Waskita: **Sabtu, 26 Desember 
 
 [Unduh kode QR untuk presentasi](QR-Saring-Komentar.png)
 
+### Menunjukkan cara kerja aturan saat presentasi
+
+1. Buka [Manajemen Knowledge Base](https://robilprogramer.github.io/saring-komentar/#kelola). Bandingkan hasil **Sebelum pengaturan** dengan **Dengan aturan aktif** pada komentar “silahkan login dijamin pasti gacor”.
+2. Matikan dan aktifkan P001. SVM tetap memprediksi normal dengan margin −0,3001. Kombinasi kata utuh **login DAN gacor** meminta tinjauan manual sehingga R4 menjadi R3. Ini contoh aturan manual, belum divalidasi oleh pakar independen.
+3. Gunakan **Tambah aturan**, pilih DAN atau ATAU, lalu **Uji draf** sebelum menyimpan. Aturan pakar hanya menambah permintaan tinjauan. Prioritas tinggi R1 tetap memerlukan SVM positif dan aturan Apriori kuat. Di luar cakupan model tetap R0.
+4. Buka **Apriori** dan cari “menang”. Angka support, confidence, dan lift berasal dari data latih. Anda dapat mematikan aturan untuk simulasi tanpa mengubah hasil penambangan.
+5. Di halaman pemeriksaan, pilih **Catat salah prediksi** hanya jika label biner SVM keliru. Periksa koreksi yang ditawarkan dan simpan. [Catatan evaluasi](https://robilprogramer.github.io/saring-komentar/#kasus) menyimpan keputusan awal dan memungkinkan pengujian ulang sesuai konfigurasi saat ini.
+
+Perubahan pengunjung dan catatan tersimpan di browser masing-masing. **Ekspor aturan** memuat aturan pakar serta ID Apriori yang dinonaktifkan, tanpa isi catatan. **Impor aturan** meminta konfirmasi sebelum mengganti konfigurasi lokal. **Ekspor kasus JSON** memuat teks komentar, jadi periksa kerahasiaannya sebelum berbagi. Penghapusan data browser dapat menghilangkan perubahan.
+
+Program Python dan notebook mempertahankan evaluasi asli. Lapisan aturan pakar berada di aplikasi web. Untuk mengubah aturan awal bagi pengunjung baru, edit `demo_web/aturan_pakar.json` dan ekspor ulang. Uji hasil ekspor dengan `node --test demo_web/uji_web.cjs`. Konfigurasi yang sudah disimpan di browser tetap didahulukan.
+
 Pilih contoh atau ketik komentar untuk melihat prediksi SVM, aturan Apriori yang cocok dan rekomendasi moderator. Inferensi berjalan di browser pengguna. Untuk cadangan tanpa jaringan, buka `demo_web/index.html` dari salinan lokal.
 
 1. Baca [pemeriksaan empat poin dan naskah presentasi](Pemeriksaan_Tugas.md).
