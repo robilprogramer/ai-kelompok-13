@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uji ketahanan Saring Komentar · Kelompok 13</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f0;color:#173b35;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1030px;margin:auto;padding:26px 20px}header,section{background:white;border:1px solid #d3dfd5;border-radius:18px;margin-bottom:18px;padding:clamp(17px,4vw,34px)}
+header{background:#103f38;color:white}header p{color:#deeee8;margin-bottom:0}small{color:#bae699;font-weight:700;letter-spacing:.1em}
+h1,h2{letter-spacing:-.04em;line-height:1.13;margin:12px 0}h1{font-size:clamp(30px,5vw,48px)}h2{margin-top:0;font-size:26px}
+p{max-width:85ch}a,summary{color:#086457;font-weight:650}summary{cursor:pointer;padding:9px 0}
+.wrap{overflow:auto}table{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;width:100%}
+td,th{padding:11px 9px;text-align:right;border-bottom:1px solid #dce5df;white-space:nowrap}th{color:#47655e}td:first-child,th:first-child{text-align:left}
+tr:nth-child(2n) td{background:#ecf6ee}.note{color:#506760;font-size:14px}.warn{padding:15px 18px;background:#fff2dc;color:#653f15;border-radius:10px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:24px;margin:22px 0}
+.bar{height:12px;border-radius:3px;background:#eef0eb;margin:6px 0 12px}.bar i{display:block;background:#537d75;height:100%;border-radius:3px}
+.bar i.new{background:#00745b}.bar i.cost{background:#a55a20}b{font-weight:680}.num{float:right;font-variant-numeric:tabular-nums}
+footer{display:flex;gap:16px;flex-wrap:wrap;padding-bottom:24px}code{overflow-wrap:anywhere}
+@media print{body{background:white;font-size:12px}main{padding:0}header,section{padding:14px;break-inside:avoid}header,header p,small{background:white;color:#103f38}table{font-size:12px}footer{display:none}}
+</style>
+<main>
+<header><small>KELOMPOK 13 · ADVANCED ARTIFICIAL INTELLIGENCE</small>
+<h1>Seberapa tahan SVM terhadap perubahan ejaan?</h1>
+<p>Uji lokal sebelum pelatihan ulang. Kami memakai LinearSVC dan TF-IDF karakter 2–5 gram yang sama untuk semua pengujian. Normalisasi dijalankan sebelum pembersihan teks.</p></header>
+<section><h2>01 &nbsp; Dampak pada 6.494 variasi yang sama</h2>
+<p>Normalisasi membantu SVM mengenali 44 promosi tambahan. Delapan komentar normal ikut ditandai. Penghitungan ini hanya memakai variasi yang dapat dinilai dalam kedua mode.</p>
+<div class="pair">
+<div><b>Promosi yang terlewat</b><br>Tanpa normalisasi <span class="num">105</span><div class="bar"><i style="width:87.5%"></i></div>Dengan normalisasi <span class="num">61</span><div class="bar"><i class="new" style="width:50.83%"></i></div></div>
+<div><b>Komentar normal yang ditandai</b><br>Tanpa normalisasi <span class="num">28</span><div class="bar"><i style="width:23.33%"></i></div>Dengan normalisasi <span class="num">36</span><div class="bar"><i class="cost" style="width:30%"></i></div></div>
+</div>
+<div class="wrap"><table><thead><tr><th>Keputusan</th><th>Akurasi</th><th>F1-macro</th><th>Recall</th><th>Terlewat</th><th>Salah tanda</th></tr></thead>
+<tbody>
+<tr><td>SVM</td><td>97,95%</td><td>97,56%</td><td>94,72%</td><td>105</td><td>28</td></tr>
+<tr><td>SVM + normalisasi</td><td>98,51%</td><td>98,24%</td><td>96,93%</td><td>61</td><td>36</td></tr>
+<tr><td>Antrean KB</td><td>98,01%</td><td>97,64%</td><td>94,92%</td><td>101</td><td>28</td></tr>
+<tr><td>Antrean KB + normalisasi</td><td>98,51%</td><td>98,24%</td><td>97,14%</td><td>57</td><td>40</td></tr>
+</tbody></table></div>
+<p class="note">SVM memberi label. Antrean KB mengukur apakah komentar masuk tinjauan R1–R3 melalui SVM, aturan Apriori kuat atau aturan pakar P001. R4 tidak masuk antrean. R0 di luar cakupan memerlukan pemeriksaan manual terpisah dan tidak dihitung sebagai normal. Recall adalah proporsi promosi yang terdeteksi di antara kasus yang dinilai.</p>
+<p class="warn"><b>Pengaruh nama yang dikenal.</b> Ke-44 perbaikan berasal dari 21 komentar sumber. Semua memuat salah satu dari dua nama yang juga ada di aturan A01 dan A09 setelah normalisasi. Delapan salah tanda tambahan berasal dari dua komentar normal. Hasil ini belum membuktikan kemampuan mengenali nama baru.</p>
+<details open><summary>Perbandingan menurut jenis perubahan</summary>
+<div class="wrap"><table><thead><tr><th>Variasi</th><th>Dinilai bersama</th><th>Terlewat sebelum → sesudah</th><th>Salah tanda sebelum → sesudah</th></tr></thead>
+<tbody><tr><td>Angka</td><td>1.637</td><td>35 → 16</td><td>4 → 6</td></tr>
+<tr><td>Titik</td><td>1.600</td><td>21 → 14</td><td>12 → 14</td></tr>
+<tr><td>Unicode tebal</td><td>1.626</td><td>34 → 17</td><td>8 → 10</td></tr>
+<tr><td>Pengulangan vokal</td><td>1.631</td><td>15 → 14</td><td>4 → 6</td></tr></tbody></table></div>
+<p class="note">Dari 1.654 komentar uji, 1.637 memiliki kata yang memenuhi syarat. Kami memilih kata terpanjang yang tetap ada setelah pembersihan, panjang minimal empat karakter, diawali huruf dan mengandung a, e, i atau o. Empat variasi per sumber menghasilkan 6.548 baris yang saling terkait. Sebanyak 54 baris masuk R0 sebelum normalisasi dan 46 sesudahnya. Data ini memakai label sumber.</p></details></section>
+<section><h2>02 &nbsp; Data uji asli</h2>
+<p>Dari 510 promosi dan 1.144 komentar normal, hanya satu prediksi SVM berubah. Model mengenali satu promosi tambahan. Tidak ada komentar di luar cakupan.</p>
+<div class="wrap"><table><thead><tr><th>Keputusan</th><th>Akurasi</th><th>F1-macro</th><th>Terlewat</th><th>Salah tanda</th></tr></thead>
+<tbody><tr><td>SVM</td><td>98,55%</td><td>98,30%</td><td>14</td><td>10</td></tr>
+<tr><td>SVM + normalisasi</td><td>98,61%</td><td>98,37%</td><td>13</td><td>10</td></tr>
+<tr><td>Antrean KB</td><td>98,55%</td><td>98,30%</td><td>13</td><td>11</td></tr>
+<tr><td>Antrean KB + normalisasi</td><td>98,61%</td><td>98,37%</td><td>12</td><td>11</td></tr></tbody></table></div>
+<p class="note">Pemeriksaan tambahan menemukan 183 promosi yang memuat salah satu dari dua nama tersebut. Di antara 327 promosi lainnya, SVM mengenali 314 sebelum dan sesudah normalisasi. Angka ini merupakan analisis eksploratif pada data yang sudah pernah diuji.</p></section>
+<section><h2>03 &nbsp; Uji konteks dengan 200 contoh buatan</h2>
+<p>Ada 40 contoh promosi dengan tiga ejaan per contoh, 40 komentar ambigu dan 40 komentar edukasi. Label ditentukan saat menyusun contoh dan belum diverifikasi manusia. Satu komentar normal masuk R0 dalam kedua mode.</p>
+<div class="wrap"><table><thead><tr><th>Keputusan</th><th>Terdeteksi dari 120</th><th>Terlewat</th><th>Salah tanda dari 79</th><th>F1-macro</th></tr></thead>
+<tbody><tr><td>SVM</td><td>22</td><td>98</td><td>19</td><td>38,98%</td></tr>
+<tr><td>SVM + normalisasi</td><td>45</td><td>75</td><td>21</td><td>51,55%</td></tr>
+<tr><td>Antrean KB</td><td>27</td><td>93</td><td>28</td><td>38,30%</td></tr>
+<tr><td>Antrean KB + normalisasi</td><td>60</td><td>60</td><td>31</td><td>54,10%</td></tr></tbody></table></div>
+<p><b>Contoh tertangkap.</b> “silahkan l0g1n dijamin pasti g4c0r” berubah dari R4 ke R3. SVM tetap menilai normal dan P001 meminta tinjauan setelah kedua kata dipulihkan.</p>
+<p><b>Contoh salah tanda.</b> “Jangan percaya situs yang menjanjikan gacor” mendapat R2 dalam kedua mode. Memulihkan ejaan belum menyelesaikan masalah konteks larangan.</p>
+<p class="warn"><b>Saran untuk kelompok.</b> Gunakan normalisasi sebagai opsi saat demo. Kumpulkan komentar baru dengan nama berbeda, kritik, edukasi dan bahasa sehari-hari. Minta penilai memeriksa label dan pisahkan contoh dari sumber yang sama sebelum menyiapkan data pelatihan berikutnya. Pertahankan angka 98,55% sebagai hasil awal model.</p>
+<p class="note">Hasil lokal dengan aturan bawaan. Total 8.402 masukan di setiap mode. Prediksi dan kode keputusan Python serta JavaScript sama. Bobot model tidak berubah. Tabel ini mencatat eksperimen saat ini. Hasil terbaru setelah menjalankan ulang tersedia di CSV.</p></section>
+<footer><a href="metrik.csv">Metrik terperinci</a><a href="simulasi_200.csv">200 kasus simulasi</a><a href="keputusan.csv">Keputusan per baris</a><a href="../../demo_web/index.html">Buka demo lokal</a></footer>
+</main></html>

@@ -1,10 +1,22 @@
 "use strict";
 const kamus = new Map(paket.fitur.map(([k,idf,w])=>[k,[idf,w]]));
 const stopword = new Set(paket.stop);
+const ejaan=Object.entries(paket.pola).map(([kata,re])=>[kata,new RegExp("^"+re+"$")]);
+function normalisasi(teks){
+  const token=/https?:\/\/\S+|www\.\S+|[@#][\p{L}\p{N}_]+|:[a-z0-9+_-]+:|([\p{L}\p{N}]+(?:[._*\-\u200b\u200c\u200d\ufeff]+[\p{L}\p{N}]+)*)/giu;
+  return teks.replace(token,(asal,kandidat)=>{
+    if(!kandidat)return asal;
+    const kata=asal.normalize("NFKC").replace(/[._*\-\u200b\u200c\u200d\ufeff]/gu,"").toLowerCase();
+    if(!/[a-z]/.test(kata))return asal;
+    const baku=ejaan.find(([,p])=>p.test(kata))?.[0];
+    return baku && baku!==asal.toLowerCase()?baku:asal;
+  });
+}
 
 // Pendekatan tokenisasi bahasa Indonesia untuk browser, tanpa layanan eksternal.
 function bersihkan(s) {
-  let t=s.replace(/[#*0-9]\uFE0F?\u20E3|\p{Regional_Indicator}|\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})?(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})?)*|\p{Emoji_Modifier}/gu,"")
+  // Sebagian versi Unicode memasukkan ★ ke Extended_Pictographic. Python mempertahankannya.
+  let t=s.replace(/[#*0-9]\uFE0F?\u20E3|\p{Regional_Indicator}|(?!★)\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})?(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})?)*|\p{Emoji_Modifier}/gu,"")
     .replace(/:[a-z0-9+_-]+:/g," ").toLowerCase()
     .replace(/https?:\/\/\S+|www\.\S+/gu," ").replace(/[@#][\p{L}\p{N}_]+/gu," ")
     .replace(/[\r\n]/g," ").trim()
@@ -18,9 +30,10 @@ function bersihkan(s) {
 }
 
 // Tanpa konfigurasi, reproduksi keputusan eksperimen asli SVM + Apriori.
-function periksa(s, konfigurasi = {pakar:[], nonaktif:[]}) {
-  const bersih=bersihkan(s), panjang=Array.from(bersih).length;
-  const tolak={bersih,prediksi:null,kode:"R0",cocok:[],pakar:[],fitur:[],margin:null};
+function periksa(s, konfigurasi = {pakar:[], nonaktif:[]}, norm=false) {
+  const masukan=norm?normalisasi(s):s;
+  const bersih=bersihkan(masukan), panjang=Array.from(bersih).length;
+  const tolak={masukan,norm,bersih,prediksi:null,kode:"R0",cocok:[],pakar:[],fitur:[],margin:null};
   if(panjang<10 || panjang>70) return {...tolak,alasan:"Panjang teks bersih harus 10–70 karakter."};
   const frek=new Map(), token=bersih.split(" ");
   for(const kata of token){
@@ -39,9 +52,9 @@ function periksa(s, konfigurasi = {pakar:[], nonaktif:[]}) {
     kuadrat+=nilai*nilai;
     return [gram,nilai*w];
   });
-  const norm=Math.sqrt(kuadrat);
+  const panjangVektor=Math.sqrt(kuadrat);
   let margin=paket.bias;
-  for(const pasangan of fitur) margin+=(pasangan[1]/=norm);
+  for(const pasangan of fitur) margin+=(pasangan[1]/=panjangVektor);
   fitur.sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
   const prediksi=Number(margin>0);
   const cocok=paket.basis.aturan.filter(a=>!konfigurasi.nonaktif.includes(a.id) && a.jika.every(k=>token.includes(k)));
@@ -50,5 +63,5 @@ function periksa(s, konfigurasi = {pakar:[], nonaktif:[]}) {
     ? a.jika.every(k=>token.includes(k)) : a.jika.some(k=>token.includes(k))));
   // Pakar meminta tinjauan, tanpa mengubah label, margin atau statistik Apriori.
   const kode=prediksi?(kuat?"R1":"R2"):((kuat || pakar.length)?"R3":"R4");
-  return {bersih,prediksi,kode,cocok,pakar,margin,fitur:fitur.slice(0,4)};
+  return {masukan,norm,bersih,prediksi,kode,cocok,pakar,margin,fitur:fitur.slice(0,4)};
 }

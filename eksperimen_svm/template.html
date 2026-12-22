@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saring Komentar · Perbandingan tiga SVM</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f0;color:#163b35;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:28px 18px}section,header{border:1px solid #d3dfd5;background:white;border-radius:18px;margin-bottom:18px;padding:clamp(16px,3vw,30px)}
+header{background:#103f38;color:white}header small{color:#c4efa3;font-weight:700;letter-spacing:.1em}
+h1,h2{letter-spacing:-.04em;line-height:1.14;margin:0 0 14px}h1{font-size:clamp(30px,5vw,46px);margin-top:12px}h2{font-size:25px}
+p{margin:10px 0}a,summary{color:#086457;font-weight:650}summary{cursor:pointer;padding:9px 0}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.box{background:#eef5f0;padding:15px;border-radius:12px}.box strong,.box span{display:block}.box span{font-weight:700;font-size:21px;margin:5px 0}
+.box[data-y="1"]{background:#fff1dc;color:#77410b}
+button,select,textarea{font:inherit;border-radius:10px;padding:9px 13px;border:1px solid #b7cec4;color:#163b35;background:white}
+textarea{width:100%;resize:vertical;font-size:17px}input{accent-color:#086457;width:17px;height:17px;vertical-align:middle}
+button{font-size:14px;font-weight:600;cursor:pointer}button:hover{background:#d7e8dc}button.primary{background:#086457;color:white}
+.wrap{overflow:auto}table{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;width:100%}
+td,th{padding:12px 10px;text-align:right;border-bottom:1px solid #dce5df;white-space:nowrap}th{color:#47655e}td:first-child,th:first-child{text-align:left}
+tbody tr:last-child{background:#ecf6ee}.note{color:#506760;font-size:14px;overflow-wrap:anywhere}
+.warn{padding:15px 18px;background:#fff2dc;color:#653f15;border-radius:10px}
+@media print{body{background:white;font-size:12px}header,section{padding:12px;break-inside:avoid}header,header small{color:#103f38;background:white}table{font-size:11px}button{display:none}}
+</style></head>
+<body><main>
+<header><small>KELOMPOK 13 · EKSPERIMEN LOKAL</small>
+<h1>Apa yang berubah setelah SVM dilatih ulang?</h1>
+<p>Bandingkan model lama dengan dua model baru. Ketiganya memakai LinearSVC dan TF-IDF karakter 2–5 gram. Aturan moderator dinonaktifkan untuk mengukur prediksi SVM secara langsung.</p>
+</header>
+<section>
+<h2>Hasil pada komentar yang sama</h2>
+<div class="row">
+<label>Data uji <select id="data">
+<option value="Baru">YouTube baru</option><option value="Asli">YouTube lama</option>
+<option value="Variasi">Variasi ejaan</option><option value="Simulasi">Simulasi konteks</option>
+<option value="Nama disisihkan">Tiga pola nama</option><option value="Nama huruf biasa">Tiga pola dengan huruf biasa</option>
+</select></label>
+<label><input type="checkbox" id="norm" checked> Normalisasi ejaan</label>
+<label><input type="checkbox" id="strict"> Saring kemiripan tambahan</label></div>
+<p class="note" id="pop"></p>
+<div class="wrap"><table><thead><tr><th>Model</th><th>Akurasi</th><th>F1-macro</th><th>Presisi</th><th>Recall</th><th>Terlewat</th><th>Salah tanda</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<p id="makna" class="warn"></p>
+<p class="note">Terlewat berarti promosi yang diberi label normal. Salah tanda berarti komentar normal yang diberi label promosi. Bila hanya ada promosi, lihat recall. Persentase lain disembunyikan untuk set satu kelas.</p>
+<details><summary>Cara membaca perbandingan</summary>
+<p>Ketiga model dinilai pada baris yang dapat diproses semuanya dalam mode terpilih. Teks di luar rentang 10–70 karakter atau tanpa fitur yang dikenal dikeluarkan. Jumlah baris dapat berubah saat normalisasi diaktifkan.</p>
+<p>Penyaringan tambahan mengeluarkan seluruh keluarga sumber bila satu anggotanya mirip dengan data latih. Pemeriksaan menggunakan huruf dan angka yang dirapatkan setelah penyeragaman Unicode serta pengulangan karakter. Cara ini bisa mengelompokkan kalimat yang berbeda dan belum menjamin semua parafrasa terpisah.</p>
+<p>Variasi ejaan berbagi 1.637 sumber. Simulasi mencakup 200 baris dari 120 contoh buatan dengan label yang belum diverifikasi manusia. Uji tiga pola memakai komentar promosi yang disisihkan dari pelatihan menurut pola nama. Versi huruf biasa memakai NFKC pada komentar yang sama untuk menguji pengaruh gaya huruf.</p>
+</details></section>
+<section>
+<h2>Coba satu komentar</h2>
+<p class="note">Kotak normalisasi di atas berlaku juga untuk percobaan ini. Komentar diproses di perangkat Anda.</p>
+<textarea id="teks" rows="2" maxlength="2000" aria-label="Komentar"></textarea>
+<div class="row"><button id="go" class="primary">Bandingkan</button><button data-i="0">Ejaan diubah</button><button data-i="1">Promosi</button><button data-i="2">Peringatan</button><button data-i="3">Sepak bola</button></div>
+<div id="hasil" class="cols" aria-live="polite"></div><p id="clean" class="note"></p>
+<p class="note">Margin positif menghasilkan label promosi. Besar margin dari model berbeda tidak menunjukkan perbandingan probabilitas.</p>
+</section>
+<section><h2>Data yang dipakai untuk melatih model</h2>
+<div class="cols"><div class="box"><strong>A · Lama</strong><span>6.616</span>Komentar latih awal</div><div class="box"><strong>B · Data tambahan</strong><span>25.806</span>A dan 19.190 komentar baru</div><div class="box"><strong>C · Data dan augmentasi</strong><span>38.351</span>B dan 12.545 variasi latih</div></div>
+<p>Data baru berasal dari <a href="https://www.kaggle.com/datasets/kyyyy8/dataset-komentar-judi-online-di-youtube/versions/2">kyyyy8 versi 2 di Kaggle</a>. Label mengikuti penyedia data. Dari 45.592 baris, 24.184 lolos seleksi. Sebanyak 4.798 masuk uji baru dan 196 masuk uji tiga pola nama.</p>
+<p>Augmentasi mengubah satu kata pada komentar latih terpilih dengan angka, titik, huruf tebal Unicode, pengulangan vokal atau karakter tak terlihat. Semua variasi mewarisi label sumber.</p>
+<p class="note">Data uji lama sudah pernah dipakai dalam analisis sebelumnya. Hasil di sini bersifat eksploratif. Belum ada model yang menggantikan versi publik.</p></section>
+</main>
+<script>
+/*MESIN*/
+const contoh=["silahkan l0g1n dijamin pasti g.a.c.o.r","Situs slot terpercaya depo kecil langsung jackpot","Jangan percaya situs yang menjanjikan gacor","Semoga tim Indonesia menang di final besok"];
+const nama={lama:"A · Lama",tambahan:"B · Data tambahan",augmentasi:"C · Data dan augmentasi"};
+const el=id=>document.getElementById(id);
+const persen=n=>n==null?"—":n.toLocaleString("id-ID",{style:"percent",minimumFractionDigits:2,maximumFractionDigits:2});
+const angka=n=>n.toLocaleString("id-ID");
+function tabel(){
+ const mode=el("norm").checked?"normalisasi":"dasar", data=el("data").value;
+ const pilih=p=>metrik.filter(r=>r.data===data && r.mode===mode && r.populasi===p);
+ const daftar=pilih(el("strict").checked?"ketat":"bersama"), n=daftar[0].n;
+ el("pop").textContent=angka(n)+" dari "+angka(pilih("semua")[0].n)+" baris dinilai bersama · "+angka(daftar[0].tp+daftar[0].fn)+" promosi";
+ el("rows").replaceChildren();
+ for(const m of daftar){
+   const tr=document.createElement("tr");
+   const sel=[nama[m.model],...["akurasi","f1_macro","presisi"].map(k=>m.f1_macro==null?"—":persen(m[k])),persen(m.recall),m.fn,m.fp];
+   for(const t of sel){const td=document.createElement("td");td.textContent=t;tr.append(td)}
+   el("rows").append(tr);
+ }
+ const [a,b,c]=daftar;
+ el("makna").textContent="Dari "+(a.tp+a.fn)+" promosi, A mendeteksi "+a.tp+", B mendeteksi "+b.tp+" dan C mendeteksi "+c.tp+". "+(a.tn+a.fp?"Jumlah salah tanda masing-masing "+a.fp+", "+b.fp+" dan "+c.fp+".":"Kelompok ini hanya berisi promosi.");
+}
+function banding(){
+ el("hasil").replaceChildren();
+ for(const [k,f] of Object.entries(uji)){
+   const r=f(el("teks").value,undefined,el("norm").checked), box=document.createElement("div");
+   box.className="box";box.dataset.y=r.prediksi;
+   const judul=document.createElement("strong"), nilai=document.createElement("span");
+   judul.textContent=nama[k];nilai.textContent=r.prediksi===null?"Di luar cakupan":r.prediksi?"Promosi":"Normal";
+   box.append(judul,nilai,r.alasan||"Margin "+r.margin.toLocaleString("id-ID",{minimumFractionDigits:4,maximumFractionDigits:4}));
+   el("hasil").append(box);el("clean").textContent="Teks bersih · "+(r.bersih||"Kosong");
+ }
+}
+for(const id of ["norm","strict","data"])el(id).onchange=()=>{tabel();banding()};
+for(const b of document.querySelectorAll("[data-i]"))b.onclick=()=>{el("teks").value=contoh[b.dataset.i];banding()};
+el("teks").oninput=()=>{el("hasil").replaceChildren();el("clean").textContent=""};
+el("go").onclick=banding;
+el("teks").value=contoh[0];tabel();banding();
+</script></body></html>

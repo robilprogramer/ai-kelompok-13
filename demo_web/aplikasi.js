@@ -98,6 +98,7 @@ function halaman(){
 }
 window.addEventListener("hashchange",halaman);
 let hasilTerakhir=null, fokusUji=false;
+const uji=(s,aturan)=>periksa(s,aturan,$("norm").checked);
 function tampil(kode,judulTeks,alasan){
   $("summary").dataset.code=kode;
   $("code").textContent=kode==="wait"?"…":kode;
@@ -112,7 +113,7 @@ function tunggu(){
 }
 function analisis(){
   const teks=$("text").value;
-  const r=periksa(teks,config);
+  const r=uji(teks,config);
   hasilTerakhir={teks,r};
   let alasan=r.alasan||pesan[r.kode][1];
   if(r.pakar.length){
@@ -120,6 +121,12 @@ function analisis(){
     alasan+=" Aturan pakar "+r.pakar.map(a=>a.id).join(", ")+" meminta tinjauan manual.";
   }
   tampil(r.kode,pesan[r.kode][0],alasan);
+  $("bedaNorm").hidden=!r.norm;
+  if(r.norm){
+    const lama=periksa(teks,config);
+    $("sesudah").textContent=r.masukan===teks?"Ejaan tidak berubah.":r.masukan;
+    $("tanpa").textContent="Tanpa normalisasi · "+kelas(lama.prediksi)+" · "+judul(lama);
+  }
   $("clean").textContent=r.bersih||"Kosong setelah pembersihan";
   $("model").hidden=r.prediksi===null;
   if(r.prediksi===null)return;
@@ -148,6 +155,11 @@ function masukan(teks){
   $("examples").append(b);
 });
 $("text").oninput=tunggu;
+$("examples").append(tombol("Ejaan diubah",()=>{
+  masukan("silahkan l0g1n dijamin pasti g.a.c.o.r");
+  $("examples").lastElementChild.classList.add("chosen");
+}));
+$("norm").onchange=()=>{if($("text").value.trim())analisis();bandingkan()};
 $("text").onkeydown=e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))analisis()};
 $("go").onclick=analisis;
 $("reset").onclick=()=>{$("text").value="";tunggu();$("text").focus()};
@@ -162,7 +174,8 @@ function bandingkan(){
   const tempat=$("banding");
   tempat.replaceChildren();
   if(!s.trim()){tempat.textContent="Masukkan komentar untuk diuji.";return}
-  const awal=periksa(s), kini=periksa(s,config);
+  const awal=uji(s), kini=uji(s,config);
+  if(kini.norm) tempat.append(el("p","Normalisasi aktif untuk kedua hasil · "+kini.masukan,"note"));
   const grid=el("div",undefined,"compare");
   for(const [nama,r] of [["Sebelum pengaturan",awal],["Dengan aturan aktif",kini]]){
     const kolom=el("div");
@@ -267,7 +280,7 @@ $("cobaDraf").onclick=()=>{
     const draf=bacaDraf();
     const s=$("drafUji").value;
     pastikan(s.trim(),"Isi komentar uji terlebih dahulu.");
-    const baru=periksa(s,draf), lama=periksa(s,config);
+    const baru=uji(s,draf), lama=uji(s,config);
     const id=idEdit||draf.pakar.at(-1).id;
     const hasil=baru.alasan||(!$("aktif").checked?"Draf nonaktif.":baru.pakar.some(a=>a.id===id)?"Draf cocok.":"Draf tidak cocok.");
     $("hasilDraf").replaceChildren(el("strong",hasil),el("p",judul(lama)+" → "+judul(baru)),
@@ -331,7 +344,7 @@ function daftarKasus(){
   for(const k of kasus){
     const row=el("div",undefined,"entry"), isi=el("div",undefined,"info");
     const rules=[...k.apriori,...k.pakar.map(a=>a.id)].join(", ")||"tanpa aturan";
-    isi.append(el("small",new Date(k.waktu).toLocaleString("id-ID")+" · "+k.keputusan+" · "+rules),
+    isi.append(el("small",new Date(k.waktu).toLocaleString("id-ID")+" · "+k.keputusan+" · "+rules+(k.norm?" · Normalisasi aktif":"")),
       el("strong",k.komentar),el("p","SVM “"+kelas(k.prediksi)+"” → Koreksi “"+kelas(k.koreksi)+"”"));
     if(k.catatan)isi.append(el("small",k.catatan));
     const aksi=el("div",undefined,"tools");

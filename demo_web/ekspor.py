@@ -10,6 +10,7 @@ WEB = Path(__file__).resolve().parent
 ROOT = WEB.parent
 sys.path.insert(0, str(ROOT))
 from praolahan import STOPWORD
+from normalisasi import POLA
 from kbs import CONTOH, HASIL, Moderator, data
 import pandas as pd
 
@@ -21,7 +22,7 @@ def ekspor():
     v, = sistem.vektor
     assert sistem.nama == "SVM" and v.analyzer == "char_wb" and v.ngram_range == (2,5)
     assert v.sublinear_tf and v.norm == "l2" and list(sistem.model.classes_) == [0,1]
-    isi = dict(bias=float(sistem.model.intercept_[0]), stop=sorted(STOPWORD),
+    isi = dict(bias=float(sistem.model.intercept_[0]), stop=sorted(STOPWORD), pola=POLA,
                fitur=list(zip(v.get_feature_names_out().tolist(), v.idf_.tolist(), sistem.model.coef_[0].tolist())),
                basis=sistem.basis, contoh=CONTOH,
                pakar=json.loads((WEB/"aturan_pakar.json").read_text(encoding="utf8")))

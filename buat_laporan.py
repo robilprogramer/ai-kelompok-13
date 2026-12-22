@@ -53,7 +53,8 @@ minus = lambda s: s.replace("-", "−")  # tanda minus tipografis
 df = pd.read_csv(BASE / "dataset" / "hasil_preprocessing_tugas2.csv")
 teks_uji = bagi_data(df)[1].values
 
-lap = Laporan(INDUK / "Tugas 2 Preposesing data - Kelompok 13.docx")
+template = INDUK / "Tugas 2 Preposesing data - Kelompok 13.docx"
+lap = Laporan(template if template.exists() else KELUARAN)
 lap.ubah_sampul({"TUGAS 2": "TUGAS 3", "PENGUMPULAN DAN PREPORSESING DATA": "PENERAPAN METODE PENGOLAHAN DATASET"})
 lap.judul("PENERAPAN METODE PADA DATA HASIL PRA-PEMROSESAN")
 
@@ -483,6 +484,11 @@ lap.paragraf("Ada beberapa keterbatasan yang perlu disampaikan. Pertama, dataset
              "Keempat, penulisan sengaja diubah seperti “jud1 onl1ne” belum diuji secara khusus. Label bawaan dataset juga dipakai apa "
              "adanya tanpa pemeriksaan ulang.")
 
-lap.simpan(KELUARAN, "Tugas 3 - Penerapan Metode Pengolahan Dataset - Kelompok 13")
+from tempfile import TemporaryDirectory
+from laporan_model_b import revisi
+with TemporaryDirectory() as direktori:
+    awal = Path(direktori) / "tahap_awal.docx"
+    lap.simpan(awal, "Tugas 3 - Penerapan Metode Pengolahan Dataset - Kelompok 13")
+    revisi(awal, KELUARAN)
 print("Laporan tersimpan:", KELUARAN)
 print("Model terbaik:", TERBAIK, "F1-macro", tb["f1_macro"])

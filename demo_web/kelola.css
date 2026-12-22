@@ -40,6 +40,9 @@ input[type=search]{max-width:100%}
 .trial{margin:10px 0}
 .trial button{flex-shrink:0}
 input[type=checkbox]{accent-color:#116555;width:18px;height:18px;margin:0}
+.opsiNorm{display:flex;align-items:center;gap:9px;margin:16px 0 4px;font-size:16px;flex-wrap:wrap;cursor:pointer}
+.opsiNorm small{font-weight:400;letter-spacing:0}
+#sesudah{margin-top:5px}
 dialog{width:min(600px,94vw);color:#123631;border:0;border-radius:18px;padding:25px;max-height:92dvh;overflow:auto;box-shadow:0 16px 80px #06272333}
 dialog::backdrop{background:#0b302e80}
 dialog label{display:block;font-weight:620;font-size:15px;margin:15px 0 6px}

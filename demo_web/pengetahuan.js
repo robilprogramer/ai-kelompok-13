@@ -65,7 +65,7 @@ function hapusAturan(config,id){
 }
 function kasusBaru(teks,r,catatan){
   pastikan(r.prediksi===0 || r.prediksi===1,"Di luar cakupan model.");
-  return {waktu:new Date().toISOString(),komentar:teks,bersih:r.bersih,
+  return {waktu:new Date().toISOString(),komentar:teks,bersih:r.bersih,norm:r.norm,
     prediksi:r.prediksi,koreksi:1-r.prediksi,margin:r.margin,keputusan:r.kode,
     apriori:r.cocok.map(a=>a.id),pakar:r.pakar.map(a=>({...a})),catatan};
 }

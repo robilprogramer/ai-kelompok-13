@@ -1,0 +1,333 @@
+{
+  "tambahan_1persen": {
+    "transaksi_latih": 19190,
+    "promosi_latih": 1866,
+    "ambang_kuat": 0.9,
+    "aturan": [],
+    "min_support": 0.01,
+    "min_confidence": 0.6,
+    "min_lift": 1.2
+  },
+  "tambahan_67": {
+    "transaksi_latih": 19190,
+    "promosi_latih": 1866,
+    "ambang_kuat": 0.9,
+    "aturan": [
+      {
+        "jika": [
+          "kytd"
+        ],
+        "maka": "indikasi promosi",
+        "support": 0.005992704533611256,
+        "confidence": 1.0,
+        "lift": 10.284030010718114,
+        "jumlah": 115,
+        "id": "A01"
+      },
+      {
+        "jika": [
+          "google",
+          "ketik"
+        ],
+        "maka": "indikasi promosi",
+        "support": 0.004585721730067743,
+        "confidence": 1.0,
+        "lift": 10.284030010718114,
+        "jumlah": 88,
+        "id": "A02"
+      },
+      {
+        "jika": [
+          "ketik"
+        ],
+        "maka": "indikasi promosi",
+        "support": 0.004585721730067743,
+        "confidence": 0.9777777777777777,
+        "lift": 10.055496010479933,
+        "jumlah": 90,
+        "id": "A03"
+      },
+      {
+        "jika": [
+          "google"
+        ],
+        "maka": "indikasi promosi",
+        "support": 0.00870244919228765,
+        "confidence": 0.9175824175824178,
+        "lift": 9.436445119724864,
+        "jumlah": 182,
+        "id": "A04"
+      }
+    ],
+    "min_support": 0.003491401771756123,
+    "min_confidence": 0.6,
+    "min_lift": 1.2
+  },
+  "B_1persen": {
+    "transaksi_latih": 25806,
+    "promosi_latih": 3906,
+    "ambang_kuat": 0.9,
+    "aturan": [
+      {
+        "jika": [
+          "alexis17"
+        ],
+        "maka": "indikasi promosi",
+        "support": 0.014376501588777804,
+        "confidence": 1.0,
+        "lift": 6.606758832565284,
+        "jumlah": 371,
+        "id": "A01"
+      }
+    ],
+    "min_support": 0.01,
+    "min_confidence": 0.6,
+    "min_lift": 1.2
+  },
+  "B_67": {
+    "transaksi_latih": 25806,
+    "promosi_latih": 3906,
+    "ambang_kuat": 0.9,
+    "aturan": [
+      {
+        "jika": [
+          "alexis17"
+        ],
+        "maka": "indikasi promosi",
+        "support": 0.014376501588777804,
+        "confidence": 1.0,
+        "lift": 6.606758832565284,
+        "jumlah": 371,
+        "id": "A01"
+      },
+      {
+        "jika": [
+          "𝘼𝙇𝙀𝙓𝙄𝙎17"
+        ],
+        "maka": "indikasi promosi",
+        "support": 0.007711384949236612,
+        "confidence": 1.0,
+        "lift": 6.606758832565284,
+        "jumlah": 199,
+        "id": "A02"
+      },
+      {
+        "jika": [
+          "alexis17",
+          "gue"
+        ],
+        "maka": "indikasi promosi",
+        "support": 0.004456327985739751,
+        "confidence": 1.0,
+        "lift": 6.606758832565284,
+        "jumlah": 115,
+        "id": "A03"
+      },
+      {
+        "jika": [
+          "kytd"
+        ],
+        "maka": "indikasi promosi",
+        "support": 0.004456327985739751,
+        "confidence": 1.0,
+        "lift": 6.606758832565284,
+        "jumlah": 115,
+        "id": "A04"
+      },
+      {
+        "jika": [
+          "jepe"
+        ],
+        "maka": "indikasi promosi",
+        "support": 0.004417577307602883,
+        "confidence": 1.0,
+        "lift": 6.606758832565284,
+        "jumlah": 114,
+        "id": "A05"
+      },
+      {
+        "jika": [
+          "google",
+          "ketik"
+        ],
+        "maka": "indikasi promosi",
+        "support": 0.0034100596760443308,
+        "confidence": 1.0,
+        "lift": 6.606758832565284,
+        "jumlah": 88,
+        "id": "A06"
+      },
+      {
+        "jika": [
+          "alexis17",
+          "udah"
+        ],
+        "maka": "indikasi promosi",
+        "support": 0.003332558319770596,
+        "confidence": 1.0,
+        "lift": 6.606758832565284,
+        "jumlah": 86,
+        "id": "A07"
+      },
+      {
+        "jika": [
+          "gacir"
+        ],
+        "maka": "indikasi promosi",
+        "support": 0.0032938076416337285,
+        "confidence": 1.0,
+        "lift": 6.606758832565284,
+        "jumlah": 85,
+        "id": "A08"
+      },
+      {
+        "jika": [
+          "alexis17",
+          "gak"
+        ],
+        "maka": "indikasi promosi",
+        "support": 0.003216306285359994,
+        "confidence": 1.0,
+        "lift": 6.606758832565284,
+        "jumlah": 83,
+        "id": "A09"
+      },
+      {
+        "jika": [
+          "mandalika77"
+        ],
+        "maka": "indikasi promosi",
+        "support": 0.002945051538401922,
+        "confidence": 1.0,
+        "lift": 6.606758832565284,
+        "jumlah": 76,
+        "id": "A10"
+      },
+      {
+        "jika": [
+          "ketik"
+        ],
+        "maka": "indikasi promosi",
+        "support": 0.0034100596760443308,
+        "confidence": 0.967032967032967,
+        "lift": 6.388953596326869,
+        "jumlah": 91,
+        "id": "A11"
+      },
+      {
+        "jika": [
+          "gue",
+          "udah"
+        ],
+        "maka": "indikasi promosi",
+        "support": 0.003216306285359994,
+        "confidence": 0.9431818181818182,
+        "lift": 6.231374807987712,
+        "jumlah": 88,
+        "id": "A12"
+      },
+      {
+        "jika": [
+          "rezeki"
+        ],
+        "maka": "indikasi promosi",
+        "support": 0.00670386731767806,
+        "confidence": 0.9402173913043479,
+        "lift": 6.2117895545314905,
+        "jumlah": 184,
+        "id": "A13"
+      },
+      {
+        "jika": [
+          "cuan"
+        ],
+        "maka": "indikasi promosi",
+        "support": 0.004456327985739751,
+        "confidence": 0.92,
+        "lift": 6.078218125960062,
+        "jumlah": 125,
+        "id": "A14"
+      },
+      {
+        "jika": [
+          "google"
+        ],
+        "maka": "indikasi promosi",
+        "support": 0.006510113926993723,
+        "confidence": 0.8795811518324608,
+        "lift": 5.8111805438270565,
+        "jumlah": 191,
+        "id": "A15"
+      },
+      {
+        "jika": [
+          "modal"
+        ],
+        "maka": "indikasi promosi",
+        "support": 0.0027125474695807177,
+        "confidence": 0.853658536585366,
+        "lift": 5.639916076580121,
+        "jumlah": 82,
+        "id": "A16"
+      },
+      {
+        "jika": [
+          "gampang"
+        ],
+        "maka": "indikasi promosi",
+        "support": 0.003022552894675657,
+        "confidence": 0.7289719626168225,
+        "lift": 4.816141952711143,
+        "jumlah": 107,
+        "id": "A17"
+      },
+      {
+        "jika": [
+          "hasil"
+        ],
+        "maka": "indikasi promosi",
+        "support": 0.0035650623885918,
+        "confidence": 0.7076923076923076,
+        "lift": 4.675552404584662,
+        "jumlah": 130,
+        "id": "A18"
+      },
+      {
+        "jika": [
+          "auto"
+        ],
+        "maka": "indikasi promosi",
+        "support": 0.002867550182128187,
+        "confidence": 0.6607142857142857,
+        "lift": 4.36517994294492,
+        "jumlah": 112,
+        "id": "A19"
+      },
+      {
+        "jika": [
+          "gue"
+        ],
+        "maka": "indikasi promosi",
+        "support": 0.009300162752848175,
+        "confidence": 0.6504065040650406,
+        "lift": 4.297078915489616,
+        "jumlah": 369,
+        "id": "A20"
+      },
+      {
+        "jika": [
+          "cari"
+        ],
+        "maka": "indikasi promosi",
+        "support": 0.0025962954351701154,
+        "confidence": 0.6320754716981132,
+        "lift": 4.175970205489378,
+        "jumlah": 106,
+        "id": "A21"
+      }
+    ],
+    "min_support": 0.0025962954351701154,
+    "min_confidence": 0.6,
+    "min_lift": 1.2
+  }
+}

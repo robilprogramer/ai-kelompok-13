@@ -9,6 +9,22 @@ const ui={};
 vm.runInNewContext(core+"\nObject.assign(api,{awal,contohPakar,periksa,cekKonfigurasi,denganAturan,alihkan,hapusAturan,kasusBaru,bacaKasus,kataBersih})",{api:ui});
 const {awal,contohPakar,periksa,cekKonfigurasi,denganAturan,alihkan,hapusAturan,kasusBaru,bacaKasus,kataBersih}=ui;
 const aturan={jika:["daftar","gacor"],operator:"DAN",aktif:true,alasan:"Uji"};
+test("Ejaan tersamar dipulihkan hanya saat diminta, lalu P001 cocok",()=>{
+ const s="silahkan l0g1n dijamin pasti g.a.c.o.r";
+ assert.equal(periksa(s,awal()).pakar.length,0);
+ const r=periksa(s,awal(),true);
+ assert.equal(r.masukan,contohPakar);
+ assert.equal(r.kode,"R3");
+ assert.equal(r.margin,periksa(contohPakar).margin);
+ assert.equal(kasusBaru(s,r,"uji").norm,true);
+});
+test("Normalisasi terbatas pada kata utuh, tanpa menimpa angka dan alamat",()=>{
+ for(const k of ["g4c0r","𝐠𝐚𝐜𝐨𝐫","gacooorrr","g.a.c.o.r","ga\u200bcor"]){
+   assert.equal(periksa(k,awal(),true).masukan,"gacor");
+ }
+ const s="2026 @l0g1n #g4cor https://x.id/g4cor gacor123 alexis17000";
+ assert.equal(periksa(s,awal(),true).masukan,s);
+});
 test("Masukan pengguna berubah R4 ke R3, label dan margin SVM tetap",()=>{
  const lama=periksa(contohPakar),baru=periksa(contohPakar,awal());
  assert.equal(lama.kode,"R4");assert.equal(baru.kode,"R3");

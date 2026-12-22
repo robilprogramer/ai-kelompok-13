@@ -3,71 +3,68 @@
 Mata kuliah **Advanced Artificial Intelligence** - S2 PJJ Informatika, Universitas AMIKOM Yogyakarta
 Dosen: Dr. Mohamad Ilyas Abas, M.Kom - Tenggat di Waskita: **Sabtu, 26 Desember 2026, pukul 23.59**
 
-## Mulai dari sini
+## Materi Kelompok 13
 
-**[Buka demo Saring Komentar](https://robilprogramer.github.io/saring-komentar/)** · [Sumber demo publik](https://github.com/robilprogramer/saring-komentar)
+**Klasifikasi Komentar YouTube untuk Identifikasi Promosi Judi Online**
 
-[Unduh kode QR untuk presentasi](QR-Saring-Komentar.png)
+- [Demo Model B dan Knowledge Base](https://robilprogramer.github.io/saring-komentar/) dan [presentasi di browser](https://robilprogramer.github.io/saring-komentar/presentasi.html)
+- [Unduh laporan PDF](https://github.com/robilprogramer/ai-kelompok-13/raw/main/Tugas%203%20Penerapan%20Metode%20-%20Kelompok%2013.pdf) atau [versi Word](https://github.com/robilprogramer/ai-kelompok-13/raw/main/Tugas%203%20Penerapan%20Metode%20-%20Kelompok%2013.docx)
+- [Notebook presentasi](Presentasi_Kelompok_13.ipynb), [panduan demo](Pemeriksaan_Tugas.md) dan [kode QR](QR-Saring-Komentar.png)
+- [Perbandingan model](eksperimen_svm/README.md), [evaluasi KB](eksperimen_svm/kb_b/README.md) dan [katalog aturan](eksperimen_svm/kb_b/katalog.csv)
 
-### Menunjukkan cara kerja aturan saat presentasi
+Model B memakai **25.806 komentar latih**. Normalisasi aktif secara bawaan. Apriori menghasilkan 21 aturan, 14 di antaranya kuat. P001 meminta tinjauan apabila kata utuh *login* dan *gacor* muncul bersama.
 
-1. Buka [Manajemen Knowledge Base](https://robilprogramer.github.io/saring-komentar/#kelola). Bandingkan hasil **Sebelum pengaturan** dengan **Dengan aturan aktif** pada komentar “silahkan login dijamin pasti gacor”.
-2. Matikan dan aktifkan P001. SVM tetap memprediksi normal dengan margin −0,3001. Kombinasi kata utuh **login DAN gacor** meminta tinjauan manual sehingga R4 menjadi R3. Ini contoh aturan manual, belum divalidasi oleh pakar independen.
-3. Gunakan **Tambah aturan**, pilih DAN atau ATAU, lalu **Uji draf** sebelum menyimpan. Aturan pakar hanya menambah permintaan tinjauan. Prioritas tinggi R1 tetap memerlukan SVM positif dan aturan Apriori kuat. Di luar cakupan model tetap R0.
-4. Buka **Apriori** dan cari “menang”. Angka support, confidence, dan lift berasal dari data latih. Anda dapat mematikan aturan untuk simulasi tanpa mengubah hasil penambangan.
-5. Di halaman pemeriksaan, pilih **Catat salah prediksi** hanya jika label biner SVM keliru. Periksa koreksi yang ditawarkan dan simpan. [Catatan evaluasi](https://robilprogramer.github.io/saring-komentar/#kasus) menyimpan keputusan awal dan memungkinkan pengujian ulang sesuai konfigurasi saat ini.
+### Pengujian pada 4.797 komentar YouTube baru
 
-Perubahan pengunjung dan catatan tersimpan di browser masing-masing. **Ekspor aturan** memuat aturan pakar serta ID Apriori yang dinonaktifkan, tanpa isi catatan. **Impor aturan** meminta konfirmasi sebelum mengganti konfigurasi lokal. **Ekspor kasus JSON** memuat teks komentar, jadi periksa kerahasiaannya sebelum berbagi. Penghapusan data browser dapat menghilangkan perubahan.
+| Keputusan | Akurasi | F1-macro | Recall | Promosi terlewat | Normal ditandai |
+|---|---:|---:|---:|---:|---:|
+| Model B tanpa aturan | 99,62% | 98,93% | 97,86% | 10 | 8 |
+| Model B dan KB lama | 99,00% | 97,23% | 97,86% | 10 | 38 |
+| Model B dan KB terbarui | 99,58% | 98,82% | 98,07% | 9 | 11 |
 
-Program Python dan notebook mempertahankan evaluasi asli. Lapisan aturan pakar berada di aplikasi web. Untuk mengubah aturan awal bagi pengunjung baru, edit `demo_web/aturan_pakar.json` dan ekspor ulang. Uji hasil ekspor dengan `node --test demo_web/uji_web.cjs`. Konfigurasi yang sudah disimpan di browser tetap didahulukan.
+Antrean R1–R3 memuat 458 dari 467 promosi dan 11 komentar normal. Dibanding SVM saja, moderator mendapat satu promosi tambahan dan tiga komentar normal tambahan. SVM memberikan label dan aturan menentukan prioritas. R0 diperiksa terpisah. Hasil pada simulasi konteks masih terbatas dengan F1-macro antrean 64,62% pada 199 contoh yang dapat dinilai.
 
-Pilih contoh atau ketik komentar untuk melihat prediksi SVM, aturan Apriori yang cocok dan rekomendasi moderator. Inferensi berjalan di browser pengguna. Untuk cadangan tanpa jaringan, buka `demo_web/index.html` dari salinan lokal.
+### Menjalankan demo
 
-1. Baca [pemeriksaan empat poin dan naskah presentasi](Pemeriksaan_Tugas.md).
-2. Buka [kode dan hasil dalam HTML](Presentasi_Kelompok_13.html) atau [notebook yang bisa dijalankan](Presentasi_Kelompok_13.ipynb).
-3. Untuk menjalankan versi Python di Windows setelah menyiapkan lingkungan, klik dua kali **Demo Kelompok 13.cmd**. Enam contoh tampil lebih dulu. Ketik komentar sendiri dan tekan Enter. Tekan Enter tanpa teks untuk mengakhiri.
+Tanpa Python, unduh [HTML mandiri](https://github.com/robilprogramer/ai-kelompok-13/raw/main/eksperimen_svm/kb_b/demo_model_b.html) dan buka di browser. Pilih **Ejaan diubah** dan matikan atau aktifkan normalisasi. Gunakan **Manajemen Knowledge Base** untuk menguji draf dan mengatur status aturan. Perubahan serta catatan evaluasi disimpan di browser. Ekspor kasus hanya jika aman membagikan isi komentar.
 
-Perintah PowerShell dari direktori proyek jika menggunakan lingkungan yang sudah disiapkan
-
-```powershell
-.\.venv\Scripts\python.exe kbs.py --demo
-.\.venv\Scripts\python.exe kbs.py --teks "Semoga tim Indonesia menang di final besok"
-.\.venv\Scripts\python.exe kbs.py --evaluasi
-.\.venv\Scripts\python.exe -m unittest -v test_kbs
-```
-
-### Menyiapkan komputer lain
-
-Gunakan Python 3.12. Aktifkan internet saat memasang paket dan menjalankan pra-pemrosesan pertama kali untuk mengunduh punkt_tab serta stopwords. Setelah itu data NLTK tersedia di `.nltk_data`. Folder `.venv` bersifat lokal dan tidak perlu disalin.
+Untuk Python 3.12 di Windows, jalankan dari folder utama. Data NLTK diunduh saat penggunaan pertama. Muat hanya model tepercaya.
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-teruji.txt
-.\.venv\Scripts\python.exe kbs.py --demo
+.\.venv\Scripts\python.exe -m pip install ipykernel matplotlib-inline
+.\.venv\Scripts\python.exe -X utf8 demo_model_b.py --interaktif
+.\.venv\Scripts\python.exe -X utf8 -m unittest -q test_kbs test_ketahanan test_apriori_model_b
 ```
 
-Notebook memerlukan kernel Python dengan `ipykernel` dan `matplotlib-inline`. Pilih interpreter `.venv` di VS Code atau Jupyter. Untuk menambahkan kernel pada instalasi baru, jalankan `.\.venv\Scripts\python.exe -m pip install ipykernel matplotlib-inline`.
+Klik dua kali **Demo Kelompok 13.cmd** untuk menjalankan antarmuka teks. Notebook memakai kernel dari lingkungan Python tersebut. Semua model dan metrik untuk presentasi sudah tersedia di repo.
 
-### Mengulang eksperimen dari nol
+### Reproduksi pelatihan dan pengujian
+
+Dataset awal berasal dari [yaemico versi 3](https://www.kaggle.com/datasets/yaemico/judionline/versions/3). Unduh [kyyyy8 versi 2](https://www.kaggle.com/datasets/kyyyy8/dataset-komentar-judi-online-di-youtube/versions/2) dan simpan arsip asli sebagai `eksperimen_svm/kyyyy8_v2.zip`. Arsip tambahan dan CSV yang memuat teks baru tetap lokal. Model B tidak menggunakan data augmentasi. Model C menjadi pembanding.
+
+Dengan Node.js dan Python tersedia, jalankan perintah berikut untuk mengulang eksperimen. Perintah ini memperbarui artefak lokal. Hasil perbandingan tersedia di `eksperimen_svm/metrik.csv` dan `eksperimen_svm/kb_b/metrik.csv`.
 
 ```powershell
-$env:OPENBLAS_NUM_THREADS="1"
-$env:OMP_NUM_THREADS="2"
-.\.venv\Scripts\python.exe tugas3_pipeline.py --ulang
-.\.venv\Scripts\python.exe periksa_hasil.py
-.\.venv\Scripts\python.exe kbs.py --siapkan
-.\.venv\Scripts\python.exe kbs.py --evaluasi
+.\.venv\Scripts\python.exe -X utf8 retraining_svm.py
+.\.venv\Scripts\python.exe -X utf8 bandingkan_svm.py
+.\.venv\Scripts\python.exe -X utf8 apriori_model_b.py
 ```
 
-Argumen `--ulang` menyimpan keluaran di `hasil_ulang/`. Tanpa argumen tersebut, skrip menulis ke folder laporan lama. Gunakan `--ulang` untuk menjaga arsip kelompok. Sumber utama demo adalah `hasil_ulang/model/model_klasifikasi_terbaik.joblib` dan `hasil_ulang/basis_pengetahuan.json`. Muat hanya model dari sumber tepercaya.
+Untuk menerbitkan demo versi B, gunakan `eksperimen_svm/kb_b/demo_model_b.html` sebagai `index.html` pada [repo GitHub Pages](https://github.com/robilprogramer/saring-komentar). Salin `Presentasi_Kelompok_13.html` sebagai `presentasi.html`. Versi di `demo_web/index.html` adalah arsip A untuk uji ketahanan awal.
 
-### Memperbarui demo publik
+### Reproduksi tahap awal
 
-Setelah melatih model SVM dan membuat aturan, jalankan `.\.venv\Scripts\python.exe demo_web/ekspor.py` dengan Node.js tersedia. Ekspor mencocokkan prediksi dan keputusan JavaScript dengan Python pada data uji dan contoh tambahan. Untuk konfigurasi model yang berbeda, periksa juga isi penjelasan di `demo_web/template.html`.
+Eksperimen awal memakai 6.616 data latih dan 1.654 data uji. Versi Python awal mencapai akurasi 98,55% tanpa normalisasi. Skrip berikut mempertahankan jalur evaluasi A.
 
-Repo situs berada di folder `publik` pada komputer pengembang. Jika bekerja dari salinan baru, jalankan `git clone https://github.com/robilprogramer/saring-komentar.git publik` sekali. Untuk menerbitkan pembaruan, salin hanya `demo_web/index.html` ke `publik/index.html`, periksa perubahan, lalu commit dan push dari folder `publik`. GitHub Pages memakai direktori utama cabang `main`. Simpan dataset, laporan dan identitas anggota di repo privat.
-
-Hasil baru memakai TF-IDF di dalam lipatan validasi dan memilih pemenang dari F1-macro validasi tujuh model. Dua model IndoBERT diverifikasi dari prediksi arsip. Angka validasi dan beberapa parameter dapat berbeda dari laporan awal. Bukti pengujian ada di `hasil_ulang/audit.json`, `hasil_ulang/evaluasi_kbs.json` dan `hasil_ulang/log.txt`.
+```powershell
+.\.venv\Scripts\python.exe tugas3_pipeline.py --ulang
+.\.venv\Scripts\python.exe kbs.py --siapkan
+.\.venv\Scripts\python.exe kbs.py --evaluasi
+.\.venv\Scripts\python.exe demo_web/ekspor.py
+.\.venv\Scripts\python.exe uji_ketahanan.py
+```
 
 ## Isi penugasan
 
@@ -104,10 +101,10 @@ tetap dijalankan sebagai pembanding dan pelengkap.
 pip install -r requirements.txt          # tambahkan torch dan transformers untuk IndoBERT
 python indobert_pipeline.py              # opsional, sekitar 30 menit di CPU (--hanya-embedding untuk bagian embedding saja)
 python buat_grafik.py                    # grafik ke folder grafik/
-python buat_laporan.py                   # butuh laporan Tugas 2 di folder induk sebagai templat sampul
+python buat_laporan.py                   # memakai sampul laporan yang tersedia
 ```
 
-Skrip tambahan ini menulis ke lokasi arsip. Templat sampul Tugas 2 tidak ada di paket. Demo tidak memerlukannya.
+Skrip tambahan ini menulis ke lokasi arsip. Simpan salinan sebelum membuat laporan ulang. Ekspor kembali ke PDF di Word setelah memeriksa hasil.
 
 ## Ringkasan arsip Tugas 3 (data uji, 1.654 komentar)
 
@@ -123,7 +120,7 @@ Skrip tambahan ini menulis ke lokasi arsip. Templat sampul Tugas 2 tidak ada di 
 | Decision tree | 0,9468 | 0,9376 | 0,9136 | 0,9371 |
 | IndoBERT embedding + regresi logistik | 0,9105 | 0,8964 | 0,8582 | 0,9664 |
 
-Model terbaik: **SVM (LinearSVC)** pada fitur karakter TF-IDF (2-5 gram), F1-macro 0,9830 pada data uji.
+Model terbaik pada eksperimen awal adalah **SVM (LinearSVC)** pada fitur karakter TF-IDF (2-5 gram), F1-macro 0,9830 pada data uji.
 Fine-tuning IndoBERT (27,8 menit di CPU) mencapai F1-macro 0,9807, jadi model klasik tetap lebih praktis untuk dataset ini.
 
 - Fitur karakter TF-IDF mengalahkan fitur kata: F1-macro validasi silang 0,9789 lawan 0,9585.
@@ -131,13 +128,13 @@ Fine-tuning IndoBERT (27,8 menit di CPU) mencapai F1-macro 0,9807, jadi model kl
 - Klastering: silhouette K-Means tertinggi hanya 0,067 dan ARI mendekati nol, jadi klaster tidak mengikuti label.
 - Asosiasi: 19 aturan berkonsekuen JUDOL, misalnya {alexis17} dengan confidence 1,000 dan lift 3,24.
 
-## Perbedaan bahan awal dan demo Tugas 4
+## Arsip sebelum pelatihan ulang
 
 - `bukti/04_fitur_menonjol.json`: potongan karakter berkoefisien terbesar pada regresi logistik.
 - `bukti/07_aturan_asosiasi.csv`: aturan JIKA-MAKA hasil Apriori (support, confidence, lift).
 - `model/model_klasifikasi_terbaik.joblib`: model terbaik beserta vektornya, siap dipanggil untuk prediksi.
 
-Aturan dalam arsip di atas diperoleh dari seluruh data dan hanya untuk eksplorasi. Demo `kbs.py` membentuk aturan lagi dari 6.616 komentar latih, menghitung kontribusi fitur dari SVM sendiri, lalu menentukan prioritas tinjauan. Hasil demonstrasi dan naskah tersedia melalui tautan di bagian awal.
+Aturan dalam arsip di atas diperoleh dari seluruh data dan hanya untuk eksplorasi. Skrip `kbs.py` mempertahankan Model A untuk reproduksi tahap awal. Gunakan `demo_model_b.py` untuk sistem terbaru. Hasil demonstrasi dan naskah tersedia melalui tautan di bagian awal.
 
 ## Anggota Kelompok 13
 

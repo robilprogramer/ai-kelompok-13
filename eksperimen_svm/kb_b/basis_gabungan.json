@@ -1,0 +1,351 @@
+{
+  "transaksi_latih": 25806,
+  "promosi_latih": 3906,
+  "ambang_kuat": 0.9,
+  "aturan": [
+    {
+      "id": "A01",
+      "jika": [
+        "alexis17"
+      ],
+      "maka": "indikasi promosi",
+      "jumlah": 371,
+      "positif": 371,
+      "confidence": 1.0,
+      "support": 0.014376501588777804,
+      "lift": 6.606758832565284,
+      "sumber": "Lama",
+      "confidence_lama": 1.0,
+      "dari_tambahan": false,
+      "lolos": true
+    },
+    {
+      "id": "A02",
+      "jika": [
+        "𝘼𝙇𝙀𝙓𝙄𝙎17"
+      ],
+      "maka": "indikasi promosi",
+      "jumlah": 199,
+      "positif": 199,
+      "confidence": 1.0,
+      "support": 0.007711384949236612,
+      "lift": 6.606758832565284,
+      "sumber": "Lama",
+      "confidence_lama": 1.0,
+      "dari_tambahan": false,
+      "lolos": true
+    },
+    {
+      "id": "A03",
+      "jika": [
+        "rezeki"
+      ],
+      "maka": "indikasi promosi",
+      "jumlah": 184,
+      "positif": 173,
+      "confidence": 0.9402173913043478,
+      "support": 0.00670386731767806,
+      "lift": 6.21178955453149,
+      "sumber": "Lama",
+      "confidence_lama": 1.0,
+      "dari_tambahan": false,
+      "lolos": true
+    },
+    {
+      "id": "A04",
+      "jika": [
+        "alexis17",
+        "gue"
+      ],
+      "maka": "indikasi promosi",
+      "jumlah": 115,
+      "positif": 115,
+      "confidence": 1.0,
+      "support": 0.004456327985739751,
+      "lift": 6.606758832565284,
+      "sumber": "Lama",
+      "confidence_lama": 1.0,
+      "dari_tambahan": false,
+      "lolos": true
+    },
+    {
+      "id": "A05",
+      "jika": [
+        "jepe"
+      ],
+      "maka": "indikasi promosi",
+      "jumlah": 114,
+      "positif": 114,
+      "confidence": 1.0,
+      "support": 0.004417577307602883,
+      "lift": 6.606758832565284,
+      "sumber": "Lama",
+      "confidence_lama": 1.0,
+      "dari_tambahan": false,
+      "lolos": true
+    },
+    {
+      "id": "A06",
+      "jika": [
+        "alexis17",
+        "udah"
+      ],
+      "maka": "indikasi promosi",
+      "jumlah": 86,
+      "positif": 86,
+      "confidence": 1.0,
+      "support": 0.003332558319770596,
+      "lift": 6.606758832565284,
+      "sumber": "Lama",
+      "confidence_lama": 1.0,
+      "dari_tambahan": false,
+      "lolos": true
+    },
+    {
+      "id": "A07",
+      "jika": [
+        "alexis17",
+        "gak"
+      ],
+      "maka": "indikasi promosi",
+      "jumlah": 83,
+      "positif": 83,
+      "confidence": 1.0,
+      "support": 0.003216306285359994,
+      "lift": 6.606758832565284,
+      "sumber": "Lama",
+      "confidence_lama": 1.0,
+      "dari_tambahan": false,
+      "lolos": true
+    },
+    {
+      "id": "A08",
+      "jika": [
+        "gue",
+        "udah"
+      ],
+      "maka": "indikasi promosi",
+      "jumlah": 88,
+      "positif": 83,
+      "confidence": 0.9431818181818182,
+      "support": 0.003216306285359994,
+      "lift": 6.231374807987712,
+      "sumber": "Lama",
+      "confidence_lama": 1.0,
+      "dari_tambahan": false,
+      "lolos": true
+    },
+    {
+      "id": "A09",
+      "jika": [
+        "mandalika77"
+      ],
+      "maka": "indikasi promosi",
+      "jumlah": 76,
+      "positif": 76,
+      "confidence": 1.0,
+      "support": 0.002945051538401922,
+      "lift": 6.606758832565284,
+      "sumber": "Lama",
+      "confidence_lama": 1.0,
+      "dari_tambahan": false,
+      "lolos": true
+    },
+    {
+      "id": "A10",
+      "jika": [
+        "gacir"
+      ],
+      "maka": "indikasi promosi",
+      "jumlah": 85,
+      "positif": 85,
+      "confidence": 1.0,
+      "support": 0.0032938076416337285,
+      "lift": 6.606758832565284,
+      "sumber": "Lama",
+      "confidence_lama": 1.0,
+      "dari_tambahan": false,
+      "lolos": true
+    },
+    {
+      "id": "A12",
+      "jika": [
+        "gue"
+      ],
+      "maka": "indikasi promosi",
+      "jumlah": 369,
+      "positif": 240,
+      "confidence": 0.6504065040650406,
+      "support": 0.009300162752848175,
+      "lift": 4.297078915489616,
+      "sumber": "Lama",
+      "confidence_lama": 0.8925233644859812,
+      "dari_tambahan": false,
+      "lolos": true
+    },
+    {
+      "id": "B01",
+      "jika": [
+        "auto"
+      ],
+      "maka": "indikasi promosi",
+      "jumlah": 112,
+      "positif": 74,
+      "confidence": 0.6607142857142857,
+      "support": 0.002867550182128187,
+      "lift": 4.36517994294492,
+      "sumber": "Baru",
+      "confidence_lama": null,
+      "dari_tambahan": false,
+      "lolos": true
+    },
+    {
+      "id": "B02",
+      "jika": [
+        "cari"
+      ],
+      "maka": "indikasi promosi",
+      "jumlah": 106,
+      "positif": 67,
+      "confidence": 0.6320754716981132,
+      "support": 0.0025962954351701154,
+      "lift": 4.175970205489378,
+      "sumber": "Baru",
+      "confidence_lama": null,
+      "dari_tambahan": false,
+      "lolos": true
+    },
+    {
+      "id": "B03",
+      "jika": [
+        "cuan"
+      ],
+      "maka": "indikasi promosi",
+      "jumlah": 125,
+      "positif": 115,
+      "confidence": 0.92,
+      "support": 0.004456327985739751,
+      "lift": 6.078218125960062,
+      "sumber": "Baru",
+      "confidence_lama": null,
+      "dari_tambahan": false,
+      "lolos": true
+    },
+    {
+      "id": "B04",
+      "jika": [
+        "gampang"
+      ],
+      "maka": "indikasi promosi",
+      "jumlah": 107,
+      "positif": 78,
+      "confidence": 0.7289719626168224,
+      "support": 0.003022552894675657,
+      "lift": 4.816141952711142,
+      "sumber": "Baru",
+      "confidence_lama": null,
+      "dari_tambahan": false,
+      "lolos": true
+    },
+    {
+      "id": "B05",
+      "jika": [
+        "google"
+      ],
+      "maka": "indikasi promosi",
+      "jumlah": 191,
+      "positif": 168,
+      "confidence": 0.8795811518324608,
+      "support": 0.006510113926993723,
+      "lift": 5.8111805438270565,
+      "sumber": "Baru",
+      "confidence_lama": null,
+      "dari_tambahan": true,
+      "lolos": true
+    },
+    {
+      "id": "B06",
+      "jika": [
+        "google",
+        "ketik"
+      ],
+      "maka": "indikasi promosi",
+      "jumlah": 88,
+      "positif": 88,
+      "confidence": 1.0,
+      "support": 0.0034100596760443308,
+      "lift": 6.606758832565284,
+      "sumber": "Baru",
+      "confidence_lama": null,
+      "dari_tambahan": true,
+      "lolos": true
+    },
+    {
+      "id": "B07",
+      "jika": [
+        "hasil"
+      ],
+      "maka": "indikasi promosi",
+      "jumlah": 130,
+      "positif": 92,
+      "confidence": 0.7076923076923077,
+      "support": 0.0035650623885918,
+      "lift": 4.675552404584663,
+      "sumber": "Baru",
+      "confidence_lama": null,
+      "dari_tambahan": false,
+      "lolos": true
+    },
+    {
+      "id": "B08",
+      "jika": [
+        "ketik"
+      ],
+      "maka": "indikasi promosi",
+      "jumlah": 91,
+      "positif": 88,
+      "confidence": 0.967032967032967,
+      "support": 0.0034100596760443308,
+      "lift": 6.388953596326869,
+      "sumber": "Baru",
+      "confidence_lama": null,
+      "dari_tambahan": true,
+      "lolos": true
+    },
+    {
+      "id": "B09",
+      "jika": [
+        "kytd"
+      ],
+      "maka": "indikasi promosi",
+      "jumlah": 115,
+      "positif": 115,
+      "confidence": 1.0,
+      "support": 0.004456327985739751,
+      "lift": 6.606758832565284,
+      "sumber": "Baru",
+      "confidence_lama": null,
+      "dari_tambahan": true,
+      "lolos": true
+    },
+    {
+      "id": "B10",
+      "jika": [
+        "modal"
+      ],
+      "maka": "indikasi promosi",
+      "jumlah": 82,
+      "positif": 70,
+      "confidence": 0.8536585365853658,
+      "support": 0.0027125474695807177,
+      "lift": 5.63991607658012,
+      "sumber": "Baru",
+      "confidence_lama": null,
+      "dari_tambahan": false,
+      "lolos": true
+    }
+  ],
+  "min_support": 0.0025962954351701154,
+  "min_confidence": 0.6,
+  "min_lift": 1.2
+}

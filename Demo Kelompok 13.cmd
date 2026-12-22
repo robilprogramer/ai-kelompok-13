@@ -7,5 +7,5 @@ if not exist ".venv\Scripts\python.exe" (
     pause
     exit /b 1
 )
-".venv\Scripts\python.exe" kbs.py --interaktif
+".venv\Scripts\python.exe" demo_model_b.py --interaktif
 if errorlevel 1 pause

@@ -1,0 +1,5 @@
+# Arsip unduhan dan teks komentar tambahan tetap lokal.
+*.zip
+latih_baru.csv
+uji_baru.csv
+augmentasi.csv

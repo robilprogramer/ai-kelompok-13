@@ -1,0 +1,30 @@
+﻿id,jika,maka,jumlah,positif,confidence,support,lift,sumber,confidence_lama,dari_tambahan,lolos
+A01,alexis17,indikasi promosi,371,371,1.00000000,0.01437650,6.60675883,Lama,1.00000000,False,True
+A02,𝘼𝙇𝙀𝙓𝙄𝙎17,indikasi promosi,199,199,1.00000000,0.00771138,6.60675883,Lama,1.00000000,False,True
+A03,rezeki,indikasi promosi,184,173,0.94021739,0.00670387,6.21178955,Lama,1.00000000,False,True
+A04,alexis17 DAN gue,indikasi promosi,115,115,1.00000000,0.00445633,6.60675883,Lama,1.00000000,False,True
+A05,jepe,indikasi promosi,114,114,1.00000000,0.00441758,6.60675883,Lama,1.00000000,False,True
+A06,alexis17 DAN udah,indikasi promosi,86,86,1.00000000,0.00333256,6.60675883,Lama,1.00000000,False,True
+A07,alexis17 DAN gak,indikasi promosi,83,83,1.00000000,0.00321631,6.60675883,Lama,1.00000000,False,True
+A08,gue DAN udah,indikasi promosi,88,83,0.94318182,0.00321631,6.23137481,Lama,1.00000000,False,True
+A09,mandalika77,indikasi promosi,76,76,1.00000000,0.00294505,6.60675883,Lama,1.00000000,False,True
+A10,gacir,indikasi promosi,85,85,1.00000000,0.00329381,6.60675883,Lama,1.00000000,False,True
+A11,menang,indikasi promosi,205,109,0.53170732,0.00422382,3.51286201,Lama,0.93506494,False,False
+A12,gue,indikasi promosi,369,240,0.65040650,0.00930016,4.29707892,Lama,0.89252336,False,True
+A13,main,indikasi promosi,799,392,0.49061327,0.01519027,3.24136353,Lama,0.86524823,False,False
+A14,bikin,indikasi promosi,747,404,0.54082999,0.01565527,3.57313329,Lama,0.70588235,False,False
+A15,emang,indikasi promosi,403,192,0.47642680,0.00744013,3.14763696,Lama,0.69196429,False,False
+A16,banget,indikasi promosi,1181,462,0.39119390,0.01790281,2.58452378,Lama,0.63846154,False,False
+A17,udah,indikasi promosi,879,226,0.25711035,0.00875765,1.69866609,Lama,0.62815884,False,False
+A18,tuh,indikasi promosi,288,99,0.34375000,0.00383632,2.27107335,Lama,0.61983471,False,False
+A19,sih,indikasi promosi,610,202,0.33114754,0.00782764,2.18781194,Lama,0.60937500,False,False
+B01,auto,indikasi promosi,112,74,0.66071429,0.00286755,4.36517994,Baru,,False,True
+B02,cari,indikasi promosi,106,67,0.63207547,0.00259630,4.17597021,Baru,,False,True
+B03,cuan,indikasi promosi,125,115,0.92000000,0.00445633,6.07821813,Baru,,False,True
+B04,gampang,indikasi promosi,107,78,0.72897196,0.00302255,4.81614195,Baru,,False,True
+B05,google,indikasi promosi,191,168,0.87958115,0.00651011,5.81118054,Baru,,True,True
+B06,google DAN ketik,indikasi promosi,88,88,1.00000000,0.00341006,6.60675883,Baru,,True,True
+B07,hasil,indikasi promosi,130,92,0.70769231,0.00356506,4.67555240,Baru,,False,True
+B08,ketik,indikasi promosi,91,88,0.96703297,0.00341006,6.38895360,Baru,,True,True
+B09,kytd,indikasi promosi,115,115,1.00000000,0.00445633,6.60675883,Baru,,True,True
+B10,modal,indikasi promosi,82,70,0.85365854,0.00271255,5.63991608,Baru,,False,True

@@ -3,7 +3,7 @@
 <html lang="id">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Kelompok 13 · Deteksi promosi judi online pada komentar YouTube</title>
+<title>Kelompok 13 · Model B dan prioritas moderasi YouTube</title>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7345,66 +7345,32 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --><style>
-body.jp-Notebook {max-width:1060px;margin:auto;padding:26px 30px 60px; border-top:6px solid #5c206b;}
-.jp-RenderedHTMLCommon {font-size:16px;line-height:1.58;color:#21364a;}
-.jp-RenderedHTMLCommon h1 {font-size:2.05em;font-weight:720;line-height:1.18;color:#532160;margin:.5em 0;}
-.jp-RenderedHTMLCommon h2 {font-size:1.45em;font-weight:680;color:#532160;margin:1.25em 0 .5em;}
-.jp-RenderedHTMLCommon h3 {font-size:1.18em;font-weight:650;color:#235769;}
-.jp-RenderedHTMLCommon table.dataframe {font-size:14px;margin:8px 0 14px;}
-.jp-RenderedHTMLCommon table.dataframe thead {background:#24445a;color:white;}
-.jp-RenderedHTMLCommon table.dataframe td,.jp-RenderedHTMLCommon table.dataframe th{padding:7px 9px;}
-.jp-InputArea-editor {border:0;border-left:3px solid #87609b;padding:7px 11px;}
-.jp-OutputArea-output pre,.jp-InputArea-editor pre {font-size:14px!important;line-height:1.5!important;}
-.jp-OutputArea-output {max-height:none!important;overflow:auto;}
-.jp-CodeCell {margin:8px 0 14px;}
-@media (max-width:700px){body.jp-Notebook{padding:10px 6px;}.jp-RenderedHTMLCommon h1{font-size:1.65em;}}
-@media print {body.jp-Notebook{padding:0;}.jp-RenderedHTMLCommon h2,.jp-RenderedHTMLCommon h3{break-after:avoid;}tr,img,pre{break-inside:avoid;}}
-</style></head>
+<!-- End of mermaid configuration --><style>body.jp-Notebook{max-width:1050px;margin:0 auto;padding:25px 4%;background:white;color:#183933}
+body{--jp-content-font-size1:17px;--jp-content-line-height:1.6;--jp-content-font-color1:#17332d;--jp-ui-font-size1:15px}
+.jp-RenderedHTMLCommon h1,.jp-RenderedHTMLCommon h2{color:#0b5e50;font-weight:700;line-height:1.2}
+.jp-RenderedHTMLCommon table,.jp-OutputArea-output pre{font-size:15px;line-height:1.5}
+.jp-RenderedHTMLCommon th{background:#10463d;color:white;padding:10px}
+.jp-RenderedHTMLCommon td{padding:8px}.jp-OutputArea-output{overflow:auto}
+.jp-OutputPrompt,.jp-InputPrompt{display:none!important}.jp-RenderedHTMLCommon a{color:#096957}
+@media print{.jp-Cell{break-inside:avoid}}</style></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bagian-1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="Kapan-komentar-YouTube-perlu-diperiksa-moderator?">Kapan komentar YouTube perlu diperiksa moderator?<a class="anchor-link" href="#Kapan-komentar-YouTube-perlu-diperiksa-moderator?">¶</a></h1><p><strong>Kelompok 13 · Advanced Artificial Intelligence · Universitas AMIKOM Yogyakarta</strong></p>
 <h2 id="1.-Masalah-dan-tujuan">1. Masalah dan tujuan<a class="anchor-link" href="#1.-Masalah-dan-tujuan">¶</a></h2><p>Komentar yang membahas dampak judi online dan komentar yang mengajak bermain dapat sama-sama memuat kata <em>judi</em>. Sebaliknya, sebuah promosi bisa hanya menyebut nama situs dengan angka atau karakter bergaya. Jika setiap kata yang mencurigakan langsung memicu penghapusan, diskusi yang sah ikut terdampak.</p>
 <p>Kami membangun <strong>asisten moderator</strong>. Sistem menerima satu komentar, memprediksi kelas, mencari aturan yang cocok, lalu menyarankan prioritas tinjauan beserta alasannya. Keputusan akhir tetap pada moderator. Kami menilai dua hal secara terpisah, yaitu ketepatan model dan hasil penyaringan antrean.</p>
-<p><strong>Cara demo</strong> — Jalankan sel berurutan dari folder proyek dengan kernel Python <code>.venv</code>. Notebook melatih kembali SVM terpilih dan membentuk ulang aturan. Tabel perbandingan menggunakan hasil eksperimen lengkap dari <code>tugas3_pipeline.py --ulang</code>.</p>
+<p><strong>Model B dan basis pengetahuan terbarui</strong> menjaring 458 dari 467 promosi pada 4.797 komentar YouTube baru. Sebelas komentar normal juga masuk antrean. Pada data yang sama, SVM tanpa aturan menemukan 457 promosi dan salah menandai delapan komentar normal.</p>
+<p><a href="https://robilprogramer.github.io/saring-komentar/">Buka demo moderator</a> · <a href="https://github.com/robilprogramer/ai-kelompok-13/raw/main/Tugas%203%20Penerapan%20Metode%20-%20Kelompok%2013.pdf">Laporan PDF</a></p>
+<p>Jalankan sel dari folder proyek. Bagian 2–4 mereproduksi eksperimen awal. Bagian 5–8 membaca hasil pengujian baru dan menjalankan inferensi Model B.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bagian-2">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">inspect</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.feature_extraction.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">TfidfVectorizer</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.svm</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearSVC</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">classification_report</span><span class="p">,</span> <span class="n">confusion_matrix</span><span class="p">,</span> <span class="n">f1_score</span><span class="p">,</span> <span class="n">roc_auc_score</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">praolahan</span><span class="w"> </span><span class="kn">import</span> <span class="n">MENTAH</span><span class="p">,</span> <span class="n">SEED</span><span class="p">,</span> <span class="n">proses</span><span class="p">,</span> <span class="n">bagi_data</span><span class="p">,</span> <span class="n">bersihkan_teks</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">kbs</span><span class="w"> </span><span class="kn">import</span> <span class="n">HASIL</span><span class="p">,</span> <span class="n">Moderator</span><span class="p">,</span> <span class="n">buat_basis</span><span class="p">,</span> <span class="n">putuskan</span><span class="p">,</span> <span class="n">tampilkan</span><span class="p">,</span> <span class="n">evaluasi</span><span class="p">,</span> <span class="n">CONTOH</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">baca</span><span class="p">(</span><span class="n">nama</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">HASIL</span> <span class="o">/</span> <span class="n">nama</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
-
-<span class="n">mentah</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">MENTAH</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Dimensi data mentah"</span><span class="p">,</span> <span class="n">mentah</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">mentah</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="p">{</span><span class="mi">0</span><span class="p">:</span><span class="s2">"Normal"</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="s2">"Promosi"</span><span class="p">}))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Contoh kolom yang digunakan"</span><span class="p">)</span>
-<span class="n">display</span><span class="p">(</span><span class="n">mentah</span><span class="p">[[</span><span class="s2">"komentar"</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=bagian-2">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
@@ -7416,53 +7382,7 @@ label
 Normal     6021
 Promosi    4209
 Name: count, dtype: int64
-Contoh kolom yang digunakan
 </pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<div>
-<style scoped="">
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-<thead>
-<tr style="text-align: right;">
-<th></th>
-<th>komentar</th>
-<th>label</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th>0</th>
-<td>Makin yakin abis baca review lain tentang ✌✌𝐒𝐆...</td>
-<td>1</td>
-</tr>
-<tr>
-<th>1</th>
-<td>Paling suka model H2 😍🔥</td>
-<td>0</td>
-</tr>
-<tr>
-<th>2</th>
-<td>Mobilnya udah hancur 🥺</td>
-<td>0</td>
-</tr>
-</tbody>
-</table>
-</div>
 </div>
 </div>
 </div>
@@ -7472,35 +7392,14 @@ Contoh kolom yang digunakan
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="2.-Dari-data-mentah-ke-data-siap-latih">2. Dari data mentah ke data siap latih<a class="anchor-link" href="#2.-Dari-data-mentah-ke-data-siap-latih">¶</a></h2><p>Sumber yang dicatat kelompok adalah Kaggle <code>yaemico/judionline</code> versi 3. Hanya kolom <code>komentar</code> yang menjadi masukan model. Kolom <code>label</code> menjadi target. Kolom prediksi bawaan, identitas penulis dan judul video tidak dipakai sebagai fitur.</p>
 <p>Fungsi di bawah menghapus emoji, mengubah huruf ke huruf kecil, membuang URL, sebutan akun dan tagar, merapikan baris, memecah teks menjadi token, lalu menghapus kata umum. Setelah itu kami menyaring panjang, membuang seluruh baris dengan teks identik yang labelnya bertentangan dan menyimpan satu salinan setiap teks unik.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bagian-4">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">inspect</span><span class="o">.</span><span class="n">getsource</span><span class="p">(</span><span class="n">bersihkan_teks</span><span class="p">))</span>
-<span class="n">df</span><span class="p">,</span> <span class="n">log</span> <span class="o">=</span> <span class="n">proses</span><span class="p">(</span><span class="n">mentah</span><span class="p">)</span>
-<span class="n">tahap</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span>
-    <span class="s2">"Data awal"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">mentah</span><span class="p">),</span>
-    <span class="s2">"Setelah filter 10–70 karakter"</span><span class="p">:</span> <span class="n">log</span><span class="p">[</span><span class="s2">"setelah_filter_panjang"</span><span class="p">],</span>
-    <span class="s2">"Setelah membuang konflik label"</span><span class="p">:</span> <span class="n">log</span><span class="p">[</span><span class="s2">"setelah_hapus_konflik"</span><span class="p">],</span>
-    <span class="s2">"Setelah membuang duplikat"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
-<span class="p">})</span>
-<span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"Tersisa"</span><span class="p">:</span> <span class="n">tahap</span><span class="p">,</span> <span class="s2">"Dibuang"</span><span class="p">:</span> <span class="o">-</span><span class="n">tahap</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)}))</span>
-<span class="n">display</span><span class="p">(</span><span class="n">df</span><span class="p">[[</span><span class="s2">"komentar"</span><span class="p">,</span><span class="s2">"bersih"</span><span class="p">,</span><span class="s2">"label"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
-<span class="k">assert</span> <span class="n">df</span><span class="o">.</span><span class="n">bersih</span><span class="o">.</span><span class="n">is_unique</span> <span class="ow">and</span> <span class="n">df</span><span class="o">.</span><span class="n">bersih</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">len</span><span class="p">()</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">70</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=bagian-4">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
@@ -7578,76 +7477,9 @@ Contoh kolom yang digunakan
 </div>
 </div>
 </div>
-<div class="jp-OutputArea-child">
-<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<div>
-<style scoped="">
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-<thead>
-<tr style="text-align: right;">
-<th></th>
-<th>komentar</th>
-<th>bersih</th>
-<th>label</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th>0</th>
-<td>Makin yakin abis baca review lain tentang ✌✌𝐒𝐆...</td>
-<td>abis baca review 𝐒𝐆𝐈𝟖𝟖 .</td>
-<td>1</td>
-</tr>
-<tr>
-<th>1</th>
-<td>Paling suka model H2 😍🔥</td>
-<td>suka model h2</td>
-<td>0</td>
-</tr>
-<tr>
-<th>2</th>
-<td>Mobilnya udah hancur 🥺</td>
-<td>mobilnya udah hancur</td>
-<td>0</td>
-</tr>
-</tbody>
-</table>
 </div>
 </div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bagian-5">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">X_latih</span><span class="p">,</span> <span class="n">X_uji</span><span class="p">,</span> <span class="n">y_latih</span><span class="p">,</span> <span class="n">y_uji</span> <span class="o">=</span> <span class="n">bagi_data</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
-<span class="k">assert</span> <span class="nb">set</span><span class="p">(</span><span class="n">X_latih</span><span class="p">)</span><span class="o">.</span><span class="n">isdisjoint</span><span class="p">(</span><span class="n">X_uji</span><span class="p">)</span>
-<span class="n">kelas</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"Latih"</span><span class="p">:</span> <span class="n">y_latih</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(),</span> <span class="s2">"Uji"</span><span class="p">:</span> <span class="n">y_uji</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()})</span>
-<span class="n">kelas</span> <span class="o">=</span> <span class="n">kelas</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="p">{</span><span class="mi">0</span><span class="p">:</span><span class="s2">"Normal"</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="s2">"Promosi"</span><span class="p">})</span>
-<span class="n">kelas</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"Jumlah"</span><span class="p">]</span> <span class="o">=</span> <span class="n">kelas</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
-<span class="n">display</span><span class="p">(</span><span class="n">kelas</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Akurasi jika selalu menjawab normal: </span><span class="si">{</span><span class="p">(</span><span class="n">y_uji</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=bagian-5">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
@@ -7715,32 +7547,14 @@ Contoh kolom yang digunakan
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="3.-Pemilihan-metode-dan-model">3. Pemilihan metode dan model<a class="anchor-link" href="#3.-Pemilihan-metode-dan-model">¶</a></h2><p>Ada dua kelas yang sudah diketahui, sehingga <strong>klasifikasi</strong> langsung menjawab tujuan. TF-IDF karakter 2–5 gram mengubah potongan kata menjadi angka. Sebagian potongan bisa tetap cocok ketika ejaan berubah, meskipun variasi Unicode masih bisa mengecoh model.</p>
 <p>Perbandingan memakai validasi silang terstratifikasi lima lipatan pada data latih. Setiap lipatan membangun kamus dan bobot IDF sendiri. Jika dipakai, SMOTE juga hanya diterapkan pada bagian latih lipatan. <strong>F1-macro</strong> memberi bobot sama pada F1 normal dan F1 promosi. Kandidat dipilih dengan nilai rata-rata validasi tertinggi. Nilai uji disajikan untuk evaluasi.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bagian-7">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">eksperimen</span> <span class="o">=</span> <span class="n">baca</span><span class="p">(</span><span class="s2">"bukti/hasil_semua.json"</span><span class="p">)</span>
-<span class="n">fitur</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">eksperimen</span><span class="p">[</span><span class="s2">"fitur"</span><span class="p">][</span><span class="s2">"perbandingan"</span><span class="p">])</span><span class="o">.</span><span class="n">T</span>
-<span class="n">display</span><span class="p">(</span><span class="n">fitur</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
-<span class="n">peringkat</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">eksperimen</span><span class="p">[</span><span class="s2">"klasifikasi"</span><span class="p">])</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"f1_macro_cv"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="n">display</span><span class="p">(</span><span class="n">peringkat</span><span class="p">[[</span><span class="s2">"f1_macro_cv"</span><span class="p">,</span><span class="s2">"sd_cv"</span><span class="p">,</span><span class="s2">"akurasi"</span><span class="p">,</span><span class="s2">"f1_macro"</span><span class="p">,</span><span class="s2">"presisi_judol"</span><span class="p">,</span><span class="s2">"recall_judol"</span><span class="p">,</span><span class="s2">"auc"</span><span class="p">]])</span>
-<span class="n">pemenang</span> <span class="o">=</span> <span class="n">eksperimen</span><span class="p">[</span><span class="s2">"model_klasik_terbaik"</span><span class="p">]</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Model terpilih"</span><span class="p">,</span> <span class="n">pemenang</span><span class="p">,</span> <span class="n">peringkat</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">pemenang</span><span class="p">,</span> <span class="s2">"parameter_terbaik"</span><span class="p">])</span>
-<span class="k">assert</span> <span class="n">pemenang</span> <span class="o">==</span> <span class="s2">"SVM"</span> <span class="ow">and</span> <span class="n">eksperimen</span><span class="p">[</span><span class="s2">"fitur"</span><span class="p">][</span><span class="s2">"dipilih"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"karakter"</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=bagian-7">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
@@ -7912,31 +7726,13 @@ Contoh kolom yang digunakan
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>Tiga analisis pendamping</strong> menjawab pertanyaan berbeda. Ridge mencoba menaksir angka 0 atau 1, namun sebagian hasil berada di luar rentang itu. Regresi logistik adalah pengklasifikasi yang juga menghasilkan probabilitas. Klastering menguji apakah kelompok alami mengikuti label. Apriori menemukan hubungan antara token dan label sebagai bahan untuk aturan. Angka Apriori eksploratif memakai seluruh data, terpisah dari aturan operasional.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bagian-9">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">reg</span> <span class="o">=</span> <span class="n">eksperimen</span><span class="p">[</span><span class="s2">"regresi"</span><span class="p">]</span>
-<span class="n">kl</span> <span class="o">=</span> <span class="n">eksperimen</span><span class="p">[</span><span class="s2">"klastering"</span><span class="p">]</span>
-<span class="n">k</span> <span class="o">=</span> <span class="n">kl</span><span class="p">[</span><span class="s2">"k_terbaik_silhouette"</span><span class="p">]</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"MAE Ridge dan logistik:"</span><span class="p">,</span> <span class="n">reg</span><span class="p">[</span><span class="s2">"regresi_linear"</span><span class="p">][</span><span class="s2">"mae"</span><span class="p">],</span> <span class="n">reg</span><span class="p">[</span><span class="s2">"regresi_logistik"</span><span class="p">][</span><span class="s2">"mae"</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Ridge di luar [0, 1]: </span><span class="si">{</span><span class="n">reg</span><span class="p">[</span><span class="s1">'regresi_linear'</span><span class="p">][</span><span class="s1">'di_luar_0_1'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"K-Means terbaik dari k=2–10:"</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="s2">"silhouette"</span><span class="p">,</span> <span class="n">kl</span><span class="p">[</span><span class="s2">"kmeans"</span><span class="p">][</span><span class="nb">str</span><span class="p">(</span><span class="n">k</span><span class="p">)][</span><span class="s2">"silhouette"</span><span class="p">],</span>
-      <span class="s2">"ARI"</span><span class="p">,</span> <span class="n">kl</span><span class="p">[</span><span class="s2">"kmeans"</span><span class="p">][</span><span class="nb">str</span><span class="p">(</span><span class="n">k</span><span class="p">)][</span><span class="s2">"ari"</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Aturan eksploratif seluruh data:"</span><span class="p">,</span> <span class="n">eksperimen</span><span class="p">[</span><span class="s2">"asosiasi"</span><span class="p">][</span><span class="s2">"jumlah_aturan_judol"</span><span class="p">])</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=bagian-9">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
@@ -7957,32 +7753,13 @@ Aturan eksploratif seluruh data: 19
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Pelatihan-ulang-SVM-terpilih">Pelatihan ulang SVM terpilih<a class="anchor-link" href="#Pelatihan-ulang-SVM-terpilih">¶</a></h3><p>Nilai C mengatur penalti atas kesalahan klasifikasi. Bobot kelas <em>balanced</em> memberi bobot lebih besar pada kelas yang lebih jarang. Pada data uji kami hanya memanggil <code>transform</code>, sehingga kamus fitur tidak berubah.</p>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Pelatihan-SVM-awal-(Model-A)">Pelatihan SVM awal (Model A)<a class="anchor-link" href="#Pelatihan-SVM-awal-(Model-A)">¶</a></h3><p>Nilai C mengatur penalti atas kesalahan klasifikasi. Bobot kelas <em>balanced</em> memberi bobot lebih besar pada kelas yang lebih jarang. Pada data uji kami hanya memanggil <code>transform</code>, sehingga kamus fitur tidak berubah.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bagian-11">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">vektor</span> <span class="o">=</span> <span class="n">TfidfVectorizer</span><span class="p">(</span><span class="n">analyzer</span><span class="o">=</span><span class="s2">"char_wb"</span><span class="p">,</span> <span class="n">ngram_range</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">min_df</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
-                         <span class="n">max_features</span><span class="o">=</span><span class="mi">50000</span><span class="p">,</span> <span class="n">sublinear_tf</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">latih</span> <span class="o">=</span> <span class="n">vektor</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">X_latih</span><span class="p">)</span>
-<span class="n">uji</span> <span class="o">=</span> <span class="n">vektor</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">X_uji</span><span class="p">)</span>
-<span class="n">C</span> <span class="o">=</span> <span class="n">peringkat</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">pemenang</span><span class="p">,</span> <span class="s2">"parameter_terbaik"</span><span class="p">][</span><span class="s2">"C"</span><span class="p">]</span>
-<span class="n">svm</span> <span class="o">=</span> <span class="n">LinearSVC</span><span class="p">(</span><span class="n">C</span><span class="o">=</span><span class="n">C</span><span class="p">,</span> <span class="n">class_weight</span><span class="o">=</span><span class="s2">"balanced"</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">SEED</span><span class="p">)</span>
-<span class="n">svm</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">latih</span><span class="p">,</span> <span class="n">y_latih</span><span class="p">)</span>
-<span class="n">pred</span> <span class="o">=</span> <span class="n">svm</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">uji</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Ukuran matriks latih dan uji"</span><span class="p">,</span> <span class="n">latih</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">uji</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=bagian-11">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
@@ -8000,38 +7777,13 @@ Aturan eksploratif seluruh data: 19
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="4.-Evaluasi-dan-sistem-berbasis-pengetahuan">4. Evaluasi dan sistem berbasis pengetahuan<a class="anchor-link" href="#4.-Evaluasi-dan-sistem-berbasis-pengetahuan">¶</a></h2><p>Presisi menjawab berapa bagian dari komentar yang ditandai model benar-benar berlabel promosi. Recall menjawab berapa bagian dari seluruh promosi yang berhasil ditemukan. Baca matriks menurut <strong>baris label asli</strong> dan <strong>kolom prediksi</strong>.</p>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="4.-Hasil-awal-sebelum-normalisasi-dan-penambahan-data">4. Hasil awal sebelum normalisasi dan penambahan data<a class="anchor-link" href="#4.-Hasil-awal-sebelum-normalisasi-dan-penambahan-data">¶</a></h2><p>Presisi menjawab berapa bagian dari komentar yang ditandai model benar-benar berlabel promosi. Recall menjawab berapa bagian dari seluruh promosi yang berhasil ditemukan. Baca matriks menurut <strong>baris label asli</strong> dan <strong>kolom prediksi</strong>.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bagian-13">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">classification_report</span><span class="p">(</span><span class="n">y_uji</span><span class="p">,</span> <span class="n">pred</span><span class="p">,</span> <span class="n">target_names</span><span class="o">=</span><span class="p">[</span><span class="s2">"Normal"</span><span class="p">,</span> <span class="s2">"Promosi"</span><span class="p">],</span> <span class="n">digits</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ROC-AUC = </span><span class="si">{</span><span class="n">roc_auc_score</span><span class="p">(</span><span class="n">y_uji</span><span class="p">,</span><span class="w"> </span><span class="n">svm</span><span class="o">.</span><span class="n">decision_function</span><span class="p">(</span><span class="n">uji</span><span class="p">))</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="n">cm</span> <span class="o">=</span> <span class="n">confusion_matrix</span><span class="p">(</span><span class="n">y_uji</span><span class="p">,</span> <span class="n">pred</span><span class="p">)</span>
-<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">5.6</span><span class="p">,</span> <span class="mf">3.3</span><span class="p">))</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">cm</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"Blues"</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xticks</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span> <span class="n">yticks</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span> <span class="n">xticklabels</span><span class="o">=</span><span class="p">[</span><span class="s2">"Normal"</span><span class="p">,</span><span class="s2">"Promosi"</span><span class="p">],</span>
-       <span class="n">yticklabels</span><span class="o">=</span><span class="p">[</span><span class="s2">"Normal"</span><span class="p">,</span><span class="s2">"Promosi"</span><span class="p">],</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Prediksi SVM"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Label asli"</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">):</span>
-    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">):</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">cm</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">]),</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">17</span><span class="p">,</span>
-                <span class="n">color</span><span class="o">=</span><span class="s2">"white"</span> <span class="k">if</span> <span class="n">cm</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">cm</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">/</span><span class="mi">2</span> <span class="k">else</span> <span class="s2">"#12304a"</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"F1-macro rata-rata ketika video dipisahkan per lipatan:"</span><span class="p">,</span>
-      <span class="n">baca</span><span class="p">(</span><span class="s2">"audit.json"</span><span class="p">)[</span><span class="s2">"uji_terpisah_per_video"</span><span class="p">][</span><span class="s2">"rerata"</span><span class="p">])</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=bagian-13">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
@@ -8065,39 +7817,122 @@ ROC-AUC = 0.9973
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bagian-14">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=87ff3c68">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>SVM menemukan <strong>496 dari 510</strong> promosi. Ada 14 promosi yang lolos dan 10 komentar normal yang salah ditandai. F1-macro 0,9830 berlaku untuk pemisahan acak per komentar. Pada pemeriksaan tambahan yang memisahkan video, rata-rata lima lipatan turun ke 0,9685. Pengujian tambahan memakai konfigurasi SVM tetap dan seluruh data bersih yang sama. Kita masih memerlukan data eksternal untuk menilai kinerja pada kampanye baru.</p>
-<h3 id="Dari-pola-ke-aturan">Dari pola ke aturan<a class="anchor-link" href="#Dari-pola-ke-aturan">¶</a></h3><p>Setiap komentar latih menjadi satu transaksi. Kami tambahkan penanda JUDOL hanya untuk label 1. Kami ambil aturan dengan konsekuen JUDOL, support minimal 1%, confidence minimal 60% dan lift minimal 1,2. Support adalah proporsi komentar yang memenuhi kondisi serta label. Confidence adalah proporsi promosi di antara komentar yang memenuhi kondisi. Lift membagi confidence dengan proporsi promosi dasar.</p>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Model A menemukan <strong>496 dari 510 promosi</strong> dan menandai 10 komentar normal. Akurasi 98,55% dan F1-macro 98,30% berasal dari pemisahan acak per komentar. Saat video dipisahkan per lipatan, rata-rata F1-macro turun menjadi 96,85%.</p>
+<h2 id="5.-Mengapa-kelompok-memilih-Model-B?">5. Mengapa kelompok memilih Model B?<a class="anchor-link" href="#5.-Mengapa-kelompok-memilih-Model-B?">¶</a></h2><p>Kami memakai <a href="https://www.kaggle.com/datasets/kyyyy8/dataset-komentar-judi-online-di-youtube/versions/2">dataset komentar YouTube kyyyy8 versi 2</a>. Dari 45.592 baris, 24.184 kelompok lolos penyaringan. Kami menyisihkan 196 promosi dengan tiga pola nama, lalu membagi sisanya menjadi 19.190 komentar latih dan 4.798 komentar uji baru. Satu komentar di luar cakupan Model A dikeluarkan dari perbandingan.</p>
+<p><strong>A</strong> memakai 6.616 komentar latih lama. <strong>B</strong> menambahkan 19.190 komentar sehingga totalnya 25.806. <strong>C</strong> menambahkan lagi 12.545 variasi dari data latih saja, berupa penggantian huruf dengan angka, titik, Unicode tebal, pengulangan vokal atau karakter tak terlihat. Ketiga model memakai LinearSVC dengan C = 2. Tabel berikut mengaktifkan normalisasi yang sama pada setiap model.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bagian-15">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=a3ed0b7c">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>dinilai</th>
+<th>akurasi</th>
+<th>f1_macro</th>
+<th>recall</th>
+<th>tp</th>
+<th>fn</th>
+<th>fp</th>
+</tr>
+<tr>
+<th>model</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>A</th>
+<td>4797</td>
+<td>95,68%</td>
+<td>86,12%</td>
+<td>65,10%</td>
+<td>304</td>
+<td>163</td>
+<td>44</td>
+</tr>
+<tr>
+<th>B</th>
+<td>4797</td>
+<td>99,62%</td>
+<td>98,93%</td>
+<td>97,86%</td>
+<td>457</td>
+<td>10</td>
+<td>8</td>
+</tr>
+<tr>
+<th>C</th>
+<td>4797</td>
+<td>99,60%</td>
+<td>98,87%</td>
+<td>97,86%</td>
+<td>457</td>
+<td>10</td>
+<td>9</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6d55d068">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">basis</span> <span class="o">=</span> <span class="n">buat_basis</span><span class="p">(</span><span class="n">X_latih</span><span class="p">,</span> <span class="n">y_latih</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">basis</span><span class="p">[</span><span class="s2">"transaksi_latih"</span><span class="p">],</span> <span class="s2">"transaksi latih menghasilkan"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">basis</span><span class="p">[</span><span class="s2">"aturan"</span><span class="p">]),</span> <span class="s2">"aturan"</span><span class="p">)</span>
-<span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">basis</span><span class="p">[</span><span class="s2">"aturan"</span><span class="p">])[[</span><span class="s2">"id"</span><span class="p">,</span><span class="s2">"jika"</span><span class="p">,</span><span class="s2">"jumlah"</span><span class="p">,</span><span class="s2">"support"</span><span class="p">,</span><span class="s2">"confidence"</span><span class="p">,</span><span class="s2">"lift"</span><span class="p">]]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">inspect</span><span class="o">.</span><span class="n">getsource</span><span class="p">(</span><span class="n">putuskan</span><span class="p">))</span>
-</pre></div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>B dan C sama-sama menangkap 457 promosi. Model B salah menandai delapan komentar normal dan C sembilan. Pada 196 promosi yang disisihkan, B mendeteksi 164 dan C mendeteksi 161. C memiliki F1-macro lebih tinggi pada variasi ejaan. Kami memilih B untuk demo karena hasilnya pada data baru dan pola nama yang disisihkan, dengan tetap memperhatikan kecilnya selisih.</p>
+<h2 id="6.-Bagaimana-pengetahuan-diperbarui?">6. Bagaimana pengetahuan diperbarui?<a class="anchor-link" href="#6.-Bagaimana-pengetahuan-diperbarui?">¶</a></h2><p>Apriori hanya melihat data latih. Support mengukur seberapa sering kondisi dan label promosi muncul bersama. Confidence adalah proporsi promosi di antara komentar yang memenuhi kondisi. Lift membandingkan proporsi tersebut dengan tingkat promosi pada data latih.</p>
+<p>Pada 25.806 transaksi, support 1% mensyaratkan 259 kemunculan bersama label promosi. Hanya satu aturan lolos. Kami menguji ambang 67 transaksi positif, setara jumlah minimum pada eksperimen awal. Confidence minimal 60%, lift minimal 1,2. Aturan kuat memiliki confidence minimal 90%.</p>
 </div>
 </div>
 </div>
-</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=573705ca">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>6616 transaksi latih menghasilkan 19 aturan
+<pre>Aturan aktif 21 termasuk 14 aturan kuat
+Aturan yang diarsipkan 8
 </pre>
 </div>
 </div>
@@ -8124,356 +7959,193 @@ ROC-AUC = 0.9973
 <th>id</th>
 <th>jika</th>
 <th>jumlah</th>
-<th>support</th>
+<th>positif</th>
+<th>confidence_lama</th>
 <th>confidence</th>
-<th>lift</th>
+<th>lolos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>2</th>
+<td>A03</td>
+<td>rezeki</td>
+<td>184</td>
+<td>173</td>
+<td>1.0</td>
+<td>0.9402</td>
+<td>True</td>
+</tr>
+<tr>
+<th>10</th>
+<td>A11</td>
+<td>menang</td>
+<td>205</td>
+<td>109</td>
+<td>0.9351</td>
+<td>0.5317</td>
+<td>False</td>
+</tr>
+<tr>
+<th>21</th>
+<td>B03</td>
+<td>cuan</td>
+<td>125</td>
+<td>115</td>
+<td>—</td>
+<td>0.92</td>
+<td>True</td>
+</tr>
+<tr>
+<th>23</th>
+<td>B05</td>
+<td>google</td>
+<td>191</td>
+<td>168</td>
+<td>—</td>
+<td>0.8796</td>
+<td>True</td>
+</tr>
+<tr>
+<th>24</th>
+<td>B06</td>
+<td>google DAN ketik</td>
+<td>88</td>
+<td>88</td>
+<td>—</td>
+<td>1.0</td>
+<td>True</td>
+</tr>
+<tr>
+<th>26</th>
+<td>B08</td>
+<td>ketik</td>
+<td>91</td>
+<td>88</td>
+<td>—</td>
+<td>0.967</td>
+<td>True</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b7063b7d">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Sebelas aturan lama tetap lolos dan sepuluh aturan baru ditemukan. Delapan aturan diarsipkan. Confidence “menang” berubah dari 93,51% menjadi 53,17%. Komentar sepak bola kini tidak masuk antrean hanya karena memuat kata tersebut.</p>
+<h2 id="7.-Demonstrasi-keputusan-moderator">7. Demonstrasi keputusan moderator<a class="anchor-link" href="#7.-Demonstrasi-keputusan-moderator">¶</a></h2><p>R1 memberi prioritas tinggi jika SVM dan aturan Apriori kuat sepakat. R2 menandai prediksi promosi tanpa aturan kuat. R3 meminta pemeriksaan ketika SVM menilai normal tetapi aturan kuat atau P001 cocok. R4 tidak diprioritaskan. R0 berada di luar cakupan dan diperiksa terpisah.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=e42d196e">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Sebelum normalisasi silahkan l0g1n dijamin pasti g.a.c.o.r
+Setelah normalisasi silahkan login dijamin pasti gacor
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>Teks bersih</th>
+<th>SVM</th>
+<th>Aturan</th>
+<th>Hasil</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <th>0</th>
-<td>A01</td>
-<td>[alexis17]</td>
-<td>371</td>
-<td>0.0561</td>
-<td>1.0000</td>
-<td>3.2431</td>
+<td>silahkan login dijamin gacor</td>
+<td>Normal</td>
+<td>—</td>
+<td>R4</td>
 </tr>
 <tr>
 <th>1</th>
-<td>A02</td>
-<td>[𝘼𝙇𝙀𝙓𝙄𝙎17]</td>
-<td>199</td>
-<td>0.0301</td>
-<td>1.0000</td>
-<td>3.2431</td>
+<td>silahkan login dijamin gacor</td>
+<td>Normal</td>
+<td>P001</td>
+<td>R3</td>
 </tr>
 <tr>
 <th>2</th>
-<td>A03</td>
-<td>[rezeki]</td>
-<td>117</td>
-<td>0.0177</td>
-<td>1.0000</td>
-<td>3.2431</td>
+<td>semoga tim indonesia menang final besok</td>
+<td>Normal</td>
+<td>—</td>
+<td>R4</td>
 </tr>
 <tr>
 <th>3</th>
-<td>A04</td>
-<td>[alexis17, gue]</td>
-<td>115</td>
-<td>0.0174</td>
-<td>1.0000</td>
-<td>3.2431</td>
+<td>situs slot terpercaya depo langsung jackpot</td>
+<td>Promosi</td>
+<td>—</td>
+<td>R2</td>
 </tr>
 <tr>
 <th>4</th>
-<td>A05</td>
-<td>[jepe]</td>
-<td>93</td>
-<td>0.0141</td>
-<td>1.0000</td>
-<td>3.2431</td>
+<td>percaya situs menjanjikan gacor</td>
+<td>Promosi</td>
+<td>—</td>
+<td>R2</td>
 </tr>
 <tr>
 <th>5</th>
-<td>A06</td>
-<td>[alexis17, udah]</td>
-<td>86</td>
-<td>0.0130</td>
-<td>1.0000</td>
-<td>3.2431</td>
-</tr>
-<tr>
-<th>6</th>
-<td>A07</td>
-<td>[alexis17, gak]</td>
-<td>83</td>
-<td>0.0125</td>
-<td>1.0000</td>
-<td>3.2431</td>
-</tr>
-<tr>
-<th>7</th>
-<td>A08</td>
-<td>[gue, udah]</td>
-<td>77</td>
-<td>0.0116</td>
-<td>1.0000</td>
-<td>3.2431</td>
-</tr>
-<tr>
-<th>8</th>
-<td>A09</td>
-<td>[mandalika77]</td>
-<td>76</td>
-<td>0.0115</td>
-<td>1.0000</td>
-<td>3.2431</td>
-</tr>
-<tr>
-<th>9</th>
-<td>A10</td>
-<td>[gacir]</td>
-<td>68</td>
-<td>0.0103</td>
-<td>1.0000</td>
-<td>3.2431</td>
-</tr>
-<tr>
-<th>10</th>
-<td>A11</td>
-<td>[menang]</td>
-<td>77</td>
-<td>0.0109</td>
-<td>0.9351</td>
-<td>3.0325</td>
-</tr>
-<tr>
-<th>11</th>
-<td>A12</td>
-<td>[gue]</td>
-<td>214</td>
-<td>0.0289</td>
-<td>0.8925</td>
-<td>2.8946</td>
-</tr>
-<tr>
-<th>12</th>
-<td>A13</td>
-<td>[main]</td>
-<td>282</td>
-<td>0.0369</td>
-<td>0.8652</td>
-<td>2.8061</td>
-</tr>
-<tr>
-<th>13</th>
-<td>A14</td>
-<td>[bikin]</td>
-<td>221</td>
-<td>0.0236</td>
-<td>0.7059</td>
-<td>2.2893</td>
-</tr>
-<tr>
-<th>14</th>
-<td>A15</td>
-<td>[emang]</td>
-<td>224</td>
-<td>0.0234</td>
-<td>0.6920</td>
-<td>2.2441</td>
-</tr>
-<tr>
-<th>15</th>
-<td>A16</td>
-<td>[banget]</td>
-<td>390</td>
-<td>0.0376</td>
-<td>0.6385</td>
-<td>2.0706</td>
-</tr>
-<tr>
-<th>16</th>
-<td>A17</td>
-<td>[udah]</td>
-<td>277</td>
-<td>0.0263</td>
-<td>0.6282</td>
-<td>2.0372</td>
-</tr>
-<tr>
-<th>17</th>
-<td>A18</td>
-<td>[tuh]</td>
-<td>121</td>
-<td>0.0113</td>
-<td>0.6198</td>
-<td>2.0102</td>
-</tr>
-<tr>
-<th>18</th>
-<td>A19</td>
-<td>[sih]</td>
-<td>256</td>
-<td>0.0236</td>
-<td>0.6094</td>
-<td>1.9763</td>
+<td></td>
+<td>Di luar cakupan</td>
+<td>—</td>
+<td>R0</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 </div>
-<div class="jp-OutputArea-child">
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>def putuskan(promosi, kuat):
-    """Kebijakan antrean moderator. Aturan tidak mengubah label biner model."""
-    if promosi and kuat:
-        return "R1", "Prioritas tinggi", "Model dan aturan kuat sama-sama mengindikasikan promosi."
-    if promosi:
-        return "R2", "Tinjau manual", "Model mendeteksi promosi tanpa dukungan aturan kuat."
-    if kuat:
-        return "R3", "Tinjau manual", "Model menilai normal, tetapi aturan kuat cocok. Periksa konteks."
-    return "R4", "Tidak diprioritaskan", "Model menilai normal dan tidak ada aturan kuat."
-
-</pre>
 </div>
 </div>
 </div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bagian-16">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=49f41fc2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Demonstrasi-inferensi">Demonstrasi inferensi<a class="anchor-link" href="#Demonstrasi-inferensi">¶</a></h3><p>Fakta berasal dari teks yang sudah dibersihkan dan prediksi SVM. Mesin inferensi mencocokkan semua token pada setiap kondisi. <strong>Confidence minimal 90%</strong> dipakai sebagai kebijakan demo untuk menyebut aturan kuat. Angka ini belum dioptimalkan. Nilai margin SVM adalah skor bertanda, bukan persentase keyakinan. Kontribusi tiap fitur dihitung dari bobot SVM dikalikan nilai TF-IDF.</p>
-<p>Perhatikan contoh tentang tim Indonesia. Kata <em>menang</em> memicu aturan kuat, tetapi SVM membaca konteks sebagai normal. Coba juga kalimat tentang <em>rezeki</em>. Keduanya dapat salah bersama, sehingga prioritas tinggi tetap memerlukan manusia.</p>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Uji P001.</strong> Pada contoh pertama, aturan pakar dimatikan. Pada baris kedua, kata login dan gacor bersama-sama memicu tinjauan manual. Margin dan label SVM tetap sama. Kalimat larangan pada baris kelima masih salah ditandai.</p>
+<h2 id="8.-Apakah-aturan-membantu-moderator?">8. Apakah aturan membantu moderator?<a class="anchor-link" href="#8.-Apakah-aturan-membantu-moderator?">¶</a></h2><p>Kita bandingkan R1–R3 sebagai antrean tinjauan dengan label sumber. R4 di luar antrean. Perbandingan hanya memakai komentar yang dapat dinilai semua konfigurasi. “Terlewat” berarti promosi yang tidak masuk antrean dan “Salah tanda” berarti komentar normal yang ikut diperiksa.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bagian-17">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">sistem</span> <span class="o">=</span> <span class="n">Moderator</span><span class="p">(</span><span class="n">paket</span><span class="o">=</span><span class="p">{</span><span class="s2">"nama"</span><span class="p">:</span> <span class="s2">"SVM"</span><span class="p">,</span> <span class="s2">"vektor"</span><span class="p">:</span> <span class="p">[</span><span class="n">vektor</span><span class="p">],</span> <span class="s2">"model"</span><span class="p">:</span> <span class="n">svm</span><span class="p">},</span> <span class="n">basis</span><span class="o">=</span><span class="n">basis</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">komentar</span> <span class="ow">in</span> <span class="n">CONTOH</span><span class="p">:</span>
-    <span class="n">tampilkan</span><span class="p">(</span><span class="n">sistem</span><span class="p">,</span> <span class="n">komentar</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>
-Komentar    Terima kasih sudah membahas dampak judi online
-Teks bersih terima kasih membahas dampak judi online
-SVM         Normal
-Margin      -0.556 = bias -0.922 + total fitur (+0.366)
-Fitur utama 'dam' -0.056, ' on' +0.045, 'asih' +0.042, 'da' +0.042
-Apriori     Tidak ada aturan yang cocok.
-R4          Tidak diprioritaskan
-Alasan      Model menilai normal dan tidak ada aturan kuat.
-
-Komentar    Main di alexis17 gacir banget, langsung jepe
-Teks bersih main alexis17 gacir banget , langsung jepe
-SVM         Indikasi promosi
-Margin      +3.903 = bias -0.922 + total fitur (+4.824)
-Fitur utama '7 ' +0.205, 'gac' +0.121, '17 ' +0.108, ' gac' +0.104
-A01         alexis17 → indikasi promosi | support 5.61% | confidence 100.00% | lift 3.24
-A05         jepe → indikasi promosi | support 1.41% | confidence 100.00% | lift 3.24
-A10         gacir → indikasi promosi | support 1.03% | confidence 100.00% | lift 3.24
-A13         main → indikasi promosi | support 3.69% | confidence 86.52% | lift 2.81
-A16         banget → indikasi promosi | support 3.76% | confidence 63.85% | lift 2.07
-R1          Prioritas tinggi
-Alasan      Model dan aturan kuat sama-sama mengindikasikan promosi.
-
-Komentar    Situs slot terpercaya depo kecil langsung jackpot
-Teks bersih situs slot terpercaya depo langsung jackpot
-SVM         Indikasi promosi
-Margin      +1.197 = bias -0.922 + total fitur (+2.119)
-Fitur utama 'ac' +0.054, ' depo' +0.051, 'depo' +0.051, 'tus' +0.050
-Apriori     Tidak ada aturan yang cocok.
-R2          Tinjau manual
-Alasan      Model mendeteksi promosi tanpa dukungan aturan kuat.
-
-Komentar    Semoga tim Indonesia menang di final besok
-Teks bersih semoga tim indonesia menang final besok
-SVM         Normal
-Margin      -0.888 = bias -0.922 + total fitur (+0.034)
-Fitur utama 'enang' +0.087, 'ok ' -0.065, 'nang' +0.064, ' ti' -0.059
-A11         menang → indikasi promosi | support 1.09% | confidence 93.51% | lift 3.03
-R3          Tinjau manual
-Alasan      Model menilai normal, tetapi aturan kuat cocok. Periksa konteks.
-
-Komentar    Semoga rezeki keluarga kita lancar
-Teks bersih semoga rezeki keluarga lancar
-SVM         Indikasi promosi
-Margin      +0.975 = bias -0.922 + total fitur (+1.896)
-Fitur utama 'ki ' +0.112, 'ez' +0.080, 'ga ' -0.072, ' rez' +0.068
-A03         rezeki → indikasi promosi | support 1.77% | confidence 100.00% | lift 3.24
-R1          Prioritas tinggi
-Alasan      Model dan aturan kuat sama-sama mengindikasikan promosi.
-
-Komentar    👍👍
-Teks bersih (kosong)
-R0          Di luar cakupan
-Alasan      Panjang setelah dibersihkan harus 10–70 karakter. Periksa manual.
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bagian-18">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Ganti kalimat ini saat demonstrasi.</span>
-<span class="n">komentar_baru</span> <span class="o">=</span> <span class="s2">"Semoga tim Indonesia menang di final besok"</span>
-<span class="n">tampilkan</span><span class="p">(</span><span class="n">sistem</span><span class="p">,</span> <span class="n">komentar_baru</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>
-Komentar    Semoga tim Indonesia menang di final besok
-Teks bersih semoga tim indonesia menang final besok
-SVM         Normal
-Margin      -0.888 = bias -0.922 + total fitur (+0.034)
-Fitur utama 'enang' +0.087, 'ok ' -0.065, 'nang' +0.064, ' ti' -0.059
-A11         menang → indikasi promosi | support 1.09% | confidence 93.51% | lift 3.03
-R3          Tinjau manual
-Alasan      Model menilai normal, tetapi aturan kuat cocok. Periksa konteks.
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bagian-19">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Apakah-aturan-memperbaiki-hasil?">Apakah aturan memperbaiki hasil?<a class="anchor-link" href="#Apakah-aturan-memperbaiki-hasil?">¶</a></h3><p>Untuk mengukur beban kerja, R1, R2, dan R3 dihitung sebagai masuk antrean. R4 tidak diprioritaskan. R0 meminta pemeriksaan manual di luar cakupan model dan tidak ada pada data uji yang sudah disaring. Pemeriksaan ini menjalankan kembali komentar mentah melalui fungsi demo dan mencocokkan prediksi dengan hasil pipeline.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bagian-20">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">hasil</span> <span class="o">=</span> <span class="n">evaluasi</span><span class="p">(</span><span class="n">sistem</span><span class="p">)</span>
-<span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">hasil</span><span class="p">[</span><span class="s2">"per_aturan_keputusan"</span><span class="p">])</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
-<span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="n">hasil</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"prediksi_model"</span><span class="p">,</span><span class="s2">"masuk_antrean"</span><span class="p">)})</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=2cb39187">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
@@ -8498,93 +8170,171 @@ Alasan      Model menilai normal, tetapi aturan kuat cocok. Periksa konteks.
 <thead>
 <tr style="text-align: right;">
 <th></th>
-<th>normal</th>
-<th>promosi</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th>R0</th>
-<td>0</td>
-<td>0</td>
-</tr>
-<tr>
-<th>R1</th>
-<td>2</td>
-<td>248</td>
-</tr>
-<tr>
-<th>R2</th>
-<td>8</td>
-<td>248</td>
-</tr>
-<tr>
-<th>R3</th>
-<td>1</td>
-<td>1</td>
-</tr>
-<tr>
-<th>R4</th>
-<td>1133</td>
-<td>13</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<div>
-<style scoped="">
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-<thead>
-<tr style="text-align: right;">
-<th></th>
-<th>tn</th>
-<th>fp</th>
-<th>fn</th>
-<th>tp</th>
-<th>akurasi</th>
-<th>presisi</th>
-<th>recall</th>
 <th>f1_macro</th>
+<th>recall</th>
+<th>Promosi terjaring</th>
+<th>Terlewat</th>
+<th>Salah tanda</th>
+<th>R1</th>
+<th>R2</th>
+<th>R3</th>
+</tr>
+<tr>
+<th>Konfigurasi</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<th>prediksi_model</th>
-<td>1134.0</td>
-<td>10.0</td>
-<td>14.0</td>
-<td>496.0</td>
-<td>0.9855</td>
-<td>0.9802</td>
-<td>0.9725</td>
-<td>0.983</td>
+<th>A + KB lama</th>
+<td>85,09%</td>
+<td>65,31%</td>
+<td>305</td>
+<td>162</td>
+<td>66</td>
+<td>44</td>
+<td>304</td>
+<td>23</td>
 </tr>
 <tr>
-<th>masuk_antrean</th>
-<td>1133.0</td>
-<td>11.0</td>
-<td>13.0</td>
-<td>497.0</td>
-<td>0.9855</td>
-<td>0.9783</td>
-<td>0.9745</td>
-<td>0.983</td>
+<th>B tanpa aturan</th>
+<td>98,93%</td>
+<td>97,86%</td>
+<td>457</td>
+<td>10</td>
+<td>8</td>
+<td>0</td>
+<td>465</td>
+<td>0</td>
+</tr>
+<tr>
+<th>B + KB lama</th>
+<td>97,23%</td>
+<td>97,86%</td>
+<td>457</td>
+<td>10</td>
+<td>38</td>
+<td>37</td>
+<td>428</td>
+<td>30</td>
+</tr>
+<tr>
+<th>B + gabungan langsung</th>
+<td>97,18%</td>
+<td>98,07%</td>
+<td>458</td>
+<td>9</td>
+<td>40</td>
+<td>91</td>
+<td>374</td>
+<td>33</td>
+</tr>
+<tr>
+<th>B + KB terbarui</th>
+<td>98,82%</td>
+<td>98,07%</td>
+<td>458</td>
+<td>9</td>
+<td>11</td>
+<td>84</td>
+<td>381</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>dinilai</th>
+<th>f1_macro</th>
+<th>recall</th>
+<th>fn</th>
+<th>fp</th>
+</tr>
+<tr>
+<th>data</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>Asli</th>
+<td>1654</td>
+<td>98,79%</td>
+<td>97,45%</td>
+<td>13</td>
+<td>4</td>
+</tr>
+<tr>
+<th>Variasi</th>
+<td>6502</td>
+<td>98,46%</td>
+<td>96,85%</td>
+<td>63</td>
+<td>22</td>
+</tr>
+<tr>
+<th>Simulasi</th>
+<td>199</td>
+<td>64,62%</td>
+<td>60,00%</td>
+<td>48</td>
+<td>22</td>
+</tr>
+<tr>
+<th>Baru</th>
+<td>4797</td>
+<td>98,82%</td>
+<td>98,07%</td>
+<td>9</td>
+<td>11</td>
+</tr>
+<tr>
+<th>Nama disisihkan</th>
+<td>196</td>
+<td>—</td>
+<td>84,18%</td>
+<td>31</td>
+<td>0</td>
+</tr>
+<tr>
+<th>Nama huruf biasa</th>
+<td>196</td>
+<td>—</td>
+<td>62,24%</td>
+<td>74</td>
+<td>0</td>
 </tr>
 </tbody>
 </table>
@@ -8594,13 +8344,15 @@ Alasan      Model menilai normal, tetapi aturan kuat cocok. Periksa konteks.
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bagian-21">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=886eb413">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Kesimpulan.</strong> SVM menandai 506 komentar. Antrean sistem memuat 508 komentar, termasuk satu promosi tambahan dan satu komentar normal tambahan. Jumlah kesalahan terhadap label tetap 24. Manfaat aturan di sini adalah pengurutan prioritas dan penjelasan yang dapat ditelusuri. Belum ada bukti peningkatan akurasi.</p>
-<p><strong>Batas penggunaan.</strong> Sistem hanya diuji pada komentar bersih sepanjang 10–70 karakter. Kata umum bisa terlihat sangat kuat karena pola sampel. Pemeriksaan lanjutan perlu mencakup periode lain, ejaan tersamarkan, peninjauan label, serta perbandingan beban moderator sebelum dan sesudah memakai sistem.</p>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Keputusan kelompok.</strong> Model B dengan KB terbarui mengirim 469 komentar untuk diperiksa. Dari empat kasus R3, satu berlabel promosi dan tiga normal. Menghitung ulang statistik menurunkan salah tanda dari 38 menjadi 11 dibanding KB lama. Model B tanpa aturan memberikan F1-macro sedikit lebih tinggi pada kelompok baru.</p>
+<p><strong>Batas hasil.</strong> F1-macro antrean mencapai 98,79% pada data awal, 98,46% pada variasi tulisan dan 64,62% pada simulasi. Variasi ejaan berasal dari sumber yang sama dan contoh simulasi belum diverifikasi manusia. Pada kelompok yang hanya berisi promosi, gunakan recall. Saat gaya Unicode diseragamkan, jumlah promosi yang masuk antrean turun dari 165 menjadi 122 dari 196. Kami tetap memerlukan penilaian moderator.</p>
+<p><strong>Sumber dan reproduksi.</strong> <a href="https://www.kaggle.com/datasets/yaemico/judionline/versions/3">Data awal yaemico</a> dan <a href="https://www.kaggle.com/datasets/kyyyy8/dataset-komentar-judi-online-di-youtube/versions/2">data tambahan kyyyy8</a>. Kode pelatihan dan pengujian tersedia di <a href="https://github.com/robilprogramer/ai-kelompok-13">repo kelompok</a>. Lihat <a href="https://robilprogramer.github.io/saring-komentar/#kelola">manajemen aturan</a> untuk menguji draf, mengubah aturan, dan meninjau sumbernya.</p>
 </div>
 </div>
 </div>

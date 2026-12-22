@@ -10,3 +10,4 @@ publik/
 *.pem
 *.key
 ~$*
+.revisi/

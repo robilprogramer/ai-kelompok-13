@@ -1,0 +1,52 @@
+{
+  "sumber": "https://www.kaggle.com/datasets/kyyyy8/dataset-komentar-judi-online-di-youtube/versions/2",
+  "sha256_zip": "d727ba301075a889ff7ff99fd7d9c6447d038eb1a732b5c5531e31410f8eae6b",
+  "sklearn": "1.10.0",
+  "seed": 42,
+  "arsip_awal": {
+    "hasil_ulang\\model\\model_klasifikasi_terbaik.joblib": "435e41ccb75e724a63476748e2a19512aae35cfc38f909d605c232f152c2b68b",
+    "hasil_ulang\\dataset\\hasil_preprocessing_tugas2.csv": "d1c371f71660113e9555490208fa7a29b8be65dbf3dfe53272245b0f04b25793",
+    "hasil_ulang\\basis_pengetahuan.json": "1114a0e0473d26651d9a2209d6a2ca1a240b23482a426676ab7d965531a7d51c",
+    "demo_web\\aturan_pakar.json": "1853102c915ad6a69dc2d7eddf239fc745a2773b19bd96c8914b13f0c7505955",
+    "demo_web\\index.html": "e684e89fe437153619c39b7d304d6076eaa81215be43ae5f5705e2cac78ca220",
+    "publik\\index.html": "e53c6a80ddbc78b079d1802ac4104f6f862e5aaab9c953d66d156c78be397e99"
+  },
+  "mentah": 45592,
+  "unik_teks_label": 34593,
+  "lolos_panjang_dan_kunci": 25100,
+  "setelah_saring_arsip": 24924,
+  "tanpa_konflik": 24924,
+  "unik_baru": 24184,
+  "tumpang_tindih_kunci_lama": 64,
+  "lama": {
+    "n": 6616,
+    "promosi": 2040,
+    "normal": 4576
+  },
+  "baru": {
+    "n": 19190,
+    "promosi": 1866,
+    "normal": 17324
+  },
+  "augmentasi": {
+    "n": 12545,
+    "promosi": 1903,
+    "normal": 10642
+  },
+  "gabungan": {
+    "n": 38351,
+    "promosi": 5809,
+    "normal": 32542
+  },
+  "jenis_augmentasi": {
+    "ulang": 2591,
+    "unicode": 2549,
+    "angka": 2532,
+    "titik": 2465,
+    "sisip": 2408
+  },
+  "model_baru": {
+    "tambahan": "52b13cbb1a7b71dfd0376ded5c30f9aaeeda27125a9d348d54cf537866c9898f",
+    "augmentasi": "82e46c5289bd797659844fae43b26b1396fcd663cafaecc3e2ff2b19cbd3d6fb"
+  }
+}

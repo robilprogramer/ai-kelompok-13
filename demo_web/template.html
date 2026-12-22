@@ -82,6 +82,8 @@ footer{padding-top:24px}
 <div class="line"><label for="text">Komentar</label><button id="reset">Kosongkan</button></div>
 <textarea rows="4" id="text" maxlength="2000" placeholder="Ketik atau tempel komentar di sini…" spellcheck="false"></textarea>
 <div class="line"><small>Rentang model 10–70 karakter setelah pembersihan</small></div>
+<label class="opsiNorm"><input type="checkbox" id="norm"> Normalisasi ejaan <small>Eksperimen</small></label>
+<small>Berlaku juga saat menguji aturan. Coba contoh “Ejaan diubah”.</small>
 <div class="actions"><button id="go">Periksa komentar <svg width="21" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></button></div>
 <div class="label">Coba contoh</div>
 <div id="examples"></div>
@@ -91,6 +93,7 @@ footer{padding-top:24px}
 <section class="card result" id="output">
 <div id="summary" aria-live="polite"><div class="line"><span class="tag">Rekomendasi moderator</span><span id="code"></span></div><h2 id="decision"></h2><p id="why"></p></div>
 <div class="inner" id="details">
+<div id="bedaNorm" hidden><div class="label">Setelah normalisasi</div><p id="sesudah"></p><p class="note" id="tanpa"></p><hr></div>
 <div class="label">Teks bersih</div><p id="clean"></p>
 <div id="model">
 <div class="line"><span>Prediksi SVM</span><span id="label"></span></div>
@@ -102,6 +105,7 @@ footer{padding-top:24px}
 </section>
 </div>
 <details class="card"><summary>Cara kerja dan batasan sistem</summary>
+<p>Normalisasi opsional memeriksa seluruh kata sebelum pembersihan. Contohnya, l0g1n menjadi login dan g.a.c.o.r menjadi gacor. Hanya ejaan yang cocok dengan kamus terbatas yang diganti. Ini dapat mengubah prediksi dan aturan yang cocok. Periksa konteks, termasuk kritik dan edukasi.</p>
 <p>Kelompok 13 melatih LinearSVC dengan TF-IDF karakter 2–5 gram pada 6.616 komentar. Akurasi model Python mencapai 98,55% pada 1.654 komentar uji. Angka ini mengukur SVM sebelum penambahan aturan pakar.</p>
 <p>Apriori menghasilkan 19 aturan dari data latih. Confidence menunjukkan proporsi promosi di antara komentar latih yang memenuhi aturan. Ambang aturan kuat sebesar 90%. Aturan pakar berasal dari masukan manual dan tidak memiliki statistik pelatihan.</p>
 <p>R1 menunjukkan SVM dan aturan Apriori kuat sama-sama mendeteksi promosi. R2 menunjukkan hanya SVM yang mendeteksi promosi tanpa aturan Apriori kuat. R3 meminta pemeriksaan karena SVM menilai normal tetapi aturan Apriori kuat atau pakar cocok. R4 berarti tidak diprioritaskan. R0 menandai masukan di luar cakupan.</p>
